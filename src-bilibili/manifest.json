@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.bilibili",
   "name": "哔哩哔哩",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "哔哩哔哩（bilibili.com 公开接口）：热门及全部分区，列表实时拉取，分P选集，搜索，免登录公开清晰度 MP4 播放（不解锁会员画质）。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "哔哩哔哩（bilibili.com 公开接口）：热门及全部分区，列表实时拉取，分P选集，搜索，免登录公开清晰度 MP4 播放（不解锁会员画质）。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -578,8 +578,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1137,8 +1136,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "cloudflare": false,
     "storage": true,
@@ -1146,7 +1144,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-haxJFpHNDMyn8WnJDLiDqqm8fI0F468sdbnEtXI/bRs="
+      "main.js": "sha256-M8L/dz81nEeXV/eWkO31xwf0CI53BwF6kiT/tVum9eI="
     }
   }
 }

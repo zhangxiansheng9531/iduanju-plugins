@@ -1,10 +1,10 @@
-// 黄果短剧 v1.0.0（i短剧 idj1 版，天天更新）
-// 黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。
+// 黄果短剧 v1.0.1（i短剧 idj1 版，天天更新）
+// 黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.0 才是新版。
+// 详情线路名带 v1.0.1 才是新版。
 const NAME = '黄果短剧';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://huangguodrama.io';
 const TTL = 10 * 60 * 1000;

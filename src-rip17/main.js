@@ -1,8 +1,8 @@
-// 17RIP v1.0.0（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.0 才是新版。
+// 17RIP v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
 const CFG = {"base": "https://17rip.com", "linkRe": "^/voddetail/\\d+\\.html$", "cats": [{"id": "home", "name": "最新", "path": "/"}], "search": "/vodsearch/{kw}-------------.html", "streamMode": "vodplay", "id": "com.idj.rip17", "name": "17RIP"};
 
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')

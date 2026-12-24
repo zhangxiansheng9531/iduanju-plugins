@@ -187,8 +187,8 @@
       "manifest": "src-heiliao/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
-      "description": "黑料网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "黑料网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.ooxxx",
@@ -304,8 +304,8 @@
       "manifest": "src-rip17/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
-      "description": "17RIP（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。详情页无直链时插件自动进播放页取流。"
+      "version": "1.0.1",
+      "description": "17RIP（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。详情页无直链时插件自动进播放页取流。"
     },
     {
       "id": "com.idj.xingba",
@@ -313,8 +313,8 @@
       "manifest": "src-xingba/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
-      "description": "杏吧资源（杏吧 MacCMS 公开采集接口（xingba111.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "杏吧资源（杏吧 MacCMS 公开采集接口（xingba111.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.hddj",
@@ -448,8 +448,8 @@
       "manifest": "src-dramasq/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "DramasQ（dramasq.io 公开站）：最近更新/最新上架/韩剧/台剧/陆剧/日剧/美剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "DramasQ（dramasq.io 公开站）：最近更新/最新上架/韩剧/台剧/陆剧/日剧/美剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.movies101",
@@ -457,8 +457,8 @@
       "manifest": "src-movies101/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.anime1",
@@ -466,8 +466,8 @@
       "manifest": "src-anime1/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "Anime1.cc（anime1.cc 公开站）：全部动漫/历年新番，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "Anime1.cc（anime1.cc 公开站）：全部动漫/历年新番，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.modu",
@@ -475,8 +475,8 @@
       "manifest": "src-modu/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "魔都资源（caiji.moduapi.cc 公开采集接口）：今日更新及全部分类，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "魔都资源（caiji.moduapi.cc 公开采集接口）：今日更新及全部分类，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.netflixgc",
@@ -484,8 +484,8 @@
       "manifest": "src-netflixgc/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.yinhuadm",
@@ -493,8 +493,8 @@
       "manifest": "src-yinhuadm/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.ikanbot",
@@ -502,8 +502,8 @@
       "manifest": "src-ikanbot/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "爱看机器人（ikanbot.com 公开站）：全部/电影/剧集/动漫/综艺/纪录片/榜单，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "爱看机器人（ikanbot.com 公开站）：全部/电影/剧集/动漫/综艺/纪录片/榜单，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.pandflix",
@@ -511,8 +511,8 @@
       "manifest": "src-pandflix/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "PandFlix（pandflix.com 公开采集接口）：今日更新/电影/电视剧/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "PandFlix（pandflix.com 公开采集接口）：今日更新/电影/电视剧/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.cmsaggregate",
@@ -520,8 +520,8 @@
       "manifest": "src-cmsaggregate/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "采集站聚合（魔都/非凡/暴风公开采集接口合并）：今日更新及全部分类多站合并去重，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "采集站聚合（魔都/非凡/暴风公开采集接口合并）：今日更新及全部分类多站合并去重，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.huangguo",
@@ -529,8 +529,8 @@
       "manifest": "src-huangguo/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.pianyes",
@@ -538,8 +538,8 @@
       "manifest": "src-pianyes/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.cctvpianku",
@@ -547,8 +547,8 @@
       "manifest": "src-cctvpianku/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "央视网片库（tv.cctv.com/yxg 公开站）：电视剧/动画片/纪录片/特别节目专辑，列表实时拉取，央视明文 HLS 选集播放，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "央视网片库（tv.cctv.com/yxg 公开站）：电视剧/动画片/纪录片/特别节目专辑，列表实时拉取，央视明文 HLS 选集播放，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.bilibili",
@@ -556,8 +556,8 @@
       "manifest": "src-bilibili/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "哔哩哔哩（bilibili.com 公开接口）：热门及全部分区，列表实时拉取，分P选集，搜索，免登录公开清晰度 MP4 播放（不解锁会员画质）。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "哔哩哔哩（bilibili.com 公开接口）：热门及全部分区，列表实时拉取，分P选集，搜索，免登录公开清晰度 MP4 播放（不解锁会员画质）。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.sevenitv",
@@ -565,8 +565,8 @@
       "manifest": "src-sevenitv/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "飘花播播（7itv.com 公开站）：今日更新/电影/剧集/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "飘花播播（7itv.com 公开站）：今日更新/电影/剧集/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.movies101web",
@@ -574,8 +574,8 @@
       "manifest": "src-movies101web/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.0",
-      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+      "version": "1.0.1",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
     },
     {
       "id": "com.idj.hg18j",
@@ -718,8 +718,8 @@
       "manifest": "src-haijiao2/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.0",
-      "description": "海角网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。站点域名轮换，失效时需更新插件。"
+      "version": "1.0.1",
+      "description": "海角网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。站点域名轮换，失效时需更新插件。"
     }
   ]
 }

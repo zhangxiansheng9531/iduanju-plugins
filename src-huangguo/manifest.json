@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.huangguo",
   "name": "黄果短剧",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -578,8 +578,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1137,8 +1136,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "cloudflare": false,
     "storage": true,
@@ -1146,7 +1144,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-zuFGIOLmQ2Lcs31153qf8y0KYXwFccOQ2f9u3Fgswus="
+      "main.js": "sha256-4x/H8rt/DTIgaLFpoK4166237QUPqapGX7VHmR78jHE="
     }
   }
 }

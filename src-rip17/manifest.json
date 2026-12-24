@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.rip17",
   "name": "17RIP",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "17RIP（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。详情页无直链时插件自动进播放页取流。",
+  "description": "17RIP（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。详情页无直链时插件自动进播放页取流。",
   "type": "video",
   "adult": true,
   "language": [
@@ -23,15 +23,11 @@
   ],
   "permissions": {
     "http": [
-      "*.cn",
-      "*.com",
       "*.hwzcfz.com",
       "*.omutf.com",
       "17rip.com"
     ],
     "media": [
-      "*.cn",
-      "*.com",
       "*.hwzcfz.com",
       "*.omutf.com",
       "17rip.com"
@@ -42,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-K/vwYF1RXCGe+ToxomB82ugPbKGjcNAt+gffoW4qlFI="
+      "main.js": "sha256-8RvLXAapy58J43Aerk56L9hvqCLWm+mCVm5FMnUPFTM="
     }
   }
 }

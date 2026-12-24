@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.dramasq",
   "name": "DramasQ 韓劇",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "DramasQ（dramasq.io 公开站）：最近更新/最新上架/韩剧/台剧/陆剧/日剧/美剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "DramasQ（dramasq.io 公开站）：最近更新/最新上架/韩剧/台剧/陆剧/日剧/美剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -578,8 +578,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1137,8 +1136,7 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz",
-      "yzzyvip-.com"
+      "www.yinhuadm.xyz"
     ],
     "cloudflare": false,
     "storage": true,
@@ -1146,7 +1144,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-7reM6KvLahTeUUWn2vdecdM25pygCvD/KJaVgEHp6Xc="
+      "main.js": "sha256-eDfFSQWGXnwdxyHFxCsOsuaIoD9nLrQwk/F3g8nsWJk="
     }
   }
 }

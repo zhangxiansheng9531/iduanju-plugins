@@ -1,9 +1,9 @@
-// 杏吧资源 v1.0.0（i短剧 idj1 版，天天更新）
+// 杏吧资源 v1.0.1（i短剧 idj1 版，天天更新）
 // 数据源：杏吧 MacCMS 公开采集接口（xingba111.com）。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
-// 详情线路名带 v1.0.0 才是新版。
+// 详情线路名带 v1.0.1 才是新版。
 const NAME = '杏吧资源';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://xingba111.com';
 const TTL = 10 * 60 * 1000;
