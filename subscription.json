@@ -792,6 +792,132 @@
       "adult": false,
       "version": "1.0.0",
       "description": "奈飞工厂（www.netflixgc.com 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hhkan0",
+      "name": "好好看",
+      "manifest": "src-hhkan0/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "好好看（hhkan0.com 公开站）：今日更新/电影/连续剧/动漫/综艺纪录/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.sooplive",
+      "name": "SOOP VOD",
+      "manifest": "src-sooplive/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "SOOP VOD（sooplive.com 公开内容）：游戏/吃播/音乐/体育/聊天/舞蹈等频道、搜索、HLS 播放，列表实时拉取。只播免费公开内容，订阅/付费/年龄验证内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhubzh",
+      "name": "Pornhub 中文",
+      "manifest": "src-pornhubzh/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub 中文站（cn.pornhub.com 公开内容）：热门/最新/分类、搜索、HLS 多画质，列表实时拉取。只播免费公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhubvod",
+      "name": "Pornhub",
+      "manifest": "src-pornhubvod/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub（www.pornhub.com 公开内容）：热门/最新/分类、搜索、HLS 多画质，列表实时拉取。只播免费公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.phshorties",
+      "name": "Pornhub Shorties",
+      "manifest": "src-phshorties/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub Shorties 竖屏短片（cn.pornhub.com/shorties 公开内容）：热门/标签筛选、搜索、HLS 多画质，列表实时拉取。只播免费公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xido",
+      "name": "x豆视频",
+      "manifest": "src-xido/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "x豆视频（xido.foo 公开站，数据经 Scrolller 公开 GraphQL 接口）：有声精选/有声最新/无声精选/TikTok精选竖屏短视频，搜索填 Reddit 板块名（如 tiktokthots），MP4 原画直链，列表实时拉取天天更新。 播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.cg51v2",
+      "name": "51吃瓜网",
+      "manifest": "src-cg51v2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "51吃瓜网（cell/below/ah.zztwrjzd.cc 多镜像公开站，与旧 com.idj.cg51 并存）：今日吃瓜/必看大瓜/热门大瓜等 26 个频道、搜索、多段 HLS，列表实时拉取天天更新。图文帖无视频。 播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.koreanpm",
+      "name": "KoreanPornMovie",
+      "manifest": "src-koreanpm/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "KoreanPornMovie（koreanpornmovie.com 公开站）：最新/最长/随机、单集 MP4，列表实时拉取天天更新。站点搜索可能触发人机验证，插件不绕验证。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jav91",
+      "name": "91JAV 中文站",
+      "manifest": "src-jav91/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "91JAV 中文站（gayhys.cc / 8jq3enzbwh.com 公开站）：今日更新/热门影片/中文字幕/无码高清/影片列表/推荐、搜索、单集 HLS，列表实时拉取天天更新，播放时现解析。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.v6181105",
+      "name": "6181105 视频",
+      "manifest": "src-v6181105/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "6181105 视频（6181105.xyz 导航公开镜像）：15 个分类、搜索、单集 HLS（AES-128 内联清单），列表实时拉取天天更新。封面在非标准端口不显示。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.haijiao3",
+      "name": "海角网-分类源",
+      "manifest": "src-haijiao3/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "海角网-分类源（成人源，hjw01.com 公开站 SSR）：海角首页/热门/今日更新/原创/吃瓜/网黄/AI短剧/探花/动漫等分类、搜索、详情 HLS，列表实时拉取天天更新。封面为站点加密图，插件不显示封面。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.yogapants",
+      "name": "瑜伽裤·视频专辑",
+      "manifest": "src-yogapants/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "瑜伽裤·视频专辑（成人源）：按公开站实时搜索 yoga pants 拼分类——HDZog/HotMovs/YouPorn/TNAFlix 四站，列表每次打开实时拉取天天更新，不抄固定清单；搜索自动带 yoga pants。eporner/xfreehd/xgroovy 因年龄门/防盗链/人机验证未接入。只播公开内容，不绕登录、不破解付费。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.rule34v",
+      "name": "Rule34Video",
+      "manifest": "src-rule34v/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Rule34Video（rule34video.com 公开站）：最新/最多观看/最高评分/最长/随机、搜索、单集 MP4 多画质，列表实时拉取天天更新。仅播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hsck2",
+      "name": "黄色仓库（hsck1）",
+      "manifest": "src-hsck2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄色仓库（hsck1.cctv38.com 公开站，与已有黄色仓库是不同域名）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。仅播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
     }
   ]
 }
