@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.heiliao",
   "name": "黑料网",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "黑料网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "黑料网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -28,7 +28,9 @@
       "*.orwebn.cn",
       "*.rfcbyf.cn",
       "heiliao.com",
-      "www.heiliao.com"
+      "www.heiliao.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.micgqv.cn",
@@ -44,7 +46,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-adTlqbs+wBBJbhaREdCacXMzE6ObT7Y4HuPfkLcylog="
+      "main.js": "sha256-++oHNCtaOlM8F+OwC7734GpAfagiLFuDP2TtOQSv/UA="
     }
   }
 }

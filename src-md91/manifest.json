@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.md91",
   "name": "AV-91麻豆",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-91麻豆（91麻豆 MacCMS 公开采集接口（91md.me））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "AV-91麻豆（91麻豆 MacCMS 公开采集接口（91md.me））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.cdn2020.com",
-      "91md.me"
+      "91md.me",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.cdn2020.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-rlm2sDyjAcVAwOtHauvYsJnsR+zngeDfQAmSKu52QbM="
+      "main.js": "sha256-5y7N1RwCak0PJ8nVuia7xMPHqfPmJenQCyQoMN5+VWA="
     }
   }
 }

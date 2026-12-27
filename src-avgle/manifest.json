@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.avgle",
   "name": "Avgle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "Avgle（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "Avgle（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,7 +25,9 @@
     "http": [
       "*.cdnhop.com",
       "*.tubegifs.com",
-      "avgle.net"
+      "avgle.net",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.cdnhop.com",
@@ -38,7 +40,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-O2gQQQN+eHXPOLc/mDFKKovJdzoz05fEp/+C80K7CgQ="
+      "main.js": "sha256-MDbYeipiY3n56r6mfplXl/ohrPrJ/sTwtW/eXF6c/6c="
     }
   }
 }

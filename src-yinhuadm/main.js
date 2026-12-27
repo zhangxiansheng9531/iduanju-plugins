@@ -1,10 +1,10 @@
-// 樱花动漫 v1.0.1（i短剧 idj1 版，天天更新）
-// 樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 樱花动漫 v1.0.2（i短剧 idj1 版，天天更新）
+// 樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const NAME = '樱花动漫';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://www.yinhuadm.xyz';
 const TTL = 10 * 60 * 1000;
@@ -62,7 +62,7 @@ async function httpText(url, opts) {
   };
   if (opts.body !== undefined) req.body = opts.body;
   if (opts.cookies) req.cookies = opts.cookies;
-  const r = await host.http.request(req);
+  const r = await __reqFallback(req);
   const body = (r && (r.body !== undefined ? r.body : (r.text !== undefined ? r.text : r.data))) || '';
   return { status: Number(r && r.status) || 0, body: typeof body === 'string' ? body : JSON.stringify(body) };
 }
@@ -311,6 +311,36 @@ async function fetchDetail(srcIdx, vodId) {
     };
   });
 }
+// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
+// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
+async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
+ var __st0=Number(__r0&&__r0.status)||0;
+ if(!(__st0===403||__st0===429||__st0>=500))return __r0;
+ var __e0=new Error('HTTP '+__st0);
+}catch(e0){var __e0=e0;}
+{
+ var url=String((req&&req.url)||'');
+ var method=String((req&&req.method)||'GET').toUpperCase();
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
+ var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
+ var tries=[];
+ if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
+ tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
+ tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
+ for(var i=0;i<tries.length;i++){try{
+  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
+  r2.url=tries[i][1];delete r2.cookies;
+  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
+  var resp=await host.http.request(r2);
+  var st=Number(resp&&resp.status)||0;
+  if(st>=200&&st<400)return resp;
+  errs.push(tries[i][0]+': HTTP '+st);
+ }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
+ if(__r0)return __r0;
+ var msg='网络错误（'+errs.join('；')+'）';
+ throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
+}}
 export default {
   async home() {
     const cats = await categories();

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.pianyes",
   "name": "好片大全",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -578,7 +578,9 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz"
+      "www.yinhuadm.xyz",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1144,7 +1146,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-oJwzok7cMyvry/0BYphwxgfqq04TpCxyx+VMYQP/PHQ="
+      "main.js": "sha256-kI7RVyIdiXve8G8vMx4Lnwej3tbBtcfgVL3sFWVFocI="
     }
   }
 }

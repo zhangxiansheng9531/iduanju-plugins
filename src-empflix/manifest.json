@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.empflix",
   "name": "EMPFlix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "empflix.com 公开站：精选/最新频道、搜索、详情多清晰度 MP4。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "empflix.com 公开站：精选/最新频道、搜索、详情多清晰度 MP4。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,11 +24,17 @@
   "permissions": {
     "http": [
       "*.empflix.com",
-      "www.empflix.com"
+      "www.empflix.com",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "*.empflix.com",
-      "www.empflix.com"
+      "www.empflix.com",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -36,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-QQsAJJnV5hC4aFd6ozsDSo7F2oa8IRBMs8FcHkshTPo="
+      "main.js": "sha256-YCRuq/LTQKCpozQ7Oku9HuDSitvDNG6lfzFdcLeGjxQ="
     }
   }
 }

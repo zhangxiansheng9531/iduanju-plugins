@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.yinhuadm",
   "name": "樱花动漫",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -578,7 +578,9 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz"
+      "www.yinhuadm.xyz",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1144,7 +1146,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-/5hw4+QkhiutiRkbFdGtyWAdEmJdgSj1J/lZU8K1X2c="
+      "main.js": "sha256-IQ1UzGJcHUEtvV1bC4MAcozPjEnsQ05VS6qJJ0M5BU8="
     }
   }
 }

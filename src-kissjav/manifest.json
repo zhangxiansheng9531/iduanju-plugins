@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.kissjav",
   "name": "KissJAV",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "KissJAV 公开站：最新/热门频道、搜索、详情 MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "KissJAV 公开站：最新/热门频道、搜索、详情 MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,12 +25,18 @@
     "http": [
       "*.cdnhop.com",
       "*.tubegifs.com",
-      "kissjav.li"
+      "kissjav.li",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "*.cdnhop.com",
       "*.tubegifs.com",
-      "kissjav.li"
+      "kissjav.li",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -38,7 +44,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-4DHSXEogwI48+QVt2p7sT+0LYlkpmdtztIcWSeUMU1c="
+      "main.js": "sha256-mHlRSUtHYKT5dqNkAtTuneXMdRQBQYY5fE/QXEy/WoM="
     }
   }
 }

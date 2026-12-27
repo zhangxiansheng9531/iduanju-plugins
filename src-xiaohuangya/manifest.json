@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.xiaohuangya",
   "name": "小黄鸭",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "小黄鸭（https://xhytv955.biz 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "小黄鸭（https://xhytv955.biz 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -30,7 +30,9 @@
       "*.xbpic261012.top",
       "*.xbv2026.com",
       "xhytv955.biz",
-      "xiaohuangya824.xyz"
+      "xiaohuangya824.xyz",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.xbcdn12.com",
@@ -48,7 +50,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-KGFPSR2eXhajzXbJgkW9xNN1vySUbse6DZtZ86rRFwo="
+      "main.js": "sha256-NzNxpmDy7n+uwhaK10Q6NLCBJEfp1aEmBdLYOVX+OrE="
     }
   }
 }

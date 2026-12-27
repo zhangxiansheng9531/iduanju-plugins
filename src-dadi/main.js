@@ -1,9 +1,9 @@
-// 大地资源 v1.0.0（i短剧 idj1 版，天天更新，成人源）
+// 大地资源 v1.0.1（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://dadiapi.com 公开 MacCMS 采集接口 /api.php/provide/vod/，免登录实时拉取（缓存≤10分钟）。
-// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.0 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
 const CFG={"id": "dadi", "name": "大地资源", "base": "https://dadiapi.com", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "日韩无码"}, {"id": "3", "name": "欧美精品"}, {"id": "4", "name": "国产精品"}, {"id": "16", "name": "人妻系列"}, {"id": "18", "name": "中文字幕"}, {"id": "20", "name": "动漫精品"}, {"id": "22", "name": "伦理影片"}, {"id": "23", "name": "日韩精品"}, {"id": "27", "name": "自拍偷拍"}, {"id": "28", "name": "AV明星"}]};
 
-const VER='v1.0.0';
+const VER='v1.0.1';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -15,7 +15,7 @@ async function cached(key,loader){let hit=null;try{const c=host.storage.get(cach
 async function httpText(url,opts){opts=opts||{};const req={url:url,method:opts.method||'GET',timeout:opts.timeout||10000,headers:Object.assign({'User-Agent':UA,'Accept':'*/*','Referer':CFG.base+'/'},opts.headers||{})};
  if(opts.body!==undefined){req.body=opts.body;}
  if(opts.cookies)req.cookies=opts.cookies;
- const r=await host.http.request(req);const status=Number(r&&r.status)||0;
+ const r=await __reqFallback(req);const status=Number(r&&r.status)||0;
  const body=String((r&&(r.body!==undefined?r.body:(r.text!==undefined?r.text:r.data)))||'');
  return {status:status,body:body,headers:(r&&r.headers)||{}};}
 async function getText(url){const r=await httpText(url);if(r.status<200||r.status>=300)throw host.error('E_NETWORK',CFG.name+' 请求失败 HTTP '+r.status+'，稍后再试');return r.body;}
@@ -70,6 +70,36 @@ function parseLines(v){const froms=String(v.vod_play_from||'').split('$$$');cons
    eps.push({name:clean(name)||('第'+(eps.length+1)+'集'),url:url});});
   if(eps.length)lines.push({name:clean(froms[li]||('线路'+(li+1))),eps:eps});});
  lines.sort(function(a,b){return b.eps.length-a.eps.length;});return lines;}
+// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
+// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
+async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
+ var __st0=Number(__r0&&__r0.status)||0;
+ if(!(__st0===403||__st0===429||__st0>=500))return __r0;
+ var __e0=new Error('HTTP '+__st0);
+}catch(e0){var __e0=e0;}
+{
+ var url=String((req&&req.url)||'');
+ var method=String((req&&req.method)||'GET').toUpperCase();
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
+ var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
+ var tries=[];
+ if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
+ tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
+ tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
+ for(var i=0;i<tries.length;i++){try{
+  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
+  r2.url=tries[i][1];delete r2.cookies;
+  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
+  var resp=await host.http.request(r2);
+  var st=Number(resp&&resp.status)||0;
+  if(st>=200&&st<400)return resp;
+  errs.push(tries[i][0]+': HTTP '+st);
+ }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
+ if(__r0)return __r0;
+ var msg='网络错误（'+errs.join('；')+'）';
+ throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
+}}
 export default {
  async home(){const r=await listPage(CFG.homeType?{t:CFG.homeType}:{},1);
   return {categories:CFG.cats,items:r.items,hasMore:false};},

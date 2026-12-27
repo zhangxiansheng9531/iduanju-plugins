@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.bsextv",
   "name": "本色TV",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "本色TV 公开 JSON 接口：最新列表、搜索、HLS 直连，无需登录。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "本色TV 公开 JSON 接口：最新列表、搜索、HLS 直连，无需登录。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,11 +24,17 @@
   "permissions": {
     "http": [
       "bsex.tv",
-      "cdn.bsex.tv"
+      "cdn.bsex.tv",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "bsex.tv",
-      "cdn.bsex.tv"
+      "cdn.bsex.tv",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -36,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-UMBcCaifs8bZcNDWGg59m46J8QgNwuMLII1Hzbo7gp0="
+      "main.js": "sha256-m7hnfY6OlmGkj0DO67pdFRbDQqNmLvsZMVukfCzb/Tw="
     }
   }
 }

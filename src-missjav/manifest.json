@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.missjav",
   "name": "MissJav（LTX资源库）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "MissJav（api.missjav.one 公开接口）：在线可播/最新/精选/演员，番号搜索，列表实时拉取天天更新，HLS 直连播放（带同源 Referer）。只播公开内容，未上线作品无片源。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "MissJav（api.missjav.one 公开接口）：在线可播/最新/精选/演员，番号搜索，列表实时拉取天天更新，HLS 直连播放（带同源 Referer）。只播公开内容，未上线作品无片源。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -27,7 +27,9 @@
       "c0.jdbstatic.com",
       "cf.javfree.me",
       "hls.missjav.one",
-      "missjav.one"
+      "missjav.one",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "api.missjav.one",
@@ -42,7 +44,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-UcQjFsVUi3jq1GdIVdxRxomKpPFoTJPWeR2TwqYvqMI="
+      "main.js": "sha256-4CQCKzQpLYz68N82k43s4rIrJIQx1SksogZDxCpo7bY="
     }
   }
 }

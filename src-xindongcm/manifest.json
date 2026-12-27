@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.xindongcm",
   "name": "心动传媒",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "心动传媒公开接口：电影/电视剧/综艺/动漫、搜索、选集；仅免费集可播，付费集不解锁。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "心动传媒公开接口：电影/电视剧/综艺/动漫、搜索、选集；仅免费集可播，付费集不解锁。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,11 +24,17 @@
   "permissions": {
     "http": [
       "api.xindongcm.com",
-      "file.amiyue.com"
+      "file.amiyue.com",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "api.xindongcm.com",
-      "file.amiyue.com"
+      "file.amiyue.com",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -36,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-/ofixqRr0daCNtmjZ0wwdT1QNU5PDrL9Fllym2fH0BU="
+      "main.js": "sha256-+TJPjbcQwL0QkEXjLHEq+hXtSW2YOeSsqzdv7L7qYGs="
     }
   }
 }

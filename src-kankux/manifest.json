@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.kankux",
   "name": "精东影业",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "精东影业（https://kankux.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "精东影业（https://kankux.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -34,7 +34,9 @@
       "98jpm3u8.vip",
       "jp98jpg3.bar",
       "kankux.com",
-      "sex8sex8sex8.com"
+      "sex8sex8sex8.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.98cdn.vip",
@@ -56,7 +58,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-bYGXxQQPuqQwKaOwyArwA7e+kAg1vVI4FVq/lN84BZQ="
+      "main.js": "sha256-fNHL31xKtXHSp7Npyy99ZrlsCgKAaRtPu++XXKxFFjQ="
     }
   }
 }

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.aggregateadult",
   "name": "采集站聚合成人版",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "采集站聚合成人版（https://pz.v88.qzz.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。聚合16个成人采集站，分类即站点，搜索跨站合并。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "采集站聚合成人版（https://pz.v88.qzz.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。聚合16个成人采集站，分类即站点，搜索跨站合并。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -49,7 +49,9 @@
       "shayuapi.com",
       "thzy1.me",
       "www.heiliaozyapi.com",
-      "www.jingpinx.com"
+      "www.jingpinx.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.cdn2020.com",
@@ -86,7 +88,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-rzbMGR8asSKtNa1PmxJ0MupRKAeqRRFxjCjiq0vIefI="
+      "main.js": "sha256-Cz0VWCNtO6ZS629EijOUrySjgeeUxkBzet+7Eal0bLU="
     }
   }
 }

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.javozu",
   "name": "javozu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "javozu（javozu.com 公开站）：最新添加/最多观看/时长最长及热门标签分类，列表实时拉取天天更新，番号/关键词搜索，MP4 720p 直链播放。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "javozu（javozu.com 公开站）：最新添加/最多观看/时长最长及热门标签分类，列表实时拉取天天更新，番号/关键词搜索，MP4 720p 直链播放。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.javozu.com",
-      "javozu.com"
+      "javozu.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.javozu.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-YyDSH7ESgXRSsTJwRqX/EDLkFpaXhXLGCcclmOFxbLo="
+      "main.js": "sha256-R7PhePBQqeofGWq3VqyB7sm7cKwcn2fTbvjL/rEUEkI="
     }
   }
 }

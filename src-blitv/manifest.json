@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.blitv",
   "name": "blitv AI短剧（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "blitv AI短剧（blitv.ai 公开接口）：上新/周榜/全部/标签、搜索、详情分集，只播公开免费花絮/免费集 HLS，正片需登录会员/金币解锁不破解。列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "blitv AI短剧（blitv.ai 公开接口）：上新/周榜/全部/标签、搜索、详情分集，只播公开免费花絮/免费集 HLS，正片需登录会员/金币解锁不破解。列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,7 +25,9 @@
     "http": [
       "blitv.ai",
       "*.blitv.ai",
-      "*.hzzhxcy.com"
+      "*.hzzhxcy.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "blitv.ai",
@@ -38,7 +40,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-mELI4HbJ/xU/JMz/T7WDzfOMoAtIMeQeba0l2Q9LPrw="
+      "main.js": "sha256-Q0Wvt/KVqj93vtbRy6Xzg6aLKFm8srNCDFdKASNENeQ="
     }
   }
 }

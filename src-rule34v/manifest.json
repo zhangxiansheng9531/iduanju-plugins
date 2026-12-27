@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.rule34v",
   "name": "Rule34Video",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "Rule34Video（rule34video.com 公开站）：最新/最多观看/最高评分/最长/随机、搜索、单集 MP4 多画质，列表实时拉取天天更新。仅播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "Rule34Video（rule34video.com 公开站）：最新/最多观看/最高评分/最长/随机、搜索、单集 MP4 多画质，列表实时拉取天天更新。仅播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "rule34video.com",
-      "*.rule34video.com"
+      "*.rule34video.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "rule34video.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-LN0TssZUB2LfifTgYZ0nvtAmQm1c1E5IWfaV7LvQGSo="
+      "main.js": "sha256-ijfbZpk32Qao/LjM5wErfizpKPFP8cd8v3ksWrESNnI="
     }
   }
 }

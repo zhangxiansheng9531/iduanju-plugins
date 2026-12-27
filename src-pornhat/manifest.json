@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.pornhat",
   "name": "PornHat · 丝袜与连体衣（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "PornHat · 丝袜与连体衣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "PornHat · 丝袜与连体衣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,7 +25,9 @@
     "http": [
       "*.pornhat.com",
       "static.pornhat.com",
-      "www.pornhat.com"
+      "www.pornhat.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.pornhat.com",
@@ -38,7 +40,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-8QjB4/5JhT+7HKOnnEHrzYn8CK1PVJat/rLkTl+pPeA="
+      "main.js": "sha256-HGC0xxXfqOKd3U2QYRKSBrcrCXppqh7IEwkKryT2Kzg="
     }
   }
 }

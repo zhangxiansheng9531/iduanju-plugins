@@ -1,4 +1,4 @@
-// 剧场TV v1.0.0（i短剧 idj1 版，天天更新）
+// 剧场TV v1.0.1（i短剧 idj1 版，天天更新）
 // 数据源：公开影视站 https://www.juchangtv.cc 的公开页面/接口（未使用任何需登录的源包）：
 //   分类列表  GET /t/{typeId}/?page=N        （HTML 卡片解析：电影1/电视剧2/综艺3/动漫4/纪录片20/短剧36/体育38）
 //   搜索      GET /api/v2/page/search?wd=&page=&ads=0
@@ -9,10 +9,10 @@
 // 按约定不移植，某片只有解析线路时详情会明确报错而不是给空壳。
 // 线路排序：云端实测可达的 CDN 家族（bfvvs/kuktxu/xgplay/ryplay）优先，其次站点 domestic_ok
 // 国内节点通过率、health_score 与集数完整度；ppqrrs/mgzy/yzzy 云端 403（疑国内 IP 防盗链），
-// 保留靠后兜底，手机中国网络可能可播。详情线路名/播放行名带 v1.0.0 标记才是新版。
+// 保留靠后兜底，手机中国网络可能可播。详情线路名/播放行名带 v1.0.1 标记才是新版。
 // 列表/详情实时拉取，缓存 ≤10 分钟，失败回退上次成功缓存并在错误里点名路线；播放每次重新取票解析。
 const NAME = '剧场TV';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const BASE = 'https://www.juchangtv.cc';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const CATS = [
@@ -41,7 +41,7 @@ function headers(referer) {
 }
 async function httpText(url, opts) {
   opts = opts || {};
-  const r = await host.http.request({
+  const r = await __reqFallback({
     url: url,
     method: opts.method || 'GET',
     timeout: opts.timeout || 15000,
@@ -320,6 +320,36 @@ async function toStream(name, resolved) {
   return null; // http mp4 等宿主拒收且无法内联，靠备用线路
 }
 
+// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
+// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
+async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
+ var __st0=Number(__r0&&__r0.status)||0;
+ if(!(__st0===403||__st0===429||__st0>=500))return __r0;
+ var __e0=new Error('HTTP '+__st0);
+}catch(e0){var __e0=e0;}
+{
+ var url=String((req&&req.url)||'');
+ var method=String((req&&req.method)||'GET').toUpperCase();
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
+ var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
+ var tries=[];
+ if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
+ tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
+ tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
+ for(var i=0;i<tries.length;i++){try{
+  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
+  r2.url=tries[i][1];delete r2.cookies;
+  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
+  var resp=await host.http.request(r2);
+  var st=Number(resp&&resp.status)||0;
+  if(st>=200&&st<400)return resp;
+  errs.push(tries[i][0]+': HTTP '+st);
+ }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
+ if(__r0)return __r0;
+ var msg='网络错误（'+errs.join('；')+'）';
+ throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
+}}
 export default {
   async home() {
     const r = await categoryPage(CATS[1], 1);

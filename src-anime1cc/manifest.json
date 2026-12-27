@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.anime1cc",
   "name": "anime1.cc動畫線上看",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "anime1.cc 動畫線上看（anime1.cc 公开站，与已有 anime1 并存）：最新更新/历年新番/搜尋、多来源选集 HLS，列表实时拉取天天更新。站内含成人向条目，故标成人。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "anime1.cc 動畫線上看（anime1.cc 公开站，与已有 anime1 并存）：最新更新/历年新番/搜尋、多来源选集 HLS，列表实时拉取天天更新。站内含成人向条目，故标成人。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -326,7 +326,21 @@
       "*.yzzyvip-27.com",
       "*.yzzyvip-28.com",
       "*.yzzyvip-29.com",
-      "*.yzzyvip-30.com"
+      "*.yzzyvip-30.com",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "anime1.cc",
+      "*.lzcdn31.com",
+      "*.lzcdn32.com",
+      "*.lzcdn33.com",
+      "*.lzcdn34.com",
+      "*.lzcdn35.com",
+      "*.lzcdn36.com",
+      "*.lzcdn37.com",
+      "*.lzcdn38.com",
+      "*.lzcdn39.com",
+      "*.lzcdn40.com",
+      "bfikuncdn.com"
     ],
     "media": [
       "*.anime1.cc",
@@ -632,7 +646,19 @@
       "*.yzzyvip-27.com",
       "*.yzzyvip-28.com",
       "*.yzzyvip-29.com",
-      "*.yzzyvip-30.com"
+      "*.yzzyvip-30.com",
+      "anime1.cc",
+      "*.lzcdn31.com",
+      "*.lzcdn32.com",
+      "*.lzcdn33.com",
+      "*.lzcdn34.com",
+      "*.lzcdn35.com",
+      "*.lzcdn36.com",
+      "*.lzcdn37.com",
+      "*.lzcdn38.com",
+      "*.lzcdn39.com",
+      "*.lzcdn40.com",
+      "bfikuncdn.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -640,7 +666,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-PWHAJQRFkD7erYpLqP8XoHyTBdnNDUVGzR04YynESpY="
+      "main.js": "sha256-LlwvdG4Arx+7U6wS9q5i9y/oXbI6tCjNX6pGiEkoucg="
     }
   }
 }

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.jav91",
   "name": "91JAV 中文站",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "91JAV 中文站（gayhys.cc / 8jq3enzbwh.com 公开站）：今日更新/热门影片/中文字幕/无码高清/影片列表/推荐、搜索、单集 HLS，列表实时拉取天天更新，播放时现解析。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "91JAV 中文站（gayhys.cc / 8jq3enzbwh.com 公开站）：今日更新/热门影片/中文字幕/无码高清/影片列表/推荐、搜索、单集 HLS，列表实时拉取天天更新，播放时现解析。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -28,7 +28,9 @@
       "8jq3enzbwh.com",
       "*.8jq3enzbwh.com",
       "*.cloudfront.net",
-      "d7uwwxerickc0.cloudfront.net"
+      "d7uwwxerickc0.cloudfront.net",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "gayhys.cc",
@@ -44,7 +46,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-4nNYHC9LsUXTkcvBGeBEXCbKZFDWtpVXDyo5SHZNnvo="
+      "main.js": "sha256-OWd3l0FhB7/t7AHXYxnDT0WERUmy1kQmH3eH/eWOrHY="
     }
   }
 }

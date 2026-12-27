@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.hg18j",
   "name": "18j.tv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "18j.tv 公开站 MacCMS 接口：全部/伦理等频道实时拉取、搜索、多线路选集。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "18j.tv 公开站 MacCMS 接口：全部/伦理等频道实时拉取、搜索、多线路选集。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,12 +25,18 @@
     "http": [
       "*.cdn202612.com",
       "*.namehaha.com",
-      "18j.tv"
+      "18j.tv",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "*.cdn202612.com",
       "*.namehaha.com",
-      "18j.tv"
+      "18j.tv",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -38,7 +44,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-8HG+bbaXy1sIZjwBkaFvwH/3X53qUzc2eMvfZ3xcxIg="
+      "main.js": "sha256-RuTHrLyukwx17B1JybGRvMeQkvPB7vn36hWPZ92AZDk="
     }
   }
 }

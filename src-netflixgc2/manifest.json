@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.netflixgc2",
   "name": "奈飞工厂（com站）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "奈飞工厂（www.netflixgc.com 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "奈飞工厂（www.netflixgc.com 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -583,7 +583,9 @@
       "www.mdzyapi.com",
       "www.netflixgc.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz"
+      "www.yinhuadm.xyz",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1154,7 +1156,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-LISNZnD2/xkhuAXYQkV7V5+aDyn6kVVLPaP45QrkdMo="
+      "main.js": "sha256-3I5XwmLRIoO7IZExlEulpnkcayHNbHye7DVR+V9GIPQ="
     }
   }
 }

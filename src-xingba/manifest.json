@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.xingba",
   "name": "杏吧资源",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "杏吧资源（杏吧 MacCMS 公开采集接口（xingba111.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "杏吧资源（杏吧 MacCMS 公开采集接口（xingba111.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -55,7 +55,9 @@
       "*.xbcdn9.com",
       "*.xbp261216.top",
       "www.xingba111.com",
-      "xingba111.com"
+      "xingba111.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.xbcdn1.com",
@@ -98,7 +100,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-L5L71prfR0sm/sH+66vE/JVa8MHAFJwn1piAEIkCLYk="
+      "main.js": "sha256-MNa/pWOObvsy8HcNZ+ryNiiFq7RbBYGztCNUC3qP3vA="
     }
   }
 }

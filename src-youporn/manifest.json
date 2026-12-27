@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.youporn",
   "name": "YouPorn · 自拍与情侣（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "YouPorn · 自拍与情侣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "YouPorn · 自拍与情侣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -26,7 +26,9 @@
       "*.phncdn.com",
       "*.youporn.com",
       "*.ypncdn.com",
-      "www.youporn.com"
+      "www.youporn.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.phncdn.com",
@@ -40,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-zGzbyctIER7Tbx/44MPTSGfuJ9MN3qXFjsq5Q7rvEEU="
+      "main.js": "sha256-yr08WvknKCQ/EEiF0Cz7X3JhcTXWMabg974Z8INJSNA="
     }
   }
 }

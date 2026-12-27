@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.phshorties",
   "name": "Pornhub Shorties",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "Pornhub Shorties 竖屏短片（cn.pornhub.com/shorties 公开内容）：热门/标签筛选、搜索、HLS 多画质，列表实时拉取。只播免费公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "Pornhub Shorties 竖屏短片（cn.pornhub.com/shorties 公开内容）：热门/标签筛选、搜索、HLS 多画质，列表实时拉取。只播免费公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.pornhub.com",
-      "*.phncdn.com"
+      "*.phncdn.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.pornhub.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-x8S/S0w5ClZ0PqJcny1DAbNXMHGE1nrmgc1oSuMfzdQ="
+      "main.js": "sha256-5uQK9NfE2842jTQkmNRRzqlhcZxSo+5foFQeZ88BpYE="
     }
   }
 }

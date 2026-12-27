@@ -1,8 +1,8 @@
-// 黑料网 v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 黑料网 v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const CFG = {"base": "https://heiliao.com", "linkRe": "^/archives/\\d+/$", "multi": true, "cats": [{"id": "home", "name": "最新", "path": "/page/{page}/"}, {"id": "hlcg", "name": "频道一", "path": "/hlcg/page/{page}/"}, {"id": "jrrs", "name": "频道二", "path": "/jrrs/page/{page}/"}], "search": "/?s={kw}&paged={page}", "id": "com.idj.heiliao", "name": "黑料网"};
 
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -15,7 +15,7 @@ function cacheWrite(k,data){try{host.storage.set(cacheKey(k),JSON.stringify({t:D
 async function cached(k,loader){const hit=cacheRead(k);if(hit&&Date.now()-hit.t<TTL)return hit.data;
  try{const d=await loader();cacheWrite(k,d);return d;}catch(e){if(hit)return hit.data;throw e;}}
 async function reqText(url,opts){opts=opts||{};
- const r=await host.http.request({url:url,method:opts.method||'GET',timeout:opts.timeout||10000,
+ const r=await __reqFallback({url:url,method:opts.method||'GET',timeout:opts.timeout||10000,
   headers:Object.assign({'User-Agent':UA,'Accept':opts.accept||'text/html,application/json,*/*','Referer':opts.referer||(CFG.base+'/')},opts.headers||{}),
   cookies:opts.cookies,body:opts.body});
  const status=Number(r&&r.status)||0;
@@ -149,6 +149,36 @@ async function fetchDetail(id){
   const desc=og(html,'og:description');
   const streams=extractStreams(html,url);
   return {title:title,cover:cover,desc:desc,streams:streams,url:url};});}
+// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
+// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
+async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
+ var __st0=Number(__r0&&__r0.status)||0;
+ if(!(__st0===403||__st0===429||__st0>=500))return __r0;
+ var __e0=new Error('HTTP '+__st0);
+}catch(e0){var __e0=e0;}
+{
+ var url=String((req&&req.url)||'');
+ var method=String((req&&req.method)||'GET').toUpperCase();
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
+ var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
+ var tries=[];
+ if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
+ tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
+ tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
+ for(var i=0;i<tries.length;i++){try{
+  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
+  r2.url=tries[i][1];delete r2.cookies;
+  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
+  var resp=await host.http.request(r2);
+  var st=Number(resp&&resp.status)||0;
+  if(st>=200&&st<400)return resp;
+  errs.push(tries[i][0]+': HTTP '+st);
+ }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
+ if(__r0)return __r0;
+ var msg='网络错误（'+errs.join('；')+'）';
+ throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
+}}
 export default {
  async home(){const d=await catPage(CATS[0],1);
   return {categories:CATS.map(function(c){return{id:c.id,name:c.name};}),items:d.items,hasMore:false};},

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.tnaflix",
   "name": "TNAFlix · 情景表演与自拍（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "TNAFlix · 情景表演与自拍（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "TNAFlix · 情景表演与自拍（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.tnaflix.com",
-      "www.tnaflix.com"
+      "www.tnaflix.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.tnaflix.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-B7Z+/BOG4jK7yD1T41TYgLEKVao71oB7gWcN4Nzw+f4="
+      "main.js": "sha256-kjuBeqWPLSYs9CVqZPPIIrQl6lZxwTD6xQephHhS59E="
     }
   }
 }

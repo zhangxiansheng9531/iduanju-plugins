@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.pornhubcnwww",
   "name": "Pornhub CN 最新（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "Pornhub CN 最新版（cn.pornhub.com 公开站）：最新/热门/评分最高/分类、搜索、HLS 多画质，列表实时拉取天天更新。只播公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "Pornhub CN 最新版（cn.pornhub.com 公开站）：最新/热门/评分最高/分类、搜索、HLS 多画质，列表实时拉取天天更新。只播公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.pornhub.com",
-      "*.phncdn.com"
+      "*.phncdn.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.pornhub.com",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-Q6PUzqssXQ1S42OcT7gfXOSwjm4NEHptVjXPxGPm6DM="
+      "main.js": "sha256-Hgg6dG0WvBM6HmRCd0JiXlbBv57sSmNQe9a3gA2vQKw="
     }
   }
 }

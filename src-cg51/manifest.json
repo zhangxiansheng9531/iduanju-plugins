@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.cg51",
   "name": "51吃瓜",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "51吃瓜（https://51cg1.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "51吃瓜（https://51cg1.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -26,7 +26,9 @@
       "*.doudou520.online",
       "*.ksfwni.cn",
       "*.zhixunkeji.xyz",
-      "51cg1.com"
+      "51cg1.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.doudou520.online",
@@ -40,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-7sAZuso98PL7OPQG5piGnG6stQNDrAdxdcXcz3oX8mg="
+      "main.js": "sha256-d8W6BkZTT+Oe96ygTfGDCTw6AjvyY9qnoQWRMf4YlcI="
     }
   }
 }

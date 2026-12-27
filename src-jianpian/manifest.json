@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.jianpian",
   "name": "荐片影视",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "荐片影视（jianpian.tv 公开站）：今日更新/电影/电视剧/动漫/综艺/纪录片/排行榜，列表实时拉取天天更新，多线路选集（集数最全线路优先），搜索。只播公开内容，需权益内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "荐片影视（jianpian.tv 公开站）：今日更新/电影/电视剧/动漫/综艺/纪录片/排行榜，列表实时拉取天天更新，多线路选集（集数最全线路优先），搜索。只播公开内容，需权益内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -159,7 +159,9 @@
       "api.cqjdn.com",
       "api.fvevfbr.com",
       "api.swgsdfew.com",
-      "www.jianpian.tv"
+      "www.jianpian.tv",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.0jtv2.com",
@@ -306,7 +308,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-/TAIQL+IGfeLNBxWxbiRZDcqz7QLDo4ReXmZ4A1B6U8="
+      "main.js": "sha256-bF3HWFBjSOoIoqBWWSrSN/T9ysM6Sp66q699Yge2908="
     }
   }
 }

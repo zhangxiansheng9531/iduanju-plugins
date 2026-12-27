@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.movies101web",
   "name": "101Movies Web",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -583,7 +583,9 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz"
+      "www.yinhuadm.xyz",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1154,7 +1156,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-WGJ1W1ZRVqQn1PHVyw0TtUAIdveUbI9m7q5UqIE5rYg="
+      "main.js": "sha256-7hFFc6SffYdGFQooawkAfuPkIn+Z3S0LuvliLxo++S8="
     }
   }
 }

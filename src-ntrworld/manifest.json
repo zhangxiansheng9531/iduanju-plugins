@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.ntrworld",
   "name": "NTR 绿帽 · 全球剧情片库",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "精选合集公开站版：xHamster 主题搜索频道与关键词搜索，页面 HLS 直连（XNXX/Bellesa 部分未复刻）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "精选合集公开站版：xHamster 主题搜索频道与关键词搜索，页面 HLS 直连（XNXX/Bellesa 部分未复刻）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,11 +24,17 @@
   "permissions": {
     "http": [
       "*.xhcdn.com",
-      "xhamster.com"
+      "xhamster.com",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "media": [
       "*.xhcdn.com",
-      "xhamster.com"
+      "xhamster.com",
+      "static.av01.tv",
+      "www.eporner.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -36,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-1xFHEyRN3LtkSdO19PubYxYczWl0rybRKA9u14159gk="
+      "main.js": "sha256-WXZrL/xQpnzphQkGJ1zk/84cn4rev5bLuLmvAP++j1k="
     }
   }
 }

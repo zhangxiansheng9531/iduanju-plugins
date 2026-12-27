@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.hsck123",
   "name": "黄色仓库（hsck123）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "黄色仓库（hsck123）（hsck123.com 公开站，成人源，可能需代理）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "黄色仓库（hsck123）（hsck123.com 公开站，成人源，可能需代理）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,7 +25,9 @@
     "http": [
       "hsck123.com",
       "*.cctv05.com",
-      "*.97img.com"
+      "*.97img.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "hsck123.com",
@@ -38,7 +40,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-P1fU7ih/UvY5TM+DegzKX+5BGFdNAq6kJnP1rIrvZJ8="
+      "main.js": "sha256-9Uwm1MBOWLtfpiThkmbBSvbzvWhdKT4aR2d6orur9hE="
     }
   }
 }

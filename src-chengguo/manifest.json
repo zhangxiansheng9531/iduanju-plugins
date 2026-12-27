@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.chengguo",
   "name": "橙果短剧",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "橙果短剧（橙果短剧公开站（chengguodj.com）SSR 页面与播放页直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "橙果短剧（橙果短剧公开站（chengguodj.com）SSR 页面与播放页直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -26,7 +26,9 @@
       "*.hfdqcn.cn",
       "*.wobiuy.cn",
       "api2.chengguodj.com",
-      "chengguodj.com"
+      "chengguodj.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.hfdqcn.cn",
@@ -40,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-iTJF2PpVkOZyH3BYoN0t97e5xvJq6cfO/jZyG4UCDw8="
+      "main.js": "sha256-VucNwmvv8sAPVd+R4IW4Wl2UZvyzceVXwyGw89ZGF0A="
     }
   }
 }

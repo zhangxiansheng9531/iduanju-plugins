@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.xvideoswww",
   "name": "XVideos 全站（18+）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "XVideos 全站版（www.xvideos.com 公开站）：最新/热门榜单/分类、搜索、HLS·MP4，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "XVideos 全站版（www.xvideos.com 公开站）：最新/热门榜单/分类、搜索、HLS·MP4，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -25,7 +25,9 @@
     "http": [
       "www.xvideos.com",
       "*.xvideos.com",
-      "*.xvideos-cdn.com"
+      "*.xvideos-cdn.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "www.xvideos.com",
@@ -38,7 +40,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-Gd4+V5iQId8kyuygik37AIAEj34UQwjFCAeyNvWGkqw="
+      "main.js": "sha256-2B0goORAHzn74vePOwMSSdsdRE93Li7UDoRU0Gu1tWo="
     }
   }
 }

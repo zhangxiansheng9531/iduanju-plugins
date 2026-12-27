@@ -1,15 +1,15 @@
-// ZIP0影视 v1.0.0（i短剧 idj1 版）
+// ZIP0影视 v1.0.1（i短剧 idj1 版）
 // 数据源：zip0.com 公开页面/接口（分类页 SSR 卡片、/api/videos/search 公开搜索、
 // 播放页 SSR 内嵌选集与直链）。站内聚合 10 个公开采集源（bfzy/ffzy/dyttzy/zuid/
 // jisu/zy360/ruyi/lzi/mdzy/ikun），本站分类：电影/短剧/电视剧/综艺/纪录片/体育
 //（站上无动漫分类，动漫内容可经搜索找到）。
 // 每次打开实时拉取（缓存≤10分钟，失败回退上次成功并在错误里点名路线），天天更新。
 // 详情：主源 + 同名其他源（最多共4条线路，集数多者靠前，云端可达域名优先）；
-// 播放时重新拉播放页取最新直链，其余线路同集作备用流。行名带 v1.0.0 标记。
+// 播放时重新拉播放页取最新直链，其余线路同集作备用流。行名带 v1.0.1 标记。
 // https m3u8/mp4 直连；http m3u8 拉清单内联 hlsManifest（分片改绝对地址）；
 // http FLV/MP4 用内联清单单分片构造（宿主 URLSession 拉取、跟随系统代理）。
 const NAME = 'ZIP0影视';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const BASE = 'https://zip0.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const TTL = 10 * 60 * 1000;
@@ -55,7 +55,7 @@ function goodCover(u) {
 }
 
 async function fetchText(url, timeout) {
-  const r = await host.http.request({
+  const r = await __reqFallback({
     url: url, method: 'GET', timeout: timeout || 20000,
     headers: { 'User-Agent': UA, 'Accept-Language': 'zh-CN,zh;q=0.9' }
   });
@@ -242,6 +242,36 @@ async function makeStream(lineIdx, source, epName, url) {
   return { name: name, url: BASE + '/', format: 'hls', hlsManifest: manifest, headers: headers };
 }
 
+// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
+// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
+async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
+ var __st0=Number(__r0&&__r0.status)||0;
+ if(!(__st0===403||__st0===429||__st0>=500))return __r0;
+ var __e0=new Error('HTTP '+__st0);
+}catch(e0){var __e0=e0;}
+{
+ var url=String((req&&req.url)||'');
+ var method=String((req&&req.method)||'GET').toUpperCase();
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
+ var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
+ var tries=[];
+ if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
+ tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
+ tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
+ for(var i=0;i<tries.length;i++){try{
+  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
+  r2.url=tries[i][1];delete r2.cookies;
+  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
+  var resp=await host.http.request(r2);
+  var st=Number(resp&&resp.status)||0;
+  if(st>=200&&st<400)return resp;
+  errs.push(tries[i][0]+': HTTP '+st);
+ }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
+ if(__r0)return __r0;
+ var msg='网络错误（'+errs.join('；')+'）';
+ throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
+}}
 export default {
   async home() {
     const items = await categoryItems('movie', 1);

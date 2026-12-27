@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.hddj",
   "name": "黄豆短剧",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "黄豆短剧（黄豆短剧公开站（hddj.tv）SSR 页面与 /play 直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "黄豆短剧（黄豆短剧公开站（hddj.tv）SSR 页面与 /play 直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.cloudfront.net",
-      "hddj.tv"
+      "hddj.tv",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.cloudfront.net",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-4OsrPp4zLDmTHC9bN0ADjvZDQ6oiXUZvcmDaR/dB+2Q="
+      "main.js": "sha256-BEW9ZVa/v5T9uQN0TGUfn+FH6tM3quYeQA9F1dAmaLA="
     }
   }
 }

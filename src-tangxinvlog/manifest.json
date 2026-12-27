@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.tangxinvlog",
   "name": "糖心Vlog",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "糖心Vlog（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "糖心Vlog（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "*.5gcdn.xyz",
-      "tangxinvlog.app"
+      "tangxinvlog.app",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "*.5gcdn.xyz",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-u8b6OGTaf8qOZfFpQiFjbUmK2FriyWp2IiURA3314Yk="
+      "main.js": "sha256-nACOhToWsdoGVHK5zGQKSD9S0JK5cRHijbixmZhsnFs="
     }
   }
 }

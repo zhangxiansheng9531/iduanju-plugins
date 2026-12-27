@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.madouclub",
   "name": "麻豆舍",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "麻豆舍（madou.club 公开站，成人源，可能需代理）：最新/工作室分类、搜索、单集 HLS（公开 share 页现解析），列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "麻豆舍（madou.club 公开站，成人源，可能需代理）：最新/工作室分类、搜索、单集 HLS（公开 share 页现解析），列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -24,7 +24,9 @@
   "permissions": {
     "http": [
       "madou.club",
-      "*.madou.club"
+      "*.madou.club",
+      "corsproxy.link",
+      "api.corsproxy.link"
     ],
     "media": [
       "madou.club",
@@ -36,7 +38,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-Ra6Az2R1rz/7JYGkz/X6u92VR2MqQgBpM6vSbbneTvY="
+      "main.js": "sha256-hMhBZRisBHs3Xb4yqQYtexwlgJumKal4vHSGchfVr4k="
     }
   }
 }
