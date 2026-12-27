@@ -1,13 +1,13 @@
-// 糖心Vlog v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 糖心Vlog v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://tangxinvlog.app 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const CFG={"id": "tangxin", "name": "糖心Vlog", "base": "https://tangxinvlog.app", "cats": [{"id": "featured", "name": "精选", "path": "/featured/"}, {"id": "latest", "name": "最新", "path": "/latest/"}, {"id": "tag", "name": "标签", "path": "/tag/"}, {"id": "actors", "name": "演员", "path": "/a/"}], "homePath": "/", "searchPath": "/search/?q={kw}", "detailRe": "/v/[A-Za-z0-9]+/?$", "pageMode": "slash", "mode": "tangxin", "remarks": "正片"};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
-function cacheKey(s){let h=5381;const str=String(s);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return CFG.id+'_c_'+h.toString(36)+'_'+str.length;}
+function cacheKey(s){let h=5381;const str=String(s);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return CFG.id+'_c2_'+h.toString(36)+'_'+str.length;}
 async function cached(key,loader){let hit=null;try{const c=host.storage.get(cacheKey(key));if(c){const o=typeof c==='string'?JSON.parse(c):c;if(o&&o.data!==undefined)hit=o;}}catch(e){}
  if(hit&&Date.now()-hit.t<TTL)return hit.data;
  try{const data=await loader();try{host.storage.set(cacheKey(key),JSON.stringify({t:Date.now(),data:data}));}catch(e){}return data;}
@@ -66,6 +66,26 @@ function parseList(html,pageUrl){const items=[];const byId={};
  return items;}
 async function listFromPath(path){const url=CFG.base+path;
  return cached('list:'+path,async function(){const html=await getText(url);return parseList(html,url);});}
+// 演员/标签是索引页（/a/、/tag/，无 /v/ 链接），单独解析成条目，点进去是该演员/标签的视频选集
+function parseIndex(html,prefix){
+ const items=[],seen={};
+ const re=/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;let m;
+ while((m=re.exec(html))!==null){
+  const href=m[1].replace(/&amp;/g,'&');
+  if(href.indexOf(prefix)!==0||href===prefix)continue;
+  const rest=href.slice(prefix.length);
+  if(!rest||rest.indexOf('/')!==rest.length-1)continue;
+  if(seen[href])continue;seen[href]=1;
+  const txt=clean(m[2]);
+  const nm=txt.match(/^(.*?)\s+(\d+)$/);
+  const name=(nm?nm[1]:txt).trim();
+  if(!name||name.length<1)continue;
+  items.push({id:href,title:name.slice(0,40),cover:'',author:'',desc:'',tags:[],
+   remarks:nm?('共'+nm[2]+'部'):(prefix==='/a/'?'演员':'标签')});}
+ return items;}
+async function indexFromPath(path,prefix){
+ return cached('index:'+path,async function(){const html=await getText(CFG.base+path);
+  return parseIndex(html,prefix);});}
 function catPath(cat,page){let p=cat.path;
  if(p.indexOf('{page}')>=0)return p.replace('{page}',String(page));
  if(page<=1)return p;
@@ -132,6 +152,11 @@ export default {
   const f=(arg&&Array.isArray(arg.filters))?arg.filters.map(String):[];
   if(cid==='__filter'||f.length){const hit=f.filter(function(x){return CFG.cats.some(function(c){return c.id===x;});})[0];if(hit)cid=hit;else if(cid==='__filter')cid=CFG.cats[0].id;}
   const cat=CFG.cats.filter(function(c){return c.id===cid;})[0]||CFG.cats[0];
+  if(cat.id==='actors'||cat.id==='tag'){
+   const all=await indexFromPath(cat.path,cat.path);
+   const items=all.slice((page-1)*36,page*36);
+   if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 该分类暂无内容，换个分类试试');
+   return {items:items,page:page,hasMore:page*36<all.length,nextOffset:page+1};}
   const items=await listFromPath(catPath(cat,page));
   if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 该分类暂无内容，换个分类试试');
   return {items:items,page:page,hasMore:items.length>=12,nextOffset:page+1};},
@@ -156,6 +181,19 @@ export default {
   if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 没搜到「'+kw+'」，换个关键词试试');
   return {items:items,page:page,hasMore:items.length>=12,nextOffset:page+1};},
  async detail(arg){const id=String((arg&&arg.id)||'').trim();if(!id)throw host.error('E_PARSE',CFG.name+' 详情参数无效');
+  if(id.indexOf('/a/')===0||id.indexOf('/tag/')===0){
+   const ihtml=await fetchDetailHtml(id);
+   const vids=parseList(ihtml,CFG.base+id);
+   if(!vids.length)throw host.error('E_PARSE',CFG.name+' 该'+(id.indexOf('/a/')===0?'演员':'标签')+'暂无公开视频，换一个试试');
+   let iname='';try{iname=decodeURIComponent(id.replace(/^\/(a|tag)\//,'').replace(/\/$/,''));}catch(e){iname=id;}
+   const eps=vids.slice(0,48).map(function(v,i){return {id:v.id+'#0',name:(i+1)+'. '+v.title.slice(0,36)};});
+   const idesc=[(id.indexOf('/a/')===0?'演员':'标签')+'「'+iname+'」的视频，点哪集播哪部（本页 '+eps.length+' 部）。',
+    '线路名带 '+VER+' 才是新版；播放内核保持「自动」'].join('\n\n');
+   return {title:iname,cover:vids[0].cover||'',
+    coverHeaders:vids[0].cover?{'User-Agent':UA,'Referer':CFG.base+'/'}:undefined,
+    author:'',description:idesc,desc:idesc,tags:[],totalEps:eps.length,
+    episodeLabel:'共'+eps.length+'部',
+    lines:[{name:(id.indexOf('/a/')===0?'演员作品 ':'标签作品 ')+VER,episodes:eps}]};}
   const html=await fetchDetailHtml(id);
   const title=pageTitle(html).replace(new RegExp('\\s*[-_|]\\s*'+CFG.name+'.*$'),'').slice(0,90)||id;
   let cover=metaContent(html,'og:image');cover=cover?absolutize(cover,CFG.base+id):'';if(badPort(cover))cover='';

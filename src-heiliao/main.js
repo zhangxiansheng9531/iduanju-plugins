@@ -1,15 +1,15 @@
-// 黑料网 v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
+// 黑料网 v1.0.3（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
 const CFG = {"base": "https://heiliao.com", "linkRe": "^/archives/\\d+/$", "multi": true, "cats": [{"id": "home", "name": "最新", "path": "/page/{page}/"}, {"id": "hlcg", "name": "频道一", "path": "/hlcg/page/{page}/"}, {"id": "jrrs", "name": "频道二", "path": "/jrrs/page/{page}/"}], "search": "/?s={kw}&paged={page}", "id": "com.idj.heiliao", "name": "黑料网"};
 
-const VER = 'v1.0.2';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
  .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'")
  .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));})
  .replace(/\s+/g,' ').trim();}
-function cacheKey(s){let h=5381;const str=CFG.id+String(s);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return 'c1_'+h.toString(36)+'_'+str.length;}
+function cacheKey(s){let h=5381;const str=CFG.id+String(s);for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return 'c2_'+h.toString(36)+'_'+str.length;}
 function cacheRead(k){try{const c=host.storage.get(cacheKey(k));if(!c)return null;const o=typeof c==='string'?JSON.parse(c):c;return o&&o.data!==undefined?o:null;}catch(e){return null;}}
 function cacheWrite(k,data){try{host.storage.set(cacheKey(k),JSON.stringify({t:Date.now(),data:data}));}catch(e){}}
 async function cached(k,loader){const hit=cacheRead(k);if(hit&&Date.now()-hit.t<TTL)return hit.data;
@@ -148,7 +148,30 @@ async function fetchDetail(id){
   const cover=abs(og(html,'og:image'),url);
   const desc=og(html,'og:description');
   const streams=extractStreams(html,url);
-  return {title:title,cover:cover,desc:desc,streams:streams,url:url};});}
+  const links=extractBodyLinks(html,id);
+  const bodyText=extractBodyText(html);
+  return {title:title,cover:cover,desc:desc,streams:streams,links:links,bodyText:bodyText,url:url};});}
+function bodyRegion(html){
+ const i=html.indexOf('detail-txt');
+ if(i<0)return html;
+ let j=html.indexOf('detail-hot-gossip',i);
+ if(j<0)j=html.indexOf('detail-comment',i);
+ return html.slice(i,j>i?j:html.length);}
+function extractBodyLinks(html,selfId){
+ const seg=bodyRegion(html);const out=[],seen={};
+ const re=/<a\b([^>]*)>([\s\S]*?)<\/a>/gi;let m;
+ while((m=re.exec(seg))!==null){
+  const hm=m[1].match(/href\s*=\s*["']([^"']+)["']/i);if(!hm)continue;
+  const path=clean(hm[1]).replace(/^https?:\/\/[^/]+/i,'');
+  if(!LINK_RE.test(path)||path===selfId||seen[path])continue;
+  seen[path]=1;
+  let t=clean(m[2]).replace(/\s*点击查看[👈\s]*$/,'').trim();
+  out.push({id:path,title:(t||slugTitle(path)).slice(0,40)});
+  if(out.length>=60)break;}
+ return out;}
+function extractBodyText(html){
+ const seg=bodyRegion(html).replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
+ return clean(seg).slice(0,1500);}
 // 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
 // 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
 async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
@@ -202,15 +225,34 @@ export default {
  async detail(arg){const id=String((arg&&arg.id)||'').trim();
   if(!id)throw host.error('E_PARSE',CFG.name+' 详情参数无效');
   const d=await fetchDetail(id);
-  if(!d.streams.length)throw host.error('E_PARSE',CFG.name+' 该内容暂无公开可播放地址，换一部试试');
-  const n=CFG.multi?d.streams.length:1;
-  const desc=[d.desc,'线路名带 '+VER+' 才是新版；播放内核保持「自动」'].filter(Boolean).join('\n\n');
-  return detailResult(d.title,d.cover,desc,[],n);},
+  if(d.streams.length){
+   const n=CFG.multi?d.streams.length:1;
+   const desc=[d.desc,'线路名带 '+VER+' 才是新版；播放内核保持「自动」'].filter(Boolean).join('\n\n');
+   return detailResult(d.title,d.cover,desc,[],n);}
+  if(d.links&&d.links.length){
+   const desc=['这是合集帖，本身没有视频，下面选集是帖子里链的 '+d.links.length+' 个子帖，点哪集播哪帖。',
+    d.bodyText,'线路名带 '+VER+' 才是新版；播放内核保持「自动」'].filter(Boolean).join('\n\n');
+   const r=detailResult(d.title,d.cover,desc,[],d.links.length);
+   r.episodeLabel='共'+d.links.length+'帖';
+   r.lines=[{name:'合集子帖 '+VER,episodes:d.links.map(function(l,i){
+    return {id:String(i),name:(i+1)+'. '+l.title};})}];
+   return r;}
+  const desc2=['这是图文帖，没有视频。',d.bodyText||d.desc,
+   '线路名带 '+VER+' 才是新版'].filter(Boolean).join('\n\n');
+  const r2=detailResult(d.title,d.cover,desc2,[],1);
+  r2.episodeLabel='图文帖';
+  r2.lines=[{name:'图文帖·无视频 '+VER,episodes:[{id:'0',name:'图文帖（无视频）'}]}];
+  return r2;},
  async play(arg){
   const id=String((arg&&(arg.detailId||arg.id))||'').trim();
   const ep=Number((arg&&arg.episodeId)||0)||0;
   if(!id)throw host.error('E_PARSE',CFG.name+' 播放信息无效，返回详情重新进入');
-  const d=await fetchDetail(id);
+  let d=await fetchDetail(id);
+  if(!d.streams.length&&d.links&&d.links.length){
+   const sub=d.links[Math.min(ep,d.links.length-1)];
+   d=await fetchDetail(sub.id);
+   if(!d.streams.length)throw host.error('E_PARSE',CFG.name+' 这个子帖暂无公开可播放地址，换一集试试');}
+  if(!d.streams.length)throw host.error('E_PARSE',CFG.name+' 这是图文帖，没有视频可播');
   let urls=d.streams;
   if(CFG.streamMode==='avgle'){
    if(!urls.length)throw host.error('E_NETWORK',CFG.name+' 暂无可播放地址');
@@ -225,7 +267,7 @@ export default {
    while((mm2=re2.exec(pt))!==null)found.push(mm2[0]);
    urls=found;
   }
-  if(CFG.multi)urls=urls.slice(ep).concat(urls.slice(0,ep));
+  if(CFG.multi&&d.url===CFG.base+id)urls=urls.slice(ep).concat(urls.slice(0,ep));
   const streams=[];
   for(let i=0;i<Math.min(urls.length,3);i++){
    try{streams.push(await toStream('直连'+(i+1)+' '+VER,urls[i],d.url));}catch(e){}
