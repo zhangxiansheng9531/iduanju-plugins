@@ -1,9 +1,9 @@
-// Aggrcine 成人 · MissAV v1.0.1（i短剧 idj1 版，天天更新）
+// Aggrcine 成人 · MissAV v1.0.2（i短剧 idj1 版，天天更新）
 // 数据源：Aggrcine 公开 JSON 接口 MissAV 线路（avca.uazstup.com）。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const NAME = 'Aggrcine 成人 · MissAV';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://avca.uazstup.com';
 const TTL = 10 * 60 * 1000;

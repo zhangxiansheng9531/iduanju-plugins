@@ -1,10 +1,10 @@
-// 心动传媒 v1.0.1（i短剧 idj1 版，天天更新，成人源 adult:true）
+// 心动传媒 v1.0.2（i短剧 idj1 版，天天更新，成人源 adult:true）
 // 数据源：心动传媒公开接口：电影/电视剧/综艺/动漫、搜索、选集；仅免费集可播，付费集不解锁。列表每次打开实时拉取（缓存最多 10 分钟）。
 // 只播公开内容：需登录/付费/权益的内容不破解。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
-const CFG = {"slug": "xindongcm", "name": "心动传媒", "engine": "api", "base": "https://api.xindongcm.com", "mode": "xindong", "api": "https://api.xindongcm.com", "streamReferer": "", "linkRe": "", "searchUrl": "", "cats": [{"id": "all", "name": "全部", "url": ""}, {"id": "1", "name": "电影", "url": ""}, {"id": "2", "name": "电视剧", "url": ""}, {"id": "3", "name": "综艺", "url": ""}, {"id": "4", "name": "动漫", "url": ""}]};
+// 详情线路名带 v1.0.2 才是新版。
+const CFG = {"slug": "xindongcm", "name": "心动传媒", "engine": "api", "base": "https://api.xindongcm.com", "mode": "xindong", "api": "https://api.xindongcm.com", "streamReferer": "", "linkRe": "", "searchUrl": "", "cats": [{"id": "all", "name": "全部", "url": ""}, {"id": "2", "name": "电视剧", "url": ""}]};
 const NAME = CFG.name;
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 
@@ -563,8 +563,9 @@ async function apiList(catId, page, kw) {
     });
     const items = (j.items || []).map(function (v) {
       const eps = Number(v.episode_count) || 0;
+      const free = Number(v.free_episodes) || 0;
       return item(v.id, v.title, v.cover,
-        [eps ? '共' + eps + '集' : '', v.category_name].filter(Boolean).join(' · '),
+        [eps ? (free && free < eps ? ('免费' + free + '集/共' + eps + '集') : ('共' + eps + '集')) : '', v.category_name].filter(Boolean).join(' · '),
         Array.isArray(v.tags) ? v.tags.slice(0, 3) : [], '', v.description);
     });
     return pageResult(items, page, page * 12 < (Number(j.total) || 0));

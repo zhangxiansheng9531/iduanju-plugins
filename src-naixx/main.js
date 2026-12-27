@@ -1,9 +1,9 @@
-// AV-奶香香 v1.0.1（i短剧 idj1 版，天天更新）
+// AV-奶香香 v1.0.3（i短剧 idj1 版，天天更新）
 // 数据源：奶香香 MacCMS 公开采集接口（naixxzy.com）。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const NAME = 'AV-奶香香';
-const VER = 'v1.0.1';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://naixxzy.com';
 const TTL = 10 * 60 * 1000;
@@ -183,10 +183,10 @@ async function classes() {
     const r = await getJson(API + '?ac=list&pg=1');
     const all = (Array.isArray(r.class) ? r.class : [])
       .filter(function (c) { return c && c.type_id && c.type_name; });
-    const hasChild = {};
-    all.forEach(function (c) { if (Number(c.type_pid)) hasChild[String(c.type_pid)] = 1; });
-    // 父分类在采集接口里常为空，只暴露叶子分类
-    return all.filter(function (c) { return !hasChild[String(c.type_id)] && !/采集|教程|公告|说明/.test(c.type_name); })
+    const hasChild = {}, parentName = {};
+    all.forEach(function (c) { if (Number(c.type_pid)) hasChild[String(c.type_pid)] = 1; parentName[String(c.type_id)] = String(c.type_name || ''); });
+    // 父分类在采集接口里常为空，只暴露叶子分类；小说/美图为图文无视频，不暴露
+    return all.filter(function (c) { return !hasChild[String(c.type_id)] && !/采集|教程|公告|说明|小说|美图|图文/.test(c.type_name) && !/小说|美图|图文/.test(parentName[String(c.type_pid)] || ''); })
       .map(function (c) { return { id: String(c.type_id), name: clean(c.type_name) }; });
   });
   classCache = j;
@@ -199,6 +199,7 @@ function epCount(v) {
 }
 function toItem(v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
+  if (/最新入口|回家路|官方公告|防失联|备用入口|永久地址|最新地址|【公告】|公告[:：]/.test(String(v.vod_name)) || /公告|图文/.test(String(v.type_name || ''))) return null; // 纯公告/图文无视频，过滤
   const pic = clean(v.vod_pic || '');
   const cover = (pic && !badPort(pic)) ? abs(pic) : '';
   const n = epCount(v);

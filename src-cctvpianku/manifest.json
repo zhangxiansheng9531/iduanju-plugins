@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.cctvpianku",
   "name": "央视网片库",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "央视网片库（tv.cctv.com/yxg 公开站）：电视剧/动画片/纪录片/特别节目专辑，列表实时拉取，央视明文 HLS 选集播放，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "央视网片库（tv.cctv.com/yxg 公开站）：电视剧/动画片/纪录片/特别节目专辑，列表实时拉取，央视明文 HLS 选集播放，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -1146,7 +1146,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-0lDhXASLjQsuH1FP51WeBSWf7xxfPIDsBQ4kRDzFE2o="
+      "main.js": "sha256-EKSTTn9n9rgjIU1u1WmpdcrHCsJXE2/RwjGpvQhMxuM="
     }
   }
 }

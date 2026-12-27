@@ -1,10 +1,10 @@
-// 海角网（免费） v1.0.1（i短剧 idj1 版，天天更新，成人源 adult:true）
+// 海角网（免费） v1.0.3（i短剧 idj1 版，天天更新，成人源 adult:true）
 // 数据源：海角网公开站：分类/搜索/详情，页面 DPlayer HLS 直连。列表每次打开实时拉取（缓存最多 10 分钟）。
 // 只播公开内容：需登录/付费/权益的内容不破解。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const CFG = {"slug": "haijiao", "name": "海角网（免费）", "engine": "html", "base": "https://haijiaowang.com", "mode": "haijiao", "api": "", "streamReferer": "", "linkRe": "href=[\"\\'](/archives/\\d+/)", "searchUrl": "/search_contents/{kw}/", "cats": [{"id": "home", "name": "最新", "url": "/page/{page}/"}, {"id": "hjyc", "name": "原创", "url": "/category/hjyc/"}, {"id": "hjll", "name": "伦理", "url": "/category/hjll/"}, {"id": "hjcg", "name": "吃瓜", "url": "/category/hjcg/"}]};
 const NAME = CFG.name;
-const VER = 'v1.0.1';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 
@@ -286,9 +286,10 @@ function parseCards(html, linkRe) {
       title = texts[0] || '';
     }
     if (!title) continue;
+    if (/公告|最新入口|回家路|防失联|地址发布|最新地址|备用地址|永久地址|官方通知|站点通知|招募|投稿赚|活动规则|夺宝大奖|年终夺宝|狂欢重磅开启|内容招募/.test(clean(title))) continue; // 纯公告/入口帖无视频，列表过滤
     seen[href] = 1;
     const dur = (win.match(/(\d{1,2}:\d{2}(?::\d{2})?)/) || [])[1] || '';
-    out.push(item(encodeURIComponent(href), title, cover, dur, []));
+    out.push(item(encodeURIComponent(href), title, cover, /图文|图集|图片帖/.test(clean(title)) ? '图文/公告' : dur, []));
   }
   return out;
 }

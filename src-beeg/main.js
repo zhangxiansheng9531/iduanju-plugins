@@ -1,11 +1,11 @@
 
-// Beeg v1.0.1（i短剧 idj1 版，成人源，天天更新）
-// Beeg 公开接口（store.externulls.com）：最新推荐+23 标签分类、按标签/厂牌/演员名搜索、HLS 多画质（240P~1080P 自适应）。列表实时拉取缓存≤10分钟，播放时现取 play_url。只播公开内容，不绕登录/付费。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// Beeg v1.0.2（i短剧 idj1 版，成人源，天天更新）
+// Beeg 公开接口（store.externulls.com）：最新推荐+23 标签分类、按标签/厂牌/演员名搜索、HLS 多画质（240P~1080P 自适应）。列表实时拉取缓存≤10分钟，播放时现取 play_url。只播公开内容，不绕登录/付费。播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME = 'Beeg';
 const SLUG = 'beeg';
 const SITE = 'https://beeg.com';
 const STORE = 'https://store.externulls.com';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -173,9 +173,14 @@ export default{
  async search(arg){const page=pageArg(arg);
   const kw=String((arg&&arg.keyword)||'').trim();
   if(!kw)return{items:[],page:page,hasMore:false};
-  const slug=kw.toLowerCase().replace(/[\s\-_]+/g,'');
+  let slug=kw.toLowerCase().replace(/[\s\-_]+/g,'');
+  const byName=CATS.filter(function(c){return c.name===kw;})[0];
+  if(byName)slug=byName.id;
+  else if(/^[a-z0-9]+$/.test(slug)&&slug.length>=3){
+   const pre=CATS.filter(function(c){return c.id.indexOf(slug)===0;});
+   if(pre.length===1)slug=pre[0].id;}
   if(!/^[a-z0-9]+$/.test(slug))
-   throw host.error('E_PARSE',NAME+' 请用英文标签/厂牌/演员名搜索（如 asian、milf）');
+   throw host.error('E_PARSE',NAME+' 请用英文标签/厂牌/演员名搜索（如 asian、milf），或中文分类名（如 亚洲）');
   let items=[];
   try{items=await listSlug(slug,page);}catch(e){
    if(page===1)throw host.error('E_PARSE',NAME+' 没搜到标签「'+kw+'」，换个英文标签/厂牌/演员名试试');

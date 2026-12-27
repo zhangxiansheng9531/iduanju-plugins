@@ -1,12 +1,12 @@
-// XNXX v1.0.1（i短剧 idj1 版，天天更新）
-// XNXX（www.xnxx.com 公开站，成人源，可能需代理）：日/周/月榜、热门、精选、搜索、单集 HLS/MP4，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// XNXX v1.0.2（i短剧 idj1 版，天天更新）
+// XNXX（www.xnxx.com 公开站，成人源，可能需代理）：日/周/月榜、热门、精选、搜索、单集 HLS/MP4，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
-// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME='XNXX';
 const SLUG='xnxxwww';
 const SITE='https://www.xnxx.com';
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -97,12 +97,12 @@ const CATS=[{id:'day',name:'日榜',path:'/hits/day'},{id:'week',name:'周榜',p
  {id:'best',name:'精选',path:'/best'},
  {id:'asian',name:'亚洲',path:'/search/asian'},{id:'milf',name:'熟女',path:'/search/milf'}];
 function parseCards(html){const out=[],seen={};
- const re=/<a class="title" href="(\/video-[^"]+)" title="([^"]*)">/g;let m;
- const covers={};const cre=/class="thumb-link" href="(\/video-[^"]+)"[\s\S]*?data-src="([^"]+)"/g;let cm;
- while((cm=cre.exec(html))!==null)covers[cm[1]]=cm[2];
+ const re=/<a (?:class="title" )?href="(\/video-[^"]+)" title="([^"]*)">/g;let m;
+ const covers={};const cre=/(?:class="thumb-link" )?href="(\/video-[^"]+)"[^>]*>(?:<img[^>]*?data-src="([^"]+)"|[\s\S]*?data-src="([^"]+)")/g;let cm;
+ while((cm=cre.exec(html))!==null)covers[cm[1]]=cm[2]||cm[3];
  while((m=re.exec(html))!==null){if(seen[m[1]])continue;seen[m[1]]=1;
   const rest=html.slice(m.index,m.index+900);
-  const meta=clean((rest.match(/<span class="left">([\s\S]*?)<\/span>/)||[])[1]||'');
+  const meta=clean((rest.match(/<span class="left">([\s\S]*?)<\/span>/)||rest.match(/class="metadata">([\s\S]*?)<\/p>/)||[])[1]||'');
   out.push(mkItem(m[1].slice(1),m[2],covers[m[1]]||'',meta,'',[],''));}
  return out;}
 async function listUrl(url,page){const items=await cached('list:'+url,async function(){

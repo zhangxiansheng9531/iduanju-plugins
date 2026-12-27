@@ -1,4 +1,4 @@
-// 剧场TV v1.0.1（i短剧 idj1 版，天天更新）
+// 剧场TV v1.0.2（i短剧 idj1 版，天天更新）
 // 数据源：公开影视站 https://www.juchangtv.cc 的公开页面/接口（未使用任何需登录的源包）：
 //   分类列表  GET /t/{typeId}/?page=N        （HTML 卡片解析：电影1/电视剧2/综艺3/动漫4/纪录片20/短剧36/体育38）
 //   搜索      GET /api/v2/page/search?wd=&page=&ads=0
@@ -9,10 +9,10 @@
 // 按约定不移植，某片只有解析线路时详情会明确报错而不是给空壳。
 // 线路排序：云端实测可达的 CDN 家族（bfvvs/kuktxu/xgplay/ryplay）优先，其次站点 domestic_ok
 // 国内节点通过率、health_score 与集数完整度；ppqrrs/mgzy/yzzy 云端 403（疑国内 IP 防盗链），
-// 保留靠后兜底，手机中国网络可能可播。详情线路名/播放行名带 v1.0.1 标记才是新版。
+// 保留靠后兜底，手机中国网络可能可播。详情线路名/播放行名带 v1.0.2 标记才是新版。
 // 列表/详情实时拉取，缓存 ≤10 分钟，失败回退上次成功缓存并在错误里点名路线；播放每次重新取票解析。
 const NAME = '剧场TV';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const BASE = 'https://www.juchangtv.cc';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const CATS = [
@@ -141,6 +141,7 @@ function parseCards(html, catName) {
   blocks.forEach(function (b) {
     const m = b.match(/href="\/v\/(\d+)-[^"]*\.html" title="([^"]+)"/);
     if (!m || seen[m[1]]) return;
+    if (/最新入口|回家路|官方公告|防失联|备用入口|永久地址|最新地址|【公告】|公告[:：]/.test(m[2])) return; // 纯公告/入口帖无视频，列表过滤
     seen[m[1]] = 1;
     const st = b.match(/vod-item-status[^>]*title="([^"]*)"/);
     const actor = b.match(/vod-item-actor[^>]*title="([^"]*)"/);
@@ -395,6 +396,7 @@ export default {
     let items = [];
     rawItems.forEach(function (v) {
       if (!v || !v.vod_id || seen[v.vod_id]) return;
+      if (/最新入口|回家路|官方公告|防失联|备用入口|永久地址|最新地址|【公告】|公告[:：]/.test(String(v.vod_name || ''))) return;
       seen[v.vod_id] = 1;
       const tags = [TYPE_NAME[String(v.type_id)] || '', v.vod_year, v.vod_area].filter(Boolean);
       items.push(toItem(v.vod_id, v.vod_name, [v.vod_pic].concat(v.vod_pic_fallbacks || []),

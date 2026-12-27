@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.modu",
   "name": "TV-魔都动漫",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "author": {
     "name": "Muse"
   },
-  "description": "魔都资源（caiji.moduapi.cc 公开采集接口）：今日更新及全部分类，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "魔都资源（caiji.moduapi.cc 公开采集接口）：今日更新及全部分类，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.4 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -1146,7 +1146,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-3TFj7x28l3vLa0vlG+ULoP764Jnj8ZFFh54Hqds4g48="
+      "main.js": "sha256-YZ0TadwnAVzqxNWZOgDuA+YWNPcGjtsXtc6h0xWtX88="
     }
   }
 }

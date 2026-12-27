@@ -1,12 +1,12 @@
-// 麻豆舍 v1.0.1（i短剧 idj1 版，天天更新）
-// 麻豆舍（madou.club 公开站，成人源，可能需代理）：最新/工作室分类、搜索、单集 HLS（公开 share 页现解析），列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 麻豆舍 v1.0.2（i短剧 idj1 版，天天更新）
+// 麻豆舍（madou.club 公开站，成人源，可能需代理）：最新/工作室分类、搜索、单集 HLS（公开 share 页现解析），列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
-// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME='麻豆舍';
 const SLUG='madouclub';
 const SITE='https://madou.club';
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -101,7 +101,7 @@ const CATS=[{id:'new',name:'最新',path:'/'},
  {id:'hjhr',name:'皇家华人',path:'/category/%e7%9a%87%e5%ae%b6%e5%8d%8e%e4%ba%ba'},
  {id:'tzxs',name:'兔子先生',path:'/category/%e5%85%94%e5%ad%90%e5%85%88%e7%94%9f'},
  {id:'xkwx',name:'星空无限',path:'/category/%e6%98%9f%e7%a9%ba%e6%97%a0%e9%99%90%e4%bc%a0%e5%aa%92'},
- {id:'jdym',name:'精东影业',path:'/category/%e7%b2%be%e4%b8%9c%e5%bd%b1%e4%b8%9c'},
+ {id:'jdym',name:'精东影业',path:'/category/%E7%B2%BE%E4%B8%9C%E5%BD%B1%E4%B8%9A'},
  {id:'xb',name:'杏吧',path:'/category/%e6%9d%8f%e5%90%a7'},
  {id:'lbcm',name:'乐播传媒',path:'/category/%e4%b9%90%e6%92%ad%e4%bc%a0%e5%aa%92'},
  {id:'dxcm',name:'大象传媒',path:'/category/%e5%a4%a7%e8%b1%a1%e4%bc%a0%e5%aa%92'}];

@@ -1,10 +1,10 @@
-// 奈飞工厂 v1.0.2（i短剧 idj1 版，天天更新）
-// 奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
+// 奈飞工厂 v1.0.3（i短剧 idj1 版，天天更新）
+// 奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.2 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const NAME = '奈飞工厂';
-const VER = 'v1.0.2';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const SITE = 'https://netflixgc.tv';
 const TTL = 10 * 60 * 1000;
@@ -225,7 +225,8 @@ function parseCards(html, catName) {
     const seg = html.slice(Math.max(0, m.index - 200), m.index + 900);
     if (!m[2]) {
       const fwd = html.slice(m.index, m.index + 700);
-      const tm = fwd.match(/title="([^"]+)"/) || fwd.match(/alt="([^"]+)"/);
+      const tm = fwd.match(/title="([^"]+)"/) || fwd.match(/alt="([^"]+)"/) ||
+        fwd.match(/<h[23][^>]*>([^<]+)<\/h[23]>/) || seg.match(/alt="([^"]+)"/);
       m[2] = tm ? tm[1] : '';
     }
     const coverM = seg.match(/data-(?:original|src)="([^"]+)"/) ||

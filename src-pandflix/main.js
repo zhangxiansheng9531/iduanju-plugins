@@ -1,10 +1,10 @@
-// PandFlix v1.0.2（i短剧 idj1 版，天天更新）
-// PandFlix（pandflix.com 公开采集接口）：今日更新/电影/电视剧/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
+// PandFlix v1.0.3（i短剧 idj1 版，天天更新）
+// PandFlix（pandflix.com 公开采集接口）：今日更新/电影/电视剧/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.2 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const NAME = 'PandFlix';
-const VER = 'v1.0.2';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://pandflix.com';
 const TTL = 10 * 60 * 1000;
@@ -194,7 +194,7 @@ function parseEpId(raw) {
 
 // MacCMS 公开采集接口（/api.php/provide/vod/）参数化实现
 const SOURCES = [{"base": "https://pandflix.com"}];
-const SKIP_CAT = /里番|成人|福利|伦理片/;
+const SKIP_CAT = /里番|成人|福利|伦理片|子类\d*|蓝光精品|公告|教程|说明/;
 async function apiList(src, params) {
   const j = await httpJson(src.base + '/api.php/provide/vod/?' + qs(params), {
     headers: { 'User-Agent': UA, 'Accept': 'application/json', 'Referer': src.base + '/' }
@@ -230,6 +230,7 @@ async function categories() {
 function toItem(srcIdx, v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
   if (SKIP_CAT.test(String(v.type_name || ''))) return null;
+  if (/最新入口|回家路|回家的路|防失联|防走失|永久地址|最新地址|官方公告|站点公告|发布页|收藏本站/.test(clean(v.vod_name))) return null;
   const remarks = [v.vod_remarks, v.vod_year, v.vod_area,
     Number(v.vod_score) > 0 ? ('评分' + Number(v.vod_score).toFixed(1)) : '']
     .filter(Boolean).join(' · ');

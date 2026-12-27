@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.netflixgc",
   "name": "奈飞工厂",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -1146,7 +1146,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-D1bUGFqucoqfefyuplm7rv6PU3gJ31J5CGBgeb87nSM="
+      "main.js": "sha256-GONs1U9maMNin4L9f73jEmwUcuLAG+0Pfe6nqVgXGkE="
     }
   }
 }

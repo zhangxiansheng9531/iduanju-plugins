@@ -1,9 +1,9 @@
-// AV-精品资源 v1.0.1（i短剧 idj1 版，天天更新）
+// AV-精品资源 v1.0.2（i短剧 idj1 版，天天更新）
 // 数据源：精品资源 MacCMS 公开采集接口（jingpinx.com）。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const NAME = 'AV-精品资源';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://www.jingpinx.com';
 const TTL = 10 * 60 * 1000;
@@ -186,7 +186,8 @@ async function classes() {
     const hasChild = {};
     all.forEach(function (c) { if (Number(c.type_pid)) hasChild[String(c.type_pid)] = 1; });
     // 父分类在采集接口里常为空，只暴露叶子分类
-    return all.filter(function (c) { return !hasChild[String(c.type_id)] && !/采集|教程|公告|说明/.test(c.type_name); })
+    const EMPTY=['监控摄像头','成人综艺','为国争光','少女破处','人兽典藏','中文剧情','女同口交','重口味','同人动漫','东南亚'];
+    return all.filter(function (c) { return !hasChild[String(c.type_id)] && EMPTY.indexOf(clean(c.type_name))<0 && !/采集|教程|公告|说明/.test(c.type_name); })
       .map(function (c) { return { id: String(c.type_id), name: clean(c.type_name) }; });
   });
   classCache = j;
@@ -199,6 +200,7 @@ function epCount(v) {
 }
 function toItem(v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
+  if (/最新入口|回家路|回家的路|防失联|防走失|永久地址|最新地址|官方公告|站点公告|发布页|收藏本站/.test(clean(v.vod_name)) || /公告/.test(String(v.type_name||''))) return null;
   const pic = clean(v.vod_pic || '');
   const cover = (pic && !badPort(pic)) ? abs(pic) : '';
   const n = epCount(v);

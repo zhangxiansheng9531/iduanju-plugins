@@ -1,10 +1,10 @@
-// 18j.tv v1.0.1（i短剧 idj1 版，天天更新，成人源 adult:true）
+// 18j.tv v1.0.2（i短剧 idj1 版，天天更新，成人源 adult:true）
 // 数据源：18j.tv 公开站 MacCMS 接口：全部/伦理等频道实时拉取、搜索、多线路选集。列表每次打开实时拉取（缓存最多 10 分钟）。
 // 只播公开内容：需登录/付费/权益的内容不破解。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const CFG = {"slug": "hg18j", "name": "18j.tv", "engine": "maccms", "base": "https://18j.tv", "mode": "", "api": "", "streamReferer": "", "linkRe": "", "searchUrl": "", "cats": [{"id": "all", "name": "全部", "url": ""}, {"id": "24", "name": "频道24", "url": ""}]};
 const NAME = CFG.name;
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 
@@ -188,24 +188,25 @@ async function maccmsList(params) {
   return j;
 }
 function maccmsItem(v) {
+  if (!v || /最新入口|回家路|回家的路|防失联|防走失|永久地址|最新地址|官方公告|站点公告|发布页|收藏本站/.test(clean(v.vod_name || '')) || /公告/.test(String(v.type_name || ''))) return null;
   const remarks = [v.vod_remarks, v.vod_year, v.type_name].filter(Boolean).join(' · ');
   return item(v.vod_id, v.vod_name, v.vod_pic, remarks, [v.type_name].filter(Boolean), v.vod_actor, v.vod_content);
 }
 async function maccmsHome() {
   const j = await cached('home', function () { return maccmsList({ ac: 'detail', pg: 1 }); });
-  return (j.list || []).map(maccmsItem);
+  return (j.list || []).map(maccmsItem).filter(Boolean);
 }
 async function maccmsCategory(catId, page) {
   const params = { ac: 'detail', pg: page };
   if (catId && catId !== 'all') params.t = catId;
   const j = await cached('cat:' + catId + ':' + page, function () { return maccmsList(params); });
-  return pageResult((j.list || []).map(maccmsItem), page, page < (Number(j.pagecount) || 1));
+  return pageResult((j.list || []).map(maccmsItem).filter(Boolean), page, page < (Number(j.pagecount) || 1));
 }
 async function maccmsSearch(kw, page) {
   const j = await cached('search:' + kw + ':' + page, function () {
     return maccmsList({ ac: 'detail', wd: kw, pg: page });
   });
-  return pageResult((j.list || []).map(maccmsItem), page, page < (Number(j.pagecount) || 1));
+  return pageResult((j.list || []).map(maccmsItem).filter(Boolean), page, page < (Number(j.pagecount) || 1));
 }
 function maccmsLines(v) {
   const froms = String(v.vod_play_from || '').split('$$$');

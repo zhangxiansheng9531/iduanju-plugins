@@ -1,9 +1,9 @@
-// 乐播资源 v1.0.1（i短剧 idj1 版，天天更新）
+// 乐播资源 v1.0.3（i短剧 idj1 版，天天更新）
 // 数据源：乐播资源 MacCMS 公开采集接口（lbapi9.com）。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const NAME = '乐播资源';
-const VER = 'v1.0.1';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://lbapi9.com';
 const TTL = 10 * 60 * 1000;
@@ -199,6 +199,8 @@ function epCount(v) {
 }
 function toItem(v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
+  if (/公告|最新入口|回家路|防失联|备用入口|永久地址|发布页|图文帖/.test(String(v.vod_name))) return null;
+  if (v.vod_play_url !== undefined && !String(v.vod_play_url).trim()) return null;
   const pic = clean(v.vod_pic || '');
   const cover = (pic && !badPort(pic)) ? abs(pic) : '';
   const n = epCount(v);

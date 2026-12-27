@@ -1,9 +1,9 @@
-// 汤头条 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 汤头条 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://ttt520.com 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const CFG={"id": "ttt520", "name": "汤头条", "base": "https://ttt520.com", "cats": [{"id": "guochantanhua", "name": "国产探花", "path": "/cn/guochantanhua"}, {"id": "guochanzhubo", "name": "国产主播", "path": "/cn/guochanzhubo"}, {"id": "chiguaheiliao", "name": "吃瓜黑料", "path": "/cn/chiguaheiliao"}, {"id": "xueshengxiaoyuan", "name": "学生校园", "path": "/cn/xueshengxiaoyuan"}, {"id": "guochanzipai", "name": "国产自拍", "path": "/cn/guochanzipai"}, {"id": "guochantoupai", "name": "国产偷拍", "path": "/cn/guochantoupai"}, {"id": "guochanwanghong", "name": "国产网红", "path": "/cn/guochanwanghong"}, {"id": "guochanhuwai", "name": "国产户外", "path": "/cn/guochanluanlun"}], "homePath": "/", "searchPath": "/?q={kw}", "detailRe": "/cn/video/\\d+$", "pageMode": "query", "mode": "", "remarks": "正片"};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -55,7 +55,7 @@ function parseList(html,pageUrl){const items=[];const byId={};
   if(!title)title=attr(m[1]+m[3],'title');
   if(!title)title=clean(inner);
   title=clean(title).slice(0,90);
-  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募/.test(title))continue;
+  if(title.length<2)continue;if(/招募|投稿赚|公告|活动规则|内容招募|最新入口|回家路|防失联|备用入口|备用地址|永久地址|发布页|纯图文|图文帖|无视频/.test(title))continue;
   cover=cover?absolutize(cover,pageUrl):'';if(badPort(cover))cover='';
   if(/loading|placeholder|logo|icon/i.test(cover))cover='';
   const exist=byId[id];

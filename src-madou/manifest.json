@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.madou",
   "name": "麻豆视频",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "麻豆视频（https://madou.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "麻豆视频（https://madou.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -29,14 +29,16 @@
       "lbjx9.com",
       "madou.io",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "*.97img.com"
     ],
     "media": [
       "*.cdn2020.com",
       "*.lbjx9.com",
       "*.madou.io",
       "lbjx9.com",
-      "madou.io"
+      "madou.io",
+      "*.97img.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -44,7 +46,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-Q+YGHFrUosUWeyvWLrMOycsNj9r2AqeU69uAWTswMHk="
+      "main.js": "sha256-MNxucKxgU+sj8wirBRU3uNddoUuvCUYCyg4FbCpZM/s="
     }
   }
 }

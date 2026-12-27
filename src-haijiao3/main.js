@@ -1,8 +1,8 @@
-// 海角网-分类源 v1.0.1（i短剧 idj1 版，成人源，hjw01.com 公开站 SSR）
+// 海角网-分类源 v1.0.2（i短剧 idj1 版，成人源，hjw01.com 公开站 SSR）
 // 分类/热门/今日更新/搜索/详情 HLS，列表实时拉取天天更新；封面为站点加密图，插件不显示封面。
-// 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 const NAME = '海角网-分类源';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://www.hjw01.com';
 const TTL = 10 * 60 * 1000;
@@ -155,6 +155,7 @@ function parseCards(html) {
     if (seen[m[1]]) continue;
     const title = clean(m[2]);
     if (!title) continue;
+    if (/公告|最新入口|回家路|防失联|防走失|备用(域名|地址|入口)|官方(入口|地址|域名)|域名(更换|更新)|网站维护/.test(title)) continue; // 纯公告帖无视频，过滤
     seen[m[1]] = 1;
     // 封面为 AES 加密图（非普通图片字节），不给封面，避免裂图
     out.push({

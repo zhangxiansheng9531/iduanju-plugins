@@ -1,10 +1,10 @@
-// AI色 v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
+// AI色 v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
 // cmyy.dblawqg.com 公开站：最新/AI短剧/普通视频/五分类，详情分集 HLS（stream11.shdtjx.cn）。
-// 图集图文不做；只播公开内容，不绕登录/年龄门/付费；播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 图集图文不做；只播公开内容，不绕登录/年龄门/付费；播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME='AI色';const SLUG='aise';
 const SITE='https://cmyy.dblawqg.com';
 const STREAM='https://stream11.shdtjx.cn';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -99,7 +99,7 @@ const CATS=[{id:'home',name:'最新',path:'/'},{id:'series',name:'AI短剧',path
  {id:'ns-category-4',name:'成人卡通',path:'/list/ns-category-4'},
  {id:'ns-category-12',name:'同性自慰',path:'/list/ns-category-12'}];
 function parseCards(html){const out=[],seen={};
- const re=/<a[^>]+href="\/watch\/(mc-[0-9a-f]+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
+ const re=/<a[^>]+href="\/watch\/(mc-[0-9a-f]+|ns-video-\d+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
  while((m=re.exec(html))!==null){if(seen[m[1]])continue;
   const inner=m[2];
   const cover=(inner.match(/<img[^>]+src="([^"]+)"/)||[])[1]||'';
@@ -177,7 +177,7 @@ export default{
    throw host.error('E_PARSE',NAME+' 没搜到「'+kw+'」（站内搜索为前端页，插件按最新/AI短剧/普通视频标题匹配），换个关键词试试');
   return{items:items,page:page,hasMore:false};},
  async detail(arg){const id=String((arg&&arg.id)||'').trim();
-  if(!/^mc-[0-9a-f]+$/i.test(id))throw host.error('E_PARSE',NAME+' 详情参数无效');
+  if(!/^(mc-[0-9a-f]+|ns-video-\d+)$/i.test(id))throw host.error('E_PARSE',NAME+' 详情参数无效');
   const html=await watchHtml(id);
   const title=clean((html.match(/<title>([^<]+)<\/title>/)||[])[1]||id)
    .replace(/\s*·\s*AI色.*$/,'');

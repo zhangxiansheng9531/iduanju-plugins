@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.cg51v2",
   "name": "51吃瓜网",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "51吃瓜网（cell/below/ah.zztwrjzd.cc 多镜像公开站，与旧 com.idj.cg51 并存）：今日吃瓜/必看大瓜/热门大瓜等 26 个频道、搜索、多段 HLS，列表实时拉取天天更新。图文帖无视频。 播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "51吃瓜网（cell/below/ah.zztwrjzd.cc 多镜像公开站，与旧 com.idj.cg51 并存）：今日吃瓜/必看大瓜/热门大瓜等 26 个频道、搜索、多段 HLS，列表实时拉取天天更新。图文帖无视频。 播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -46,7 +46,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-q8qe1n3iEz/iqMujv46gkQwJeUnfmiHvLoZYVaC5GG8="
+      "main.js": "sha256-0uhGjyrWnEIR41og1UdivfbUcf6I6MWIYqHZot/VWmI="
     }
   }
 }

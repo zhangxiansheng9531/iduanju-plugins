@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.naixx",
   "name": "AV-奶香香",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-奶香香（奶香香 MacCMS 公开采集接口（naixxzy.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "AV-奶香香（奶香香 MacCMS 公开采集接口（naixxzy.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -27,7 +27,8 @@
       "guzwiayz.com",
       "naixxzy.com",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "www.naixxzy.com"
     ],
     "media": [
       "*.vostrely.com",
@@ -40,7 +41,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-XLRbZs5yiIB6Y95NSLN9IT6NNe0voL0XBQ0G7W8owMw="
+      "main.js": "sha256-NdrKMflM4r9J9LGUenPhdwm8+n2xilqIuqImxHYorQw="
     }
   }
 }

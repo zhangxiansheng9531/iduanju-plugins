@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.beeg",
   "name": "Beeg",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "Beeg（成人源，公开接口）：最新推荐+23 标签分类、按英文标签/厂牌/演员名搜索、HLS 多画质 240P~1080P，列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "Beeg（成人源，公开接口）：最新推荐+23 标签分类、按英文标签/厂牌/演员名搜索、HLS 多画质 240P~1080P，列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -42,7 +42,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-LVOyj1ac2yk+kVYWI8wVEjQb5X/E5g+FcToU9SU9cHk="
+      "main.js": "sha256-DHTiAYYVFTQaDN/VcBdPL7Q0je2hJTOoZSBdP7nu7O0="
     }
   }
 }

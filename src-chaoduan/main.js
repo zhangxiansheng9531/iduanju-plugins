@@ -1,9 +1,9 @@
-// 超短剧 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 超短剧 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://chaoduan.net 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const CFG={"id": "chaoduan", "name": "超短剧", "base": "https://chaoduan.net", "cats": [{"id": "explore", "name": "探索", "path": "/explore"}, {"id": "new", "name": "最新", "path": "/explore?sort=new"}, {"id": "hot", "name": "热播", "path": "/explore?sort=hot"}, {"id": "rank", "name": "排行榜", "path": "/rank"}], "homePath": "/", "searchPath": "/search?q={kw}", "detailRe": "/drama/[A-Za-z0-9]+$", "pageMode": "query", "mode": "chaoduan", "remarks": "正片"};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -55,7 +55,12 @@ function parseList(html,pageUrl){const items=[];const byId={};
   if(!title)title=attr(m[1]+m[3],'title');
   if(!title)title=clean(inner);
   title=clean(title).slice(0,90);
-  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募/.test(title))continue;
+  if(/立即观看|^详情$/.test(title)){const pre=html.slice(Math.max(0,m.index-2500),m.index);
+   const hm=pre.match(/hero-title[^>]*>([^<]+)</g);const am=pre.match(/<img\b[^>]*alt=["'][^"']+["']/g);
+   if(hm&&hm.length)title=clean(hm[hm.length-1].split('>').pop().replace(/<$/,''));
+   else if(am&&am.length)title=attr(am[am.length-1],'alt');
+   if(!cover){const cm=pre.match(/<img\b[^>]*src=["'][^"']+["']/g);if(cm&&cm.length)cover=attr(cm[cm.length-1],'src');}}
+  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募|最新入口|回家路|公告|图文帖/.test(title))continue;
   cover=cover?absolutize(cover,pageUrl):'';if(badPort(cover))cover='';
   if(/loading|placeholder|logo|icon/i.test(cover))cover='';
   const exist=byId[id];

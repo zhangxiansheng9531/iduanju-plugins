@@ -1,10 +1,10 @@
-// KissJAV v1.0.1（i短剧 idj1 版，天天更新，成人源 adult:true）
+// KissJAV v1.0.2（i短剧 idj1 版，天天更新，成人源 adult:true）
 // 数据源：KissJAV 公开站：最新/热门频道、搜索、详情 MP4 直连。列表每次打开实时拉取（缓存最多 10 分钟）。
 // 只播公开内容：需登录/付费/权益的内容不破解。播放内核保持「自动」。
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const CFG = {"slug": "kissjav", "name": "KissJAV", "engine": "html", "base": "https://kissjav.li", "mode": "kissjav", "api": "", "streamReferer": "", "linkRe": "href=[\"\\'](https://kissjav\\.li/video/\\d+/[^\"\\']+)", "searchUrl": "/search/?s={kw}", "cats": [{"id": "latest", "name": "最新", "url": "/latest-updates/{page}/"}, {"id": "popular", "name": "热门", "url": "/most-popular/{page}/?sort_by=video_viewed"}]};
 const NAME = CFG.name;
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 

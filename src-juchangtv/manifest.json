@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.juchangtv",
   "name": "剧场TV",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "剧场TV 公开站直连（电影/电视剧/综艺/动漫/纪录片/短剧/体育，列表搜索详情每次打开实时拉取、天天更新；只移植直出线路，解析线路不移植。详情线路名带 v1.0.1 才是新版，播放内核保持自动）",
+  "description": "剧场TV 公开站直连（电影/电视剧/综艺/动漫/纪录片/短剧/体育，列表搜索详情每次打开实时拉取、天天更新；只移植直出线路，解析线路不移植。详情线路名带 v1.0.2 才是新版，播放内核保持自动）",
   "type": "video",
   "adult": false,
   "language": [
@@ -582,7 +582,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-Ci+gyBW7yNwXkz+fjBIUO6hKV+3LPwNdc4sk7P4F+c4="
+      "main.js": "sha256-czYa+X2AoRxr49LzXnyvUtGK295zEAUXtDLKCvVQ1nY="
     }
   }
 }

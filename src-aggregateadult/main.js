@@ -1,10 +1,10 @@
-// 采集站聚合成人版 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 采集站聚合成人版 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：pz.v88.qzz.io 公开配置（source=jingjian）中的成人 MacCMS 采集站，
 // 插件内直连各站公开 /api.php/provide/vod/ 接口（云端实测可达的 https 站），免登录实时拉取（缓存≤10分钟）。
-// 分类=采集站，搜索跨站合并。只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 分类=采集站，搜索跨站合并。只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const CFG={"id": "aggregateadult", "name": "采集站聚合成人版", "base": "https://pz.v88.qzz.io", "sites": [{"name": "麻豆视频", "api": "https://91md.me/api.php/provide/vod"}, {"name": "155资源", "api": "https://155api.com/api.php/provide/vod"}, {"name": "玉兔资源", "api": "https://apiyutu.com/api.php/provide/vod"}, {"name": "老色P资源", "api": "https://apilsbzy1.com/api.php/provide/vod"}, {"name": "黄色仓库", "api": "https://hsckzy.xyz/api.php/provide/vod"}, {"name": "大奶子资源", "api": "https://apidanaizi.com/api.php/provide/vod"}, {"name": "jkun资源", "api": "https://jkunzyapi.com/api.php/provide/vod"}, {"name": "乐播资源", "api": "https://lbapi9.com/api.php/provide/vod"}, {"name": "奶香资源", "api": "https://naixxzy.com/api.php/provide/vod"}, {"name": "森林资源", "api": "https://beiyong.slapibf.com/api.php/provide/vod"}, {"name": "辣椒资源", "api": "https://apilj.com/api.php/provide/vod"}, {"name": "鲨鱼资源", "api": "https://shayuapi.com/api.php/provide/vod"}, {"name": "滴滴资源", "api": "https://api.ddapi.cc/api.php/provide/vod"}, {"name": "黑料资源", "api": "https://www.heiliaozyapi.com/api.php/provide/vod"}, {"name": "桃花资源", "api": "https://thzy1.me/api.php/provide/vod"}, {"name": "精品资源", "api": "https://www.jingpinx.com/api.php/provide/vod"}]};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -49,7 +49,7 @@ async function siteApi(site,params){const qs=Object.keys(params).filter(function
  const r=await httpText(site.api+'/?'+qs,{headers:{'Accept':'application/json'}});
  if(r.status<200||r.status>=300)throw new Error(site.name+' HTTP '+r.status);
  return parseJson(r.body);}
-function toItem(site,si,v){if(!v||!v.vod_id)return null;let cover=String(v.vod_pic||'');if(badPort(cover))cover='';
+function toItem(site,si,v){if(!v||!v.vod_id)return null;if(/最新入口|回家路|回家的路|防失联|防走失|永久地址|最新地址|官方公告|站点公告|发布页|收藏本站/.test(clean(v.vod_name||''))||/公告/.test(String(v.type_name||'')))return null;let cover=String(v.vod_pic||'');if(badPort(cover))cover='';
  const remarks=[site.name];if(v.vod_remarks)remarks.push(clean(v.vod_remarks));if(v.type_name)remarks.push(clean(v.type_name));
  return {id:si+':'+v.vod_id,title:clean(v.vod_name)||String(v.vod_id),cover:cover,
   coverHeaders:cover?{'User-Agent':UA,'Referer':CFG.base+'/'}:undefined,
@@ -113,8 +113,10 @@ export default {
   return {items:r.items,page:page,hasMore:r.pagecount?page<r.pagecount:r.items.length>=10,nextOffset:page+1};},
  async search(arg){const page=Math.max(1,Number(arg&&arg.page)||1);const kw=String((arg&&arg.keyword)||'').trim();
   if(!kw)return {items:[],page:page,hasMore:false};
-  const results=await Promise.all(CFG.sites.map(async function(site,si){
-   try{const r=await siteList(si,{wd:kw},page);return r.items;}catch(e){return [];}}));
+  const results=[];for(let bi=0;bi<CFG.sites.length;bi+=4){
+   const batch=await Promise.all(CFG.sites.slice(bi,bi+4).map(async function(site,off){
+    try{const r=await siteList(bi+off,{wd:kw},page);return r.items;}catch(e){return [];}}));
+   batch.forEach(function(x){results.push(x);});}
   let items=[];results.forEach(function(list){items=items.concat(list.slice(0,6));});
   const seen={};items=items.filter(function(it){const k=it.title;if(seen[k])return false;seen[k]=1;return true;});
   if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 没搜到「'+kw+'」，换个关键词试试');

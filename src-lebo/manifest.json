@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.lebo",
   "name": "乐播资源",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "乐播资源（乐播资源 MacCMS 公开采集接口（lbapi9.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "乐播资源（乐播资源 MacCMS 公开采集接口（lbapi9.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -27,7 +27,8 @@
       "*.lbsl2026.com",
       "lbapi9.com",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "www.lbapi9.com"
     ],
     "media": [
       "*.lbp261111.top",
@@ -40,7 +41,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-6B84xUSo9OeDy2lNKB0zEhOAAxm2n+aqzR9lefmoLcs="
+      "main.js": "sha256-L3k9oI0goB2toeXGJkVgzDVPuDc9ltmD1MamzbMV/f0="
     }
   }
 }

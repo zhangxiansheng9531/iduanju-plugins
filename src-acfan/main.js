@@ -1,9 +1,9 @@
-// AcFan 动漫 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// AcFan 动漫 v1.0.3（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://sdp2.o7foi1ui.work 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
-const CFG={"id": "acfan", "name": "AcFan 动漫", "base": "https://sdp2.o7foi1ui.work", "cats": [{"id": "latest", "name": "最新", "path": "/category/latest"}, {"id": "liban", "name": "里番", "path": "/category/3/2072212947517390849"}, {"id": "manju", "name": "Ai漫剧", "path": "/category/MANJU/2089978565981192194"}, {"id": "paomian", "name": "泡面番", "path": "/category/ITEM_LI9_TWI_N6Y/2072654840359600130"}, {"id": "motion", "name": "Motion Anime", "path": "/category/MOTION_ANIME/2072654931050029058"}, {"id": "3dcg", "name": "3DCG", "path": "/category/2/2072212891277045761"}, {"id": "2d", "name": "2D动画", "path": "/category/2D/2072655119809298434"}, {"id": "ai", "name": "AI生成", "path": "/category/AI/2072655204107608066"}, {"id": "mmd", "name": "MMD", "path": "/category/MMD/2072655243595792385"}, {"id": "guochan", "name": "国产动漫", "path": "/category/GC/2075051039321464834"}, {"id": "cos", "name": "Cosplay", "path": "/category/COSPLAY/2075576278568513538"}, {"id": "recommend", "name": "站长推荐", "path": "/recommend"}], "homePath": "/", "searchPath": "/search?q={kw}", "detailRe": "/watch/[A-Za-z0-9]+$", "pageMode": "query", "mode": "", "remarks": "正片"};
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.3 才是新版。
+const CFG={"id": "acfan", "name": "AcFan 动漫", "base": "https://sdp2.o7foi1ui.work", "cats": [{"id": "latest", "name": "最新", "path": "/category/latest"}, {"id": "liban", "name": "里番", "path": "/category/3/2072212947517390849"}, {"id": "manju", "name": "Ai漫剧", "path": "/category/MANJU/2089978565981192194"}, {"id": "paomian", "name": "泡面番", "path": "/category/ITEM_LI9_TWI_N6Y/2072654840359600130"}, {"id": "motion", "name": "Motion Anime", "path": "/category/MOTION_ANIME/2072654931050029058"}, {"id": "3dcg", "name": "3DCG", "path": "/category/2/2072212891277045761"}, {"id": "2d", "name": "2D动画", "path": "/category/2D/2072655119809298434"}, {"id": "ai", "name": "AI生成", "path": "/category/AI/2072655204107608066"}, {"id": "mmd", "name": "MMD", "path": "/category/MMD/2072655243595792385"}, {"id": "guochan", "name": "国产动漫", "path": "/category/GC/2075051039321464834"}, {"id": "cos", "name": "Cosplay", "path": "/category/COSPLAY/2075576278568513538"}], "homePath": "/", "searchPath": "/search?q={kw}", "detailRe": "/watch/[A-Za-z0-9]+$", "pageMode": "query", "mode": "", "remarks": "正片"};
 
-const VER='v1.0.1';
+const VER='v1.0.3';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -55,7 +55,7 @@ function parseList(html,pageUrl){const items=[];const byId={};
   if(!title)title=attr(m[1]+m[3],'title');
   if(!title)title=clean(inner);
   title=clean(title).slice(0,90);
-  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募/.test(title))continue;
+  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募|最新入口|回家路|防失联|备用入口|永久地址|最新地址|【公告】/.test(title))continue;
   cover=cover?absolutize(cover,pageUrl):'';if(badPort(cover))cover='';
   if(/loading|placeholder|logo|icon/i.test(cover))cover='';
   const exist=byId[id];

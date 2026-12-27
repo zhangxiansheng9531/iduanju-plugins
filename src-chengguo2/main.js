@@ -1,10 +1,10 @@
-// 橙果短剧 v1.0.1（i短剧 idj1 版，天天更新）
-// 橙果短剧（love-with-regret.duibai.xin 公开站，与 chengguodj.com 的橙果是不同站）：全部/橙果原创/AI短剧/真人短剧/AI魔改/AI漫剧、搜索、选集 HLS，列表实时拉取天天更新。超前点播集需站点会员，不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 橙果短剧 v1.0.2（i短剧 idj1 版，天天更新）
+// 橙果短剧（love-with-regret.duibai.xin 公开站，与 chengguodj.com 的橙果是不同站）：全部/橙果原创/AI短剧/真人短剧/AI魔改/AI漫剧、搜索、选集 HLS，列表实时拉取天天更新。超前点播集需站点会员，不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const NAME = '橙果短剧';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://love-with-regret.duibai.xin';
 const TTL = 10 * 60 * 1000;
@@ -211,7 +211,6 @@ const CATS=[
  {id:'all',name:'全部',path:'/b'},
  {id:'yuanchuang',name:'橙果原创',path:'/c/yuanchuang'},
  {id:'aiduanju',name:'AI短剧',path:'/c/aiduanju'},
- {id:'zhenren',name:'真人短剧',path:'/c/zhenren'},
  {id:'mogai',name:'AI魔改',path:'/c/mogai'},
  {id:'manju',name:'AI漫剧',path:'/c/manju'}
 ];

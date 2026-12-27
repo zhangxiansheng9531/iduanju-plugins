@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.sevenitv",
   "name": "飘花播播 7itv",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "飘花播播（7itv.com 公开站）：今日更新/电影/剧集/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "飘花播播（7itv.com 公开站）：今日更新/电影/剧集/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -580,7 +580,8 @@
       "www.pianyes.com",
       "www.yinhuadm.xyz",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "*.gghhij.com"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1138,7 +1139,8 @@
       "www.jianpian.tv",
       "www.mdzyapi.com",
       "www.pianyes.com",
-      "www.yinhuadm.xyz"
+      "www.yinhuadm.xyz",
+      "*.gghhij.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -1146,7 +1148,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-QKkfS7c/Cc0kRr/HxTvjlJk3bqSe0wkiyP/DxznBLcM="
+      "main.js": "sha256-q33tW9+5zN29RzjXBPvJ4wzRp6tVATvSjiD282PQhw8="
     }
   }
 }

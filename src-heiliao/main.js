@@ -1,8 +1,8 @@
-// 黑料网 v1.0.3（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
+// 黑料网 v1.0.4（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.4 才是新版。
 const CFG = {"base": "https://heiliao.com", "linkRe": "^/archives/\\d+/$", "multi": true, "cats": [{"id": "home", "name": "最新", "path": "/page/{page}/"}, {"id": "hlcg", "name": "频道一", "path": "/hlcg/page/{page}/"}, {"id": "jrrs", "name": "频道二", "path": "/jrrs/page/{page}/"}], "search": "/?s={kw}&paged={page}", "id": "com.idj.heiliao", "name": "黑料网"};
 
-const VER = 'v1.0.3';
+const VER = 'v1.0.4';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -93,6 +93,7 @@ function parseList(html,pageUrl){
   title=title.replace(/\s*\d{1,2}:\d{2}(:\d{2})?\s*$/,'').trim();
   if(!title||title.length<2)title=slugTitle(path);
   if(/^(home|login|register|sign up|next|prev|首页|登录|注册)$/i.test(title))continue;
+  if(/最新入口|回家路|防失联|永久地址|地址发布|发布页|收藏本站|本站公告|网站公告|公告帖|域名更换|新域名|备用地址|防屏蔽/.test(title))continue; // 纯公告帖无视频，列表过滤
   const dur=(clean(inner).match(/\b\d{1,2}:\d{2}(:\d{2})?\b/)||[])[0]||'';
   seen[id]=1;
   items.push({id:id,title:title.slice(0,120),cover:cover,

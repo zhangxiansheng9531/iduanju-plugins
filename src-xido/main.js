@@ -1,9 +1,9 @@
-// x豆视频 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// x豆视频 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // x豆视频（xido.foo 公开站，数据经 Scrolller 公开 GraphQL 接口）：有声精选/有声最新/无声精选/TikTok精选竖屏短视频，搜索填 Reddit 板块名（如 tiktokthots），MP4 原画直链，列表实时拉取天天更新。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
-// 只播公开内容，不绕登录/人机验证，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录/人机验证，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME = 'x豆视频';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://xido.foo';
 const TTL = 10 * 60 * 1000;
@@ -227,7 +227,7 @@ async function gql(query,variables){
    let j=null;try{j=JSON.parse(r.body);}catch(e){}
    if(r.status>=200&&r.status<300&&j&&j.data)return j.data;
    errs.push(routes[i].split('/')[2]+' HTTP '+r.status+((j&&j.errors&&j.errors[0])?(' '+clean(j.errors[0].message).slice(0,60)):''));
-  }catch(e){if(e&&e.code)throw e;errs.push(routes[i].split('/')[2]+' '+clean(e&&e.message).slice(0,60));}
+  }catch(e){if(e&&typeof e.code==='string')throw e;errs.push(routes[i].split('/')[2]+' '+clean(e&&e.message).slice(0,60));}
  }
  throw host.error('E_NETWORK',NAME+' 接口失败（'+errs.join('；')+'），稍后再试');
 }

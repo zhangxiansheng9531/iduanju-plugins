@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.huangtaodaniel",
   "name": "黄桃短剧·Daniel精品版",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "黄桃短剧·Daniel精品版（多镜像公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放，镜像故障转移。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "黄桃短剧·Daniel精品版（多镜像公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放，镜像故障转移。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -54,7 +54,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-5SYfrAAOZ2UTolfF/bqUdQoHgwo0OfqeUwmH3gXLCOw="
+      "main.js": "sha256-CvjiXIQE/+T71iVGhwkGh985pkPDVdPPeiz4rzLzuW0="
     }
   }
 }

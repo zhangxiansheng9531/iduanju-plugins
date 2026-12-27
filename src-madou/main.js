@@ -1,9 +1,9 @@
-// 麻豆视频 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 麻豆视频 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://madou.io 公开 MacCMS 采集接口 /api.php/provide/vod/，免登录实时拉取（缓存≤10分钟）。
-// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const CFG={"id": "madou", "name": "麻豆视频", "base": "https://madou.io", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "麻豆视频"}, {"id": "2", "name": "91制片厂"}, {"id": "3", "name": "天美传媒"}, {"id": "4", "name": "蜜桃传媒"}, {"id": "5", "name": "皇家华人"}, {"id": "6", "name": "星空传媒"}, {"id": "7", "name": "精东影业"}, {"id": "8", "name": "海角社区"}, {"id": "9", "name": "成人头条"}, {"id": "20", "name": "兔子先生"}, {"id": "25", "name": "91视频"}, {"id": "27", "name": "糖心Vlog"}]};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}

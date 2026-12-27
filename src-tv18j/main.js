@@ -1,9 +1,9 @@
-// 18J.TV v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 18J.TV v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://18j.tv 公开 MacCMS 采集接口 /api.php/provide/vod/，免登录实时拉取（缓存≤10分钟）。
-// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
-const CFG={"id": "tv18j", "name": "18J.TV", "base": "https://18j.tv", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "国产"}, {"id": "2", "name": "日韩"}, {"id": "3", "name": "欧美"}, {"id": "4", "name": "伦理"}, {"id": "6", "name": "另类"}, {"id": "11", "name": "国产自拍"}, {"id": "12", "name": "吃瓜黑料"}, {"id": "13", "name": "探花现场"}, {"id": "19", "name": "无码中字"}, {"id": "21", "name": "中文字幕"}, {"id": "23", "name": "AV解说"}, {"id": "27", "name": "港台三级"}, {"id": "28", "name": "日韩三级"}, {"id": "29", "name": "欧美三级"}]};
+// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
+const CFG={"id": "tv18j", "name": "18J.TV", "base": "https://18j.tv", "cats": [{"id": "all", "name": "最新"}, {"id": "11", "name": "国产自拍"}, {"id": "12", "name": "吃瓜黑料"}, {"id": "13", "name": "探花现场"}, {"id": "14", "name": "乱伦系列"}, {"id": "15", "name": "国产av"}, {"id": "16", "name": "福利姬"}, {"id": "18", "name": "成人主播"}, {"id": "20", "name": "JAV自拍"}, {"id": "21", "name": "中文字幕"}, {"id": "22", "name": "jav无码"}, {"id": "23", "name": "AV解说"}, {"id": "24", "name": "欧美大片"}, {"id": "25", "name": "黑人专区"}, {"id": "26", "name": "留学生"}, {"id": "27", "name": "港台三级"}, {"id": "28", "name": "日韩三级"}, {"id": "29", "name": "欧美三级"}, {"id": "32", "name": "男同GAY"}, {"id": "33", "name": "女同百合"}, {"id": "34", "name": "伪娘"}, {"id": "35", "name": "SM重口"}, {"id": "45", "name": "东南亚"}]};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}

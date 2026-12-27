@@ -1,11 +1,11 @@
-// blitv AI短剧（18+） v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
-// blitv AI短剧（blitv.ai 公开接口）：上新/周榜/全部/标签、搜索、详情分集，只播公开免费花絮/免费集 HLS，正片需登录会员/金币解锁不破解。列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// blitv AI短剧（18+） v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
+// blitv AI短剧（blitv.ai 公开接口）：上新/周榜/全部/标签、搜索、详情分集，只播公开免费花絮/免费集 HLS，正片需登录会员/金币解锁不破解。列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 只播公开免费内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/私有签名。
 const NAME = 'blitv AI短剧（18+）';
 const SLUG = 'blitv';
 const SITE = 'https://blitv.ai';
 
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -190,13 +190,17 @@ export default{
    '只播公开免费花絮/免费集；正片需登录会员/金币解锁，本插件不破解付费内容。',
    '线路名带 '+VER+' 才是新版；播放内核保持「自动」'].filter(Boolean).join('\n\n');
   const cover=drama.coverUrl?absolutize(drama.coverUrl,SITE+'/'):'';
-  return detailOut(drama.title||id,cover,desc,
-   (drama.tags||[]).map(function(t){return t.name||t;}),lines);},
+  const out=detailOut(drama.title||id,cover,desc,
+   (drama.tags||[]).map(function(t){return t.name||t;}),lines);
+  out.totalEps=eps.length;
+  out.episodeLabel='共'+eps.length+'集（免费'+free.length+'集）';
+  return out;},
  async play(arg){const parts=parseEpId(String((arg&&(arg.episodeId||arg.id))||''));
   const id=parts[0],ep=parts[1];
   if(!/^\d+$/.test(id)||!/^\d+$/.test(ep||''))
    throw host.error('E_PARSE',NAME+' 播放信息无效，返回详情重新进入');
-  const d=await apiJson('/api/v1/short-dramas/'+id);
+  const d=await cached('detail:'+id,async function(){
+   return apiJson('/api/v1/short-dramas/'+id);});
   const found=(d.episodes||[]).filter(function(e){return String(e.id)===ep;})[0];
   if(!found)throw host.error('E_PARSE',NAME+' 该集不存在，返回详情重新进入');
   if(!found.playable)

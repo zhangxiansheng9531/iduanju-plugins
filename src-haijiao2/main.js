@@ -1,8 +1,8 @@
-// 海角网 v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
+// 海角网 v1.0.3（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
 const CFG = {"base": "https://alcohol.oiamonuqa.cc", "linkRe": "^/archives/\\d+/$", "multi": true, "cats": [{"id": "home", "name": "最新", "path": "/page/{page}/"}, {"id": "hot", "name": "热门", "path": "/order/hot/page/{page}/"}], "search": "/search_contents/{kw}/page/{page}/", "id": "com.idj.haijiao", "name": "海角网"};
 
-const VER = 'v1.0.2';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -93,6 +93,7 @@ function parseList(html,pageUrl){
   title=title.replace(/\s*\d{1,2}:\d{2}(:\d{2})?\s*$/,'').trim();
   if(!title||title.length<2)title=slugTitle(path);
   if(/^(home|login|register|sign up|next|prev|首页|登录|注册)$/i.test(title))continue;
+  if(/最新入口|回家路|官方公告|站内公告|公告|防失联|备用域名|新域名|图文帖/.test(title))continue;
   const dur=(clean(inner).match(/\b\d{1,2}:\d{2}(:\d{2})?\b/)||[])[0]||'';
   seen[id]=1;
   items.push({id:id,title:title.slice(0,120),cover:cover,

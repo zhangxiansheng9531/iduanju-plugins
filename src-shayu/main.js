@@ -1,9 +1,9 @@
-// 色花资源 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 色花资源 v1.0.2（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://shayuapi.com 公开 MacCMS 采集接口 /api.php/provide/vod/，免登录实时拉取（缓存≤10分钟）。
-// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
-const CFG={"id": "shayu", "name": "色花资源", "base": "https://shayuapi.com", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "国产情色"}, {"id": "2", "name": "日本无码"}, {"id": "3", "name": "AV明星"}, {"id": "20", "name": "中文字幕"}, {"id": "21", "name": "网红主播"}, {"id": "22", "name": "成人动漫"}, {"id": "23", "name": "欧美情色"}, {"id": "24", "name": "国模私拍"}, {"id": "28", "name": "香港伦理"}, {"id": "29", "name": "韩国伦理"}, {"id": "31", "name": "精品推荐"}]};
+// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
+const CFG={"id": "shayu", "name": "色花资源", "base": "https://shayuapi.com", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "国产情色"}, {"id": "2", "name": "日本无码"}, {"id": "3", "name": "AV明星"}, {"id": "20", "name": "中文字幕"}, {"id": "21", "name": "网红主播"}, {"id": "22", "name": "成人动漫"}, {"id": "23", "name": "欧美情色"}, {"id": "24", "name": "国模私拍"}, {"id": "25", "name": "长腿丝袜"}, {"id": "26", "name": "邻家人妻"}, {"id": "28", "name": "香港伦理"}, {"id": "27", "name": "韩国伦理"}, {"id": "31", "name": "精品推荐"}]};
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}

@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.jiuse",
   "name": "九色",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "九色（jiuse.ai 公开站）：精品全部/原创/赞助/转发为公开全长 HLS，列表实时拉取天天更新；站内搜索只查自拍区、游客仅 6 秒试看，全长需登录的内容不绕。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "九色（jiuse.ai 公开站）：精品全部/原创/赞助/转发为公开全长 HLS，列表实时拉取天天更新；站内搜索只查自拍区、游客仅 6 秒试看，全长需登录的内容不绕。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -30,7 +30,8 @@
       "cdn.cdnkdjs.com",
       "jiuse.ai",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "www.jiuse.ai"
     ],
     "media": [
       "*.jiuse.cloud",
@@ -46,7 +47,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-7TVS0XqgZ5FWAI03dL+fS87wC3QDZsDuvEb6WAJz0kU="
+      "main.js": "sha256-CSvRsEzcAS9J0xxboSTHuWSclxsinHBbTElbNwXcXJA="
     }
   }
 }

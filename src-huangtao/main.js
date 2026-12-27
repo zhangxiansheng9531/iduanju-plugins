@@ -1,10 +1,10 @@
-// 黄桃短剧 v1.0.1（i短剧 idj1 版，天天更新）
-// 黄桃短剧（多线路域名公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 黄桃短剧 v1.0.2（i短剧 idj1 版，天天更新）
+// 黄桃短剧（多线路域名公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.1 才是新版。
+// 详情线路名带 v1.0.2 才是新版。
 const NAME = '黄桃短剧';
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const SITE = 'https://thu.amfbqomlyj.cc';
 const TTL = 10 * 60 * 1000;
@@ -246,12 +246,13 @@ function parseCards(html, catName) {
     if (items.length >= 60) break;
   }
   if (!items.length) {
-    const re = /href="\/(?:drama|video)\/(\d+)\/"[^>]*?(?:data-track-item-name="([^"]+)")?/g;
+    const re = /href="\/(?:drama|video)\/(\d+)\/"[^>]*data-track-item-name="([^"]+)"/g;
     let m;
     while ((m = re.exec(html)) !== null) {
       if (seen[m[1]] || !clean(m[2] || '')) continue;
       seen[m[1]] = 1;
-      items.push(mkItem(m[1], m[2], '', '', '', [catName], ''));
+      const coverM = html.slice(m.index, m.index + 900).match(/data-src="(https:\/\/[^"]+)"/);
+      items.push(mkItem(m[1], m[2], coverM ? coverM[1] : '', '', '', [catName], ''));
       if (items.length >= 60) break;
     }
   }

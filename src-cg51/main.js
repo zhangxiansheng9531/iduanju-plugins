@@ -1,9 +1,9 @@
-// 51吃瓜 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 51吃瓜 v1.0.3（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://51cg1.com 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.3 才是新版。
 const CFG={"id": "cg51", "name": "51吃瓜", "base": "https://51cg1.com", "cats": [{"id": "wpcz", "name": "今日吃瓜", "path": "/category/wpcz/"}, {"id": "cbdj", "name": "AI成人短剧", "path": "/category/cbdj/"}, {"id": "mrds", "name": "每日大赛", "path": "/category/mrds/"}, {"id": "whhj", "name": "网黄合集", "path": "/category/whhj/"}, {"id": "rdsj", "name": "热门大瓜", "path": "/category/rdsj/"}, {"id": "bkdg", "name": "必看大瓜", "path": "/category/bkdg/"}, {"id": "ysyl", "name": "成人视频", "path": "/category/ysyl/"}, {"id": "jpdm", "name": "精品动漫", "path": "/category/jpdm/"}, {"id": "thjx", "name": "探花精选", "path": "/category/thjx/"}, {"id": "whhl", "name": "网红黑料", "path": "/category/whhl/"}], "homePath": "/", "searchPath": "/search/{kw}/", "detailRe": "/archives/\\d+/?$", "pageMode": "slash", "mode": "", "remarks": "正片"};
 
-const VER='v1.0.1';
+const VER='v1.0.3';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -51,17 +51,21 @@ function parseList(html,pageUrl){const items=[];const byId={};
   const inner=m[4];
   const img=inner.match(/<img\b[^>]*>/i);
   let cover='';let title='';
-  if(img){cover=attr(img[0],'data-src')||attr(img[0],'data-original')||attr(img[0],'data-echo')||attr(img[0],'data-lazy-src')||attr(img[0],'src');title=attr(img[0],'alt');}
+  const bg=inner.match(/[xz]-bg-loader-url=["']([^"']+)["']/i);if(bg)cover=bg[1];
+  const h2=inner.match(/<h2[^>]*class=["'][^"']*post-card-title[^"']*["'][^>]*>([\s\S]*?)<\/h2>/i);
+  if(h2)title=clean(h2[1]);
+  if(img){if(!cover)cover=attr(img[0],'data-src')||attr(img[0],'data-original')||attr(img[0],'data-echo')||attr(img[0],'data-lazy-src')||attr(img[0],'src');
+   if(!title&&attr(img[0],'alt')!=='评论数')title=attr(img[0],'alt');}
   if(!title)title=attr(m[1]+m[3],'title');
-  if(!title)title=clean(inner);
+  if(!title||title==='评论数')title=clean(inner).replace(/评论数\s*\d*/g,'').trim();
   title=clean(title).slice(0,90);
-  if(title.length<2)continue;if(/招募|投稿赚|官方公告|活动规则|内容招募/.test(title))continue;
+  if(title.length<2)continue;if(/公告|最新入口|回家路|防失联|地址发布|最新地址|备用地址|永久地址|官方通知|站点通知|招募|投稿赚|活动规则|夺宝大奖|年终夺宝|狂欢重磅开启|内容招募|现金扶持|分享领现金|往期活动|原创招募/.test(title))continue; // 纯公告/入口帖无视频，列表过滤
   cover=cover?absolutize(cover,pageUrl):'';if(badPort(cover))cover='';
   if(/loading|placeholder|logo|icon/i.test(cover))cover='';
   const exist=byId[id];
   if(exist){if(!exist.cover&&cover)exist.cover=cover;if(title.length>exist.title.length)exist.title=title;continue;}
   const it={id:id,title:title,cover:cover,coverHeaders:cover?{'User-Agent':UA,'Referer':CFG.base+'/'}:undefined,
-   author:'',desc:'',tags:[],remarks:CFG.remarks||'正片'};
+   author:'',desc:'',tags:[],remarks:/图文|图集|图片帖/.test(title)?'图文/公告':(CFG.remarks||'正片')};
   byId[id]=it;items.push(it);}
  return items;}
 async function listFromPath(path){const url=CFG.base+path;

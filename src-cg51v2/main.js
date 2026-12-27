@@ -1,9 +1,9 @@
-// 51吃瓜网 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 51吃瓜网 v1.0.3（i短剧 idj1 版，天天更新，成人源）
 // 51吃瓜网（cell/below/ah.zztwrjzd.cc 多镜像公开站，与旧 com.idj.cg51 并存）：今日吃瓜/必看大瓜/热门大瓜等 26 个频道、搜索、多段 HLS，列表实时拉取天天更新。图文帖无视频。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
-// 只播公开内容，不绕登录/人机验证，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录/人机验证，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
 const NAME = '51吃瓜网';
-const VER = 'v1.0.1';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://cell.zztwrjzd.cc';
 const TTL = 10 * 60 * 1000;
@@ -232,17 +232,17 @@ async function getPage(path){
 }
 function parseCards(html){
  const out=[],seen={};
- const re=/<a href="\/archives\/(\d+)\/"[^>]*>[\s\S]*?[xz]-bg-loader-url="([^"]+)"[\s\S]*?<h2 class="post-card-title"[^>]*>([\s\S]*?)<\/h2>/g;
+ const re=/<a href="\/archives\/(\d+)\/"[^>]*>\s*<div class="post-card"[\s\S]*?[xz]-bg-loader-url="([^"]+)"[\s\S]*?<h2 class="post-card-title"[^>]*>([\s\S]*?)<\/h2>/g;
  let m;
  while((m=re.exec(html))!==null){
-  if(seen[m[1]]||!clean(m[3]))continue;seen[m[1]]=1;
-  out.push(mkItem(m[1],clean(m[3]),clean(m[2]),'正片','','',''));
+  if(seen[m[1]]||!clean(m[3]))continue;if(/公告|最新入口|回家路|防失联|地址发布|最新地址|备用地址|永久地址|官方通知|站点通知|招募|投稿赚|活动规则|夺宝大奖|年终夺宝|狂欢重磅开启|内容招募/.test(clean(m[3])))continue;seen[m[1]]=1;
+  out.push(mkItem(m[1],clean(m[3]),clean(m[2]),/图文|图集|图片帖/.test(clean(m[3]))?'图文/公告':'正片','','',''));
  }
  if(out.length<3){
   const re2=/href="\/archives\/(\d+)\/"[^>]*title="([^"]+)"/g;
   while((m=re2.exec(html))!==null){
-   if(seen[m[1]]||!clean(m[2]))continue;seen[m[1]]=1;
-   out.push(mkItem(m[1],clean(m[2]),'','正片','','',''));
+   if(seen[m[1]]||!clean(m[2]))continue;if(/公告|最新入口|回家路|防失联|地址发布|最新地址|备用地址|永久地址|官方通知|站点通知|招募|投稿赚|活动规则|内容招募/.test(clean(m[2])))continue;seen[m[1]]=1;
+   out.push(mkItem(m[1],clean(m[2]),'',/图文|图集|图片帖/.test(clean(m[2]))?'图文/公告':'正片','','',''));
   }
  }
  return out;
@@ -256,18 +256,23 @@ function unescapeCfg(s){
 }
 function detailVideos(html){
  const vids=[],seen={};
- const cfgRe=/data-config='([\s\S]*?)'>/g;
- let m;
- while((m=cfgRe.exec(html))!==null){
-  const cfg=unescapeCfg(m[1]);
-  const urls=cfg.match(/https:\/\/[^\s'"]+\.m3u8[^\s'"]*/g)||[];
-  urls.forEach(function(u){if(!seen[u]){seen[u]=1;vids.push(u);}});
- }
- if(!vids.length){
-  const urls=unescapeCfg(html).match(/https:\/\/[^\s'"<>]+\.m3u8[^\s'"<>]*/g)||[];
-  urls.forEach(function(u){if(!seen[u]){seen[u]=1;vids.push(u);}});
- }
+ const text=unescapeCfg(html);
+ const urls=text.match(/https:\/\/[^\s'"<>]+\.m3u8[^\s'"<>]*/g)||[];
+ urls.forEach(function(u){u=u.replace(/&amp;/g,'&');if(!seen[u]){seen[u]=1;vids.push(u);}});
  return vids;
+}
+async function getDetailPage(id){
+ let lastHtml='';
+ for(let i=0;i<MIRRORS.length;i++){
+  try{
+   const r=await httpText(MIRRORS[i]+'/archives/'+id+'/',{timeout:20000});
+   if(r.status>=200&&r.status<300&&r.body.length>2000){
+    lastHtml=r.body;
+    if(detailVideos(r.body).length)return r.body;
+   }
+  }catch(e){}
+ }
+ return lastHtml;
 }
 // 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
 // 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
@@ -323,11 +328,12 @@ export default{
  async detail(arg){
   const id=String((arg&&arg.id)||'').trim();
   if(!/^\d+$/.test(id))throw host.error('E_PARSE',NAME+' 详情参数无效');
-  const html=await cached('detail:'+id,async function(){return getPage('/archives/'+id+'/');});
+  const html=await cached('detail:'+id,async function(){return getDetailPage(id);});
   const title=clean((html.match(/<title>([^<]+)<\/title>/)||[])[1]||id).replace(/\s*\|\s*51吃瓜网.*$/,'');
   const cover=clean((html.match(/[xz]-bg-loader-url="([^"]+)"/)||[])[1]||'');
   const vids=detailVideos(html);
-  const n=Math.max(1,Math.min(vids.length,20));
+  if(!vids.length)throw host.error('E_PARSE',NAME+' 这篇是图文/公告帖，无视频，换一篇试试');
+  const n=Math.min(vids.length,20);
   const episodes=[];
   for(let i=0;i<n;i++)episodes.push({id:epId([id,String(i)]),name:n>1?('第'+(i+1)+'段'):'正片'});
   return detailOut(title,cover,'多段 HLS（共 '+n+' 段）；图文帖无视频会提示。线路名带 '+VER+' 才是新版；播放内核保持「自动」',[],
@@ -336,7 +342,7 @@ export default{
  async play(arg){
   const parts=parseEpId(String((arg&&(arg.episodeId||arg.id))||''));
   const id=String(parts[0]||''),idx=Math.max(0,Number(parts[1])||0);
-  const html=await getPage('/archives/'+id+'/');
+  const html=await getDetailPage(id);
   const vids=detailVideos(html);
   if(!vids.length)throw host.error('E_NETWORK',NAME+' 这篇暂无公开视频（可能是图文帖），换一篇试试');
   const streams=[];

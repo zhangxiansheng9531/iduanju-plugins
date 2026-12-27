@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.anime1",
   "name": "Anime1.cc 動畫線上看",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "Anime1.cc（anime1.cc 公开站）：全部动漫/历年新番，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "Anime1.cc（anime1.cc 公开站）：全部动漫/历年新番，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -580,7 +580,8 @@
       "www.pianyes.com",
       "www.yinhuadm.xyz",
       "corsproxy.link",
-      "api.corsproxy.link"
+      "api.corsproxy.link",
+      "www.anime1.cc"
     ],
     "media": [
       "*.0jtv2.com",
@@ -1146,7 +1147,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-R4u/g99JDsNy/9FCDkn3gSBzNhqoJGgwhE+mn/nX21U="
+      "main.js": "sha256-WlohjpYnfizexzJXxegwBWdTjacWgLBdCgnSNqi0nWg="
     }
   }
 }

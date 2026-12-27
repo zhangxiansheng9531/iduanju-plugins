@@ -1,10 +1,10 @@
-// 好片大全 v1.0.2（i短剧 idj1 版，天天更新）
-// 好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。
+// 好片大全 v1.0.3（i短剧 idj1 版，天天更新）
+// 好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.3 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
 // 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」；
-// 详情线路名带 v1.0.2 才是新版。
+// 详情线路名带 v1.0.3 才是新版。
 const NAME = '好片大全';
-const VER = 'v1.0.2';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const SITE = 'https://www.pianyes.com';
 const TTL = 10 * 60 * 1000;
@@ -352,11 +352,27 @@ export default {
     const page = Math.max(1, Number(arg && arg.page) || 1);
     const kw = String((arg && arg.keyword) || '').trim();
     if (!kw) return { items: [], page: page, hasMore: false };
-    const url = MODE === 'pianyes'
-      ? SITE + '/sou/' + encodeURIComponent(kw) + '-------------.html'
-      : SITE + '/vodsearch/' + encodeURIComponent(kw) + '----------' + page + '---.html';
-    const r = await httpText(url, { timeout: 20000 });
-    const items = parseCards(r.body, '搜索');
+    let items = [];
+    if (MODE === 'pianyes') {
+      // 站内搜索页需验证码，改走 MacCMS suggest 接口（免验证码，id 与 /html/<id>.html 对应）
+      try {
+        const sr = await httpText(SITE + '/index.php/ajax/suggest?mid=1&limit=50&wd=' + encodeURIComponent(kw), { timeout: 20000 });
+        const sj = JSON.parse(sr.body);
+        const seen = {};
+        (Array.isArray(sj.list) ? sj.list : []).forEach(function (v) {
+          if (!v || !v.id || seen[v.id]) return;
+          seen[v.id] = 1;
+          items.push(mkItem(String(v.id), v.name || String(v.id), v.pic || '', '', '', ['搜索'], ''));
+        });
+      } catch (e) { items = []; }
+    }
+    if (!items.length) {
+      const url = MODE === 'pianyes'
+        ? SITE + '/sou/' + encodeURIComponent(kw) + '-------------.html'
+        : SITE + '/vodsearch/' + encodeURIComponent(kw) + '----------' + page + '---.html';
+      const r = await httpText(url, { timeout: 20000 });
+      items = parseCards(r.body, '搜索');
+    }
     if (!items.length) {
       if (MODE === 'pianyes')
         throw host.error('E_PARSE', NAME + ' 站内搜索需验证码，插件搜不到「' + kw + '」，请从分类里找');

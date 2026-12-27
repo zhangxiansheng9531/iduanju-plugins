@@ -1,12 +1,12 @@
-// 黄色仓库（hsck123） v1.0.1（i短剧 idj1 版，天天更新）
-// 黄色仓库（hsck123）（hsck123.com 公开站，成人源，可能需代理）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
+// 黄色仓库（hsck123） v1.0.3（i短剧 idj1 版，天天更新）
+// 黄色仓库（hsck123）（hsck123.com 公开站，成人源，可能需代理）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.3 才是新版。
 // 列表/详情实时拉取（缓存最多 10 分钟，失败回退上次成功结果）；播放时现解析地址。
-// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
 const NAME='黄色仓库（hsck123）';
 const SLUG='hsck123';
 const SITE='https://hsck123.com';
 
-const VER='v1.0.1';
+const VER='v1.0.3';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -98,7 +98,7 @@ const CATS=[
  {id:'qp',name:'骑兵破解'},{id:'gc',name:'国产视频'},{id:'om',name:'欧美高清'},{id:'dm',name:'动漫剧情'}];
 function parseCards(html){const out=[],seen={};
  const re=/<a class="stui-vodlist__thumb lazyload" href="\/view\/\?id=([A-Za-z0-9]+)"[^>]*title="([^"]*)" data-original="([^"]+)"/g;let m;
- while((m=re.exec(html))!==null){if(seen[m[1]]||!clean(m[2]))continue;seen[m[1]]=1;
+ while((m=re.exec(html))!==null){if(seen[m[1]]||!clean(m[2]))continue;if(/最新入口|回家路|官方公告|防失联|备用入口|永久地址|最新地址|【公告】|公告[:：]/.test(clean(m[2])))continue;seen[m[1]]=1;
   out.push(mkItem(m[1],m[2],m[3],'','',[],''));}
  return out;}
 async function listUrl(url,page){const items=await cached('list:'+url,async function(){

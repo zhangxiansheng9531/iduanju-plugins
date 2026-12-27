@@ -1,9 +1,9 @@
-// 擦边搬运网 v1.0.1（i短剧 idj1 版，天天更新，成人源）
+// 擦边搬运网 v1.0.3（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://www.cbduanju.com 公开 MacCMS 采集接口 /api.php/provide/vod/，免登录实时拉取（缓存≤10分钟）。
-// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
-const CFG={"id": "cbduanju", "name": "擦边搬运网", "base": "https://www.cbduanju.com", "cats": [{"id": "all", "name": "最新"}, {"id": "1", "name": "短剧"}, {"id": "2", "name": "擦边短剧"}, {"id": "3", "name": "Ai短剧"}, {"id": "4", "name": "AV解说"}]};
+// 只播公开内容，不破解付费/VIP/DRM。播放内核保持「自动」。详情线路名带 v1.0.3 才是新版。
+const CFG={"id": "cbduanju", "name": "擦边搬运网", "base": "https://www.cbduanju.com", "cats": [{"id": "all", "name": "最新"}, {"id": "2", "name": "擦边短剧"}, {"id": "3", "name": "Ai短剧"}, {"id": "4", "name": "AV解说"}]};
 
-const VER='v1.0.1';
+const VER='v1.0.3';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -48,7 +48,7 @@ async function api(params){const qs=Object.keys(params).filter(function(k){retur
  const r=await httpText(CFG.base+'/api.php/provide/vod/?'+qs,{headers:{'Accept':'application/json'}});
  if(r.status<200||r.status>=300)throw host.error('E_NETWORK',CFG.name+' 接口失败 HTTP '+r.status+'，稍后再试');
  return parseJson(r.body);}
-function toItem(v){if(!v||!v.vod_id)return null;let cover=String(v.vod_pic||'');if(badPort(cover))cover='';
+function toItem(v){if(!v||!v.vod_id)return null;if(/公告|最新入口|回家路|防失联|备用入口|永久地址|发布页|图文帖/.test(String(v.vod_name||'')))return null;let cover=String(v.vod_pic||'');if(badPort(cover))cover='';
  const remarks=[];if(v.vod_remarks)remarks.push(clean(v.vod_remarks));if(v.type_name)remarks.push(clean(v.type_name));
  if(v.vod_year)remarks.push(String(v.vod_year));
  return {id:String(v.vod_id),title:clean(v.vod_name)||String(v.vod_id),cover:cover,

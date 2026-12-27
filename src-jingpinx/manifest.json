@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.jingpinx",
   "name": "AV-精品资源",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-精品资源（精品资源 MacCMS 公开采集接口（jingpinx.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "AV-精品资源（精品资源 MacCMS 公开采集接口（jingpinx.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -46,7 +46,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-3f9emyR2+JnJKu9apd1Lj1bEHXJ/HaGA0co1xHBRNY0="
+      "main.js": "sha256-f0+lrauTRysIeqRppCwiQe+NfQbaP5m8KH8DEmPTBIQ="
     }
   }
 }

@@ -1,12 +1,12 @@
-// 91JAV 中文站 v1.0.1（i短剧 idj1 版，天天更新）
-// gayhys.cc / 8jq3enzbwh.com 公开站：今日更新/热门影片/中文字幕/无码高清/影片列表/推荐、搜索、单集 HLS，
+// 91JAV 中文站 v1.0.2（i短剧 idj1 版，天天更新）
+// gayhys.cc / 8jq3enzbwh.com 公开站：今日更新/热门影片/中文字幕/无码高清、搜索、单集 HLS，
 // 列表实时拉取（缓存≤10分钟），播放时现解析签名地址。只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。
-// 播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// 播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const NAME='91JAV 中文站';const PREFIX='jav91';
 const BASES=['https://gayhys.cc','https://8jq3enzbwh.com'];
 const SITE=BASES[0];
 
-const VER='v1.0.1';
+const VER='v1.0.2';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -106,9 +106,7 @@ const CATS=[
  {id:'new',name:'今日更新',path:'/new'},
  {id:'popular',name:'热门影片',path:'/popular'},
  {id:'zhongzi',name:'中文字幕',path:'/theme/detail/3'},
- {id:'wuma',name:'无码高清',path:'/theme/detail/11'},
- {id:'movie',name:'影片列表',path:'/movie'},
- {id:'recommend',name:'推荐',path:'/recommend'}
+ {id:'wuma',name:'无码高清',path:'/theme/detail/11'}
 ];
 async function getHtmlAny(path){
  let lastErr=null;

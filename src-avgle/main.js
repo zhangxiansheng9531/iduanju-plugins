@@ -1,8 +1,8 @@
-// Avgle v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// Avgle v1.0.2（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.2 才是新版。
 const CFG = {"base": "https://avgle.net", "linkRe": "^/video\\.php\\?slug=", "streamMode": "avgle", "cats": [{"id": "latest", "name": "最新", "path": "/?page={page}"}, {"id": "popular", "name": "热门", "path": "/popular.php?page={page}"}, {"id": "episodes", "name": "剧集", "path": "/episodes.php?page={page}"}], "search": "/search.php?q={kw}&page={page}", "id": "com.idj.avgle", "name": "Avgle"};
 
-const VER = 'v1.0.1';
+const VER = 'v1.0.2';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')

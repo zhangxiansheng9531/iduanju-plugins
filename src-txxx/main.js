@@ -1,8 +1,8 @@
-// Txxx · 紧身服饰与试衣（18+） v1.0.1（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
+// Txxx · 紧身服饰与试衣（18+） v1.0.3（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.3 才是新版。
 const CFG = {"base": "https://txxx.com", "cats": [{"id": "latest", "name": "最新", "sort": "latest-updates"}, {"id": "popular", "name": "热门", "sort": "most-popular"}, {"id": "rated", "name": "高评分", "sort": "top-rated"}, {"id": "hd", "name": "HD", "section": "hd"}, {"id": "amateur", "name": "Amateur", "section": "amateur"}], "id": "com.idj.txxx", "name": "Txxx · 紧身服饰与试衣（18+）"};
 
-const VER = 'v1.0.1';
+const VER = 'v1.0.3';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -149,7 +149,8 @@ export default {
   const kw=String((arg&&arg.keyword)||'').trim();
   if(!kw)return{items:[],page:page,hasMore:false};
   const url=CFG.base+'/api/videos2.php?params=14400/str/relevance/36/search..'+page+'.all..&s='+encodeURIComponent(kw);
-  const d=await listPage(url,'search:'+kw+':'+page);
+  let d=await listPage(url,'search:'+kw+':'+page);
+  if(!d.items.length){try{d=await listPage(CFG.base+'/api/json/videos2/14400/str/latest-updates/36/search.'+encodeURIComponent(kw)+'.'+page+'.all...json','search2:'+kw+':'+page);}catch(e){}}
   if(!d.items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 没搜到「'+kw+'」，换个关键词试试');
   return {items:d.items,page:page,hasMore:d.pages?page<d.pages:d.items.length>=30,nextOffset:page+1};},
  async detail(arg){const id=String((arg&&arg.id)||'').trim();

@@ -1,9 +1,9 @@
-// 糖心Vlog v1.0.2（i短剧 idj1 版，天天更新，成人源）
+// 糖心Vlog v1.0.3（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://tangxinvlog.app 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.3 才是新版。
 const CFG={"id": "tangxin", "name": "糖心Vlog", "base": "https://tangxinvlog.app", "cats": [{"id": "featured", "name": "精选", "path": "/featured/"}, {"id": "latest", "name": "最新", "path": "/latest/"}, {"id": "tag", "name": "标签", "path": "/tag/"}, {"id": "actors", "name": "演员", "path": "/a/"}], "homePath": "/", "searchPath": "/search/?q={kw}", "detailRe": "/v/[A-Za-z0-9]+/?$", "pageMode": "slash", "mode": "tangxin", "remarks": "正片"};
 
-const VER='v1.0.2';
+const VER='v1.0.3';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -183,11 +183,18 @@ export default {
  async detail(arg){const id=String((arg&&arg.id)||'').trim();if(!id)throw host.error('E_PARSE',CFG.name+' 详情参数无效');
   if(id.indexOf('/a/')===0||id.indexOf('/tag/')===0){
    const ihtml=await fetchDetailHtml(id);
-   const vids=parseList(ihtml,CFG.base+id);
+   let vids=parseList(ihtml,CFG.base+id);
+   // 演员/标签续载：源站每页24部，依次拉第2..12页合并去重（约288部），拉不到就停
+   const seenV={};vids.forEach(function(v){seenV[v.id]=1;});
+   for(let pg=2;pg<=12;pg++){
+    let more=[];try{const ph=await fetchDetailHtml(id.replace(/\/?$/,'/')+pg+'/');
+     more=parseList(ph,CFG.base+id);}catch(e){break;}
+    let added=0;more.forEach(function(v){if(!seenV[v.id]){seenV[v.id]=1;vids.push(v);added++;}});
+    if(!added)break;}
    if(!vids.length)throw host.error('E_PARSE',CFG.name+' 该'+(id.indexOf('/a/')===0?'演员':'标签')+'暂无公开视频，换一个试试');
    let iname='';try{iname=decodeURIComponent(id.replace(/^\/(a|tag)\//,'').replace(/\/$/,''));}catch(e){iname=id;}
-   const eps=vids.slice(0,48).map(function(v,i){return {id:v.id+'#0',name:(i+1)+'. '+v.title.slice(0,36)};});
-   const idesc=[(id.indexOf('/a/')===0?'演员':'标签')+'「'+iname+'」的视频，点哪集播哪部（本页 '+eps.length+' 部）。',
+   const eps=vids.map(function(v,i){return {id:v.id+'#0',name:(i+1)+'. '+v.title.slice(0,36)};});
+   const idesc=[(id.indexOf('/a/')===0?'演员':'标签')+'「'+iname+'」的视频，点哪集播哪部（已加载 '+eps.length+' 部，源站更多时只加载前12页）。',
     '线路名带 '+VER+' 才是新版；播放内核保持「自动」'].join('\n\n');
    return {title:iname,cover:vids[0].cover||'',
     coverHeaders:vids[0].cover?{'User-Agent':UA,'Referer':CFG.base+'/'}:undefined,
