@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.movies101web",
   "name": "101Movies Web",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
   "type": "video",
   "adult": false,
   "language": [
@@ -27,6 +27,7 @@
       "*.akamaized.net",
       "*.bfikuncdn.com",
       "*.bfllvip.com",
+      "*.bfp261211.com",
       "*.bfvvs.com",
       "*.bfzyapi.com",
       "*.bilivideo.cn",
@@ -71,6 +72,7 @@
       "*.doubanio.com",
       "*.dytt-cinema.com",
       "*.dytt-network.com",
+      "*.dytt-see.com",
       "*.dytt-tupian.com",
       "*.feifeiacc.vip",
       "*.fengbao1.com",
@@ -145,8 +147,10 @@
       "*.ffzy-play8.com",
       "*.ffzy-play9.com",
       "*.ffzy-plays.com",
+      "*.ffzy-plays50.com",
       "*.ffzy-ting.com",
       "*.ffzyapi.com",
+      "*.gghhij.com",
       "*.gsuus.com",
       "*.hdslb.com",
       "*.jisuzyv.com",
@@ -213,6 +217,7 @@
       "*.lzcdn7.com",
       "*.lzcdn8.com",
       "*.lzcdn9.com",
+      "*.lzp261224.com",
       "*.lztutu.com",
       "*.lzv1.com",
       "*.lzv10.com",
@@ -585,6 +590,7 @@
       "*.akamaized.net",
       "*.bfikuncdn.com",
       "*.bfllvip.com",
+      "*.bfp261211.com",
       "*.bfvvs.com",
       "*.bfzyapi.com",
       "*.bilivideo.cn",
@@ -629,6 +635,7 @@
       "*.doubanio.com",
       "*.dytt-cinema.com",
       "*.dytt-network.com",
+      "*.dytt-see.com",
       "*.dytt-tupian.com",
       "*.feifeiacc.vip",
       "*.fengbao1.com",
@@ -703,8 +710,10 @@
       "*.ffzy-play8.com",
       "*.ffzy-play9.com",
       "*.ffzy-plays.com",
+      "*.ffzy-plays50.com",
       "*.ffzy-ting.com",
       "*.ffzyapi.com",
+      "*.gghhij.com",
       "*.gsuus.com",
       "*.hdslb.com",
       "*.jisuzyv.com",
@@ -771,6 +780,7 @@
       "*.lzcdn7.com",
       "*.lzcdn8.com",
       "*.lzcdn9.com",
+      "*.lzp261224.com",
       "*.lztutu.com",
       "*.lzv1.com",
       "*.lzv10.com",
@@ -1144,7 +1154,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-BOQwtEhZkAd+s9jKKR8qA2j31UolJcfuN4mpakArU/A="
+      "main.js": "sha256-WGJ1W1ZRVqQn1PHVyw0TtUAIdveUbI9m7q5UqIE5rYg="
     }
   }
 }

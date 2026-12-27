@@ -457,8 +457,8 @@
       "manifest": "src-movies101/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
-      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+      "version": "1.0.2",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。"
     },
     {
       "id": "com.idj.anime1",
@@ -574,8 +574,8 @@
       "manifest": "src-movies101web/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
-      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+      "version": "1.0.2",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.2 才是新版。"
     },
     {
       "id": "com.idj.hg18j",
@@ -918,6 +918,186 @@
       "adult": true,
       "version": "1.0.0",
       "description": "黄色仓库（hsck1.cctv38.com 公开站，与已有黄色仓库是不同域名）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。仅播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.amj70",
+      "name": "爱美剧",
+      "manifest": "src-amj70/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "爱美剧（amj70.com 公开站）：今日更新/电影/连续剧/综艺纪录/动漫/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。福利频道需数字验证，未收录。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.anime1cc",
+      "name": "anime1.cc動畫線上看",
+      "manifest": "src-anime1cc/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "anime1.cc 動畫線上看（anime1.cc 公开站，与已有 anime1 并存）：最新更新/历年新番/搜尋、多来源选集 HLS，列表实时拉取天天更新。站内含成人向条目，故标成人。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.zakoway",
+      "name": "扎口动漫",
+      "manifest": "src-zakoway/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "扎口动漫（Bangumi 公开目录 + girigiri 公开线路）：最新更新/日番/本周新番/Bangumi排行榜、搜索、多线路选集 HLS，列表实时拉取天天更新。R-18 条目已过滤；girigiri 站内搜索需验证未绕。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.twixivenet",
+      "name": "twixive.net",
+      "manifest": "src-twixivenet/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "twixive.net（成人源，公开站）：X 视频 24小时/3天/7天/趋势/最新五频道，搜索粘贴 X 帖子链接/ID 解析或按作者名搜，列表实时拉取天天更新，公开直连播放。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.beeg",
+      "name": "Beeg",
+      "manifest": "src-beeg/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Beeg（成人源，公开接口）：最新推荐+23 标签分类、按英文标签/厂牌/演员名搜索、HLS 多画质 240P~1080P，列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tangxindaniel",
+      "name": "糖心Vlog·Daniel精品版",
+      "manifest": "src-tangxindaniel/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "糖心Vlog·Daniel精品版（成人源，公开站，双域名 tangxinvlog.pro/.app 故障转移）：最新/一周销冠/标签分类、博主与标签搜索、HLS 直链官网 CDN，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.huangtaodaniel",
+      "name": "黄桃短剧·Daniel精品版",
+      "manifest": "src-huangtaodaniel/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄桃短剧·Daniel精品版（多镜像公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放，镜像故障转移。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.youporngay",
+      "name": "YouPorn 男同版（18+）",
+      "manifest": "src-youporngay/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "YouPorn 男同分区（成人源，公开站）：男同精选/最新/小鲜肉/素人/亚洲等分类、搜索、HLS·MP4 直连，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhubgay",
+      "name": "Pornhub 男同版",
+      "manifest": "src-pornhubgay/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub 男同分区（cn.pornhub.com 公开内容）：男同精选/最新/无套/小鲜肉等分类、搜索、HLS 多画质（带 Referer），列表实时拉取。只播免费公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.koreanpm2",
+      "name": "KoreanPornMovie",
+      "manifest": "src-koreanpm2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "KoreanPornMovie（koreanpornmovie.com 公开站）：最新/最长/随机/分类最新、单集 MP4，列表实时拉取天天更新。站点搜索可能触发人机验证，插件不绕验证。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.aise",
+      "name": "AI色",
+      "manifest": "src-aise/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AI色（cmyy.dblawqg.com 公开站）：最新/AI短剧/普通视频/网红自拍/日韩/欧美/成人卡通/同性自慰、标题搜索、分集 HLS，列表实时拉取天天更新。图集图文不做；只播公开内容，不绕登录/年龄门。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.nt91",
+      "name": "91nt.com",
+      "manifest": "src-nt91/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "91nt.com（男同网公开站，成人源）：最新/热门/13 个分类、搜索、单集 HLS，REST 接口实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.madouclub",
+      "name": "麻豆舍",
+      "manifest": "src-madouclub/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "麻豆舍（madou.club 公开站，成人源，可能需代理）：最新/工作室分类、搜索、单集 HLS（公开 share 页现解析），列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xnxxwww",
+      "name": "XNXX",
+      "manifest": "src-xnxxwww/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XNXX（www.xnxx.com 公开站，成人源，可能需代理）：日/周/月榜、热门、精选、搜索、单集 HLS/MP4，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hsck123",
+      "name": "黄色仓库（hsck123）",
+      "manifest": "src-hsck123/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄色仓库（hsck123）（hsck123.com 公开站，成人源，可能需代理）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hsckfree",
+      "name": "黄色仓库免翻墙",
+      "manifest": "src-hsckfree/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄色仓库免翻墙（m0m4m1.mnmnmnmnmnmn.com 公开站，成人源，临时域名可能随时失效）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.youpornwww",
+      "name": "YouPorn 全站（18+）",
+      "manifest": "src-youpornwww/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "YouPorn 全站版（www.youporn.com 公开站）：首页推荐/观看最多/评分最高/最多收藏/分类、搜索、MP4 多画质，列表实时拉取天天更新。只播公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xvideoswww",
+      "name": "XVideos 全站（18+）",
+      "manifest": "src-xvideoswww/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XVideos 全站版（www.xvideos.com 公开站）：最新/热门榜单/分类、搜索、HLS·MP4，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.blitv",
+      "name": "blitv AI短剧（18+）",
+      "manifest": "src-blitv/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "blitv AI短剧（blitv.ai 公开接口）：上新/周榜/全部/标签、搜索、详情分集，只播公开免费花絮/免费集 HLS，正片需登录会员/金币解锁不破解。列表实时拉取天天更新。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhubcnwww",
+      "name": "Pornhub CN 最新（18+）",
+      "manifest": "src-pornhubcnwww/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub CN 最新版（cn.pornhub.com 公开站）：最新/热门/评分最高/分类、搜索、HLS 多画质，列表实时拉取天天更新。只播公开内容，需登录/年龄验证不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
     }
   ]
 }
