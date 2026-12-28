@@ -1,8 +1,8 @@
-// 黑料网 v1.0.4（i短剧 idj1 版，成人源，实时拉取天天更新）
-// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.4 才是新版。
+// 黑料网 v1.0.5（i短剧 idj1 版，成人源，实时拉取天天更新）
+// 只播公开内容，不绕登录/付费/VIP/DRM；播放内核保持「自动」；详情线路名带 v1.0.5 才是新版。
 const CFG = {"base": "https://heiliao.com", "linkRe": "^/archives/\\d+/$", "multi": true, "cats": [{"id": "home", "name": "最新", "path": "/page/{page}/"}, {"id": "hlcg", "name": "频道一", "path": "/hlcg/page/{page}/"}, {"id": "jrrs", "name": "频道二", "path": "/jrrs/page/{page}/"}], "search": "/?s={kw}&paged={page}", "id": "com.idj.heiliao", "name": "黑料网"};
 
-const VER = 'v1.0.4';
+const VER = 'v1.0.5';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
