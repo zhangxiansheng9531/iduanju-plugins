@@ -1,9 +1,9 @@
-// 糖心Vlog v1.0.4（i短剧 idj1 版，天天更新，成人源）
+// 糖心Vlog v1.0.5（i短剧 idj1 版，天天更新，成人源）
 // 数据源：https://tangxinvlog.app 公开站页面（免登录），列表每次打开实时拉取（缓存≤10分钟），播放时现解析地址。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.4 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.5 才是新版。
 const CFG={"id": "tangxin", "name": "糖心Vlog", "base": "https://tangxinvlog.app", "cats": [{"id": "featured", "name": "精选", "path": "/featured/"}, {"id": "latest", "name": "最新", "path": "/latest/"}, {"id": "tag", "name": "标签", "path": "/tag/"}, {"id": "actors", "name": "演员", "path": "/a/"}], "homePath": "/", "searchPath": "/search/?q={kw}", "detailRe": "/v/[A-Za-z0-9]+/?$", "pageMode": "slash", "mode": "tangxin", "remarks": "正片"};
 
-const VER='v1.0.4';
+const VER='v1.0.5';
 const UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const TTL=10*60*1000;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(Number(n));}).replace(/\s+/g,' ').trim();}
@@ -157,6 +157,19 @@ export default {
    const items=all.slice((page-1)*36,page*36);
    if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 该分类暂无内容，换个分类试试');
    return {items:items,page:page,hasMore:page*36<all.length,nextOffset:page+1};}
+  if(cat.id==='latest'){
+   // 源站没有 /latest/ 页面（404）；search-index.json 为全站按发布时间倒序（与首页顺序一致），最新分类改走索引分页
+   const items=await cached('latest:'+page,async function(){
+    const text=await getText(CFG.base+'/search-index.json');
+    let arr=[];try{arr=JSON.parse(text);}catch(e){}
+    const out=[];
+    (Array.isArray(arr)?arr:[]).forEach(function(row){
+     if(!Array.isArray(row)||!row[0])return;
+     out.push({id:'/v/'+row[0]+'/',title:clean(row[1]).slice(0,90),cover:'',author:clean(row[2]||''),
+      desc:'',tags:Array.isArray(row[3])?row[3].slice(0,4):[],remarks:row[4]?('时长 '+row[4]):'正片'});});
+    return {slice:out.slice((page-1)*36,page*36),total:out.length};});
+   if(!items.slice.length&&page===1)throw host.error('E_PARSE',CFG.name+' 该分类暂无内容，换个分类试试');
+   return {items:items.slice,page:page,hasMore:page*36<items.total,nextOffset:page+1};}
   const items=await listFromPath(catPath(cat,page));
   if(!items.length&&page===1)throw host.error('E_PARSE',CFG.name+' 该分类暂无内容，换个分类试试');
   return {items:items,page:page,hasMore:items.length>=12,nextOffset:page+1};},

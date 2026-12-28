@@ -34,8 +34,8 @@
       "manifest": "src-tangxin/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.4",
-      "description": "糖心Vlog（https://tangxinvlog.app 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.4 才是新版。"
+      "version": "1.0.5",
+      "description": "糖心Vlog（https://tangxinvlog.app 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.5 才是新版。"
     },
     {
       "id": "com.idj.xiaohuangya",
