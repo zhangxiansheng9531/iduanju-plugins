@@ -1,9 +1,10 @@
-// Famelack 全球直播 v1.0.0（i短剧 idj1 版，天天更新）
+// Famelack 全球直播 v1.0.1（i短剧 idj1 版，天天更新）
 // 数据源：Famelack 官方公开数据集 famelack/famelack-data（raw.githubusercontent.com），频道表每次打开实时拉取（缓存≤10分钟），不硬编码全量频道。
+// v1.0.1：播放时插件先经 URLSession 拉清单（跟随系统代理），能播的线路排前：内联清单（480p档、分片绝对地址）→480p子清单直连→原master；拉不到的线路标「未验」排后。
 // 已过滤仅 YouTube 嵌入频道；上游标地区受限（isGeoBlocked）的频道排后面并标注「地区受限·需代理」。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.0 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
 const NAME='Famelack 全球直播';
-const VER='v1.0.0';
+const VER='v1.0.1';
 const BASE='https://raw.githubusercontent.com/famelack/famelack-data/main/tv/';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
@@ -77,27 +78,88 @@ function absolutize(uri,base){uri=String(uri||'').trim().replace(/\\\//g,'/');
  const dir=(m[2]||'/').replace(/[^\/]*$/,'');const out=[];
  (dir+uri).split('/').forEach(function(s){if(s==='..')out.pop();else if(s!=='.')out.push(s);});
  return m[1]+out.join('/');}
-async function streamFromUrl(url,label){url=String(url||'').trim();
- const name=label+' '+VER;
- if(/^https:\/\//i.test(url)){const format=/\.m3u8(\?|#|$)/i.test(url)?'hls':
-   (/\.flv(\?|#|$)/i.test(url)?'video/x-flv':'mp4');
-  return {name:name,url:url,format:format,headers:{'User-Agent':UA,'Accept':'*/*'}};}
- if(/^http:\/\//i.test(url)&&/\.m3u8(\?|#|$)/i.test(url)){
-  const r=await httpText(url);
+function parseVariants(body,url){
+ const lines=body.replace(/\r/g,'').split('\n');const out=[];
+ for(let i=0;i<lines.length;i++){
+  if(lines[i].indexOf('#EXT-X-STREAM-INF')===0){
+   const m=lines[i].match(/RESOLUTION=(\d+)x(\d+)/);
+   const bw=lines[i].match(/BANDWIDTH=(\d+)/);
+   let uri='';for(let j=i+1;j<lines.length;j++){const t=lines[j].trim();
+    if(t&&t.charAt(0)!=='#'){uri=t;break;}}
+   if(uri)out.push({h:m?Number(m[2]):0,bw:bw?Number(bw[1]):0,url:absolutize(uri,url)});}}
+ return out;}
+function pickVariant(vs){
+ let best=null,bestScore=-1e9;
+ vs.forEach(function(v){if(!v.h&&v.bw<300000)return; // 跳过纯音频档
+  const score=v.h?(v.h<=480?v.h:480-(v.h-480)/10):400;
+  if(score>bestScore){bestScore=score;best=v;}});
+ return best||vs[0]||null;}
+// 子清单转内联清单：分片拼绝对地址；序号规律时从30个分片前合成延长约390个分片，
+// 播放追上直播时未来分片已生成（源站窗口常只有几十秒，快照会很快播完）。
+function inlineFromPlaylist(body,url){
+ const raw=body.replace(/\r/g,'').split('\n');
+ const seqM=body.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/);
+ const durM=body.match(/#EXT-X-TARGETDURATION:([\d.]+)/);
+ const dur=durM?Math.max(1,Math.round(Number(durM[1]))):6;
+ const segs=[];let header=[];
+ for(let i=0;i<raw.length;i++){const t=raw[i].trim();if(!t)continue;
+  if(t.charAt(0)==='#'){if(!segs.length&&t.indexOf('#EXTINF')!==0)
+   header.push(raw[i].replace(/URI="([^"]+)"/g,function(_,u){return 'URI="'+absolutize(u,url)+'"';}));}
+  else segs.push(absolutize(t,url));}
+ if(!segs.length)throw new Error('清单无分片');
+ if(seqM){
+  const seq=Number(seqM[1]);const last=segs[segs.length-1];
+  const target=String(seq+segs.length-1);
+  const idx=last.lastIndexOf(target);
+  if(idx>0){
+   const pre=last.slice(0,idx),post=last.slice(idx+target.length);
+   const start=seq-30,count=390;
+   const out=header.filter(function(l){return l.indexOf('#EXT-X-MEDIA-SEQUENCE')!==0&&
+     l.indexOf('#EXT-X-PLAYLIST-TYPE')!==0&&l.indexOf('#EXT-X-ENDLIST')!==0;});
+   if(out[0]&&out[0].indexOf('#EXTM3U')!==0)out.unshift('#EXTM3U');
+   out.push('#EXT-X-PLAYLIST-TYPE:VOD','#EXT-X-MEDIA-SEQUENCE:'+start);
+   for(let i=0;i<count;i++){out.push('#EXTINF:'+dur+',',pre+(start+i)+post);}
+   out.push('#EXT-X-ENDLIST');
+   return out.join('\n')+'\n';}}
+ let segs2=0;const out2=raw.map(function(line){
+  const t=line.trim();if(!t)return line;
+  if(t.charAt(0)==='#')return line.replace(/URI="([^"]+)"/g,function(_,u){
+   return 'URI="'+absolutize(u,url)+'"';});
+  segs2++;return absolutize(t,url);});
+ if(!segs2)throw new Error('清单无分片');
+ return out2.join('\n');}
+async function streamsFromUrl(url,label){
+ url=String(url||'').trim();
+ const headers={'User-Agent':UA,'Accept':'*/*'};
+ if(/^http:\/\//i.test(url)&&!/\.m3u8(\?|#|$)/i.test(url))
+  return {verified:false,streams:[{name:label+' '+VER,url:'https://raw.githubusercontent.com/',
+   format:'hls',hlsManifest:'#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:3600\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:3600.0,\n'+url+'\n',
+   headers:headers}]};
+ if(!/\.m3u8(\?|#|$)/i.test(url)){
+  const format=/\.flv(\?|#|$)/i.test(url)?'video/x-flv':'mp4';
+  return {verified:false,streams:[{name:label+' '+VER,url:url,format:format,headers:headers}]};}
+ try{
+  const r=await httpText(url,{timeout:8000});
   if(r.status<200||r.status>=300||r.body.indexOf('#EXTM3U')!==0)
-   throw new Error('清单拉取失败 HTTP '+r.status);
-  let segs=0;const out=r.body.replace(/\r/g,'').split('\n').map(function(line){
-   const t=line.trim();if(!t)return line;
-   if(t.charAt(0)==='#')return line.replace(/URI="([^"]+)"/g,function(_,u){
-    return 'URI="'+absolutize(u,url)+'"';});
-   segs++;return absolutize(t,url);});
-  if(!segs)throw new Error('清单无分片');
-  return {name:name,url:'https://raw.githubusercontent.com/',format:'hls',
-   hlsManifest:out.join('\n'),headers:{'User-Agent':UA,'Accept':'*/*'}};}
- if(/^http:\/\//i.test(url))return {name:name,url:'https://raw.githubusercontent.com/',
-  format:'hls',hlsManifest:'#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:3600\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:3600.0,\n'+url+'\n',
-  headers:{'User-Agent':UA,'Accept':'*/*'}};
- throw new Error('播放地址格式异常');}
+   throw new Error('清单 HTTP '+r.status);
+  let vUrl=url,vBody=r.body,vH=0;
+  const vs=parseVariants(r.body,url);
+  if(vs.length){const v=pickVariant(vs);vUrl=v.url;vH=v.h;
+   const r2=await httpText(vUrl,{timeout:8000});
+   if(r2.status<200||r2.status>=300||r2.body.indexOf('#EXTM3U')!==0)
+    throw new Error('子清单 HTTP '+r2.status);
+   vBody=r2.body;}
+  const manifest=inlineFromPlaylist(vBody,vUrl);
+  const tag=vH?(' '+vH+'p'):'';
+  const out=[{name:label+'·内联清单'+tag+' '+VER,url:url,format:'hls',
+    hlsManifest:manifest,headers:headers}];
+  if(vUrl!==url)out.push({name:label+'·子清单直连'+tag+' '+VER,url:vUrl,format:'hls',headers:headers});
+  if(/^https:\/\//i.test(url))out.push({name:label+'·原清单直连 '+VER,url:url,format:'hls',headers:headers});
+  return {verified:true,streams:out};
+ }catch(e){
+  if(/^https:\/\//i.test(url))
+   return {verified:false,streams:[{name:label+'·未验直连 '+VER,url:url,format:'hls',headers:headers}]};
+  throw e;}}
 async function findChannel(id){const p=String(id||'').split('|');
  if(p.length<2)throw host.error('E_PARSE',NAME+' 频道参数无效，返回列表重新进入');
  const list=await loadFile(p[0]);
@@ -172,12 +234,15 @@ export default {
   const start=Math.min(Number(p[2])||0,x.streams.length-1);
   const order=[start].concat(x.streams.map(function(_,i){return i;})
    .filter(function(i){return i!==start;}));
-  const out=[],fails=[];
-  for(let oi=0;oi<order.length&&out.length<3;oi++){
+  const groups=[],fails=[];
+  for(let oi=0;oi<order.length;oi++){
    const i=order[oi];
-   try{out.push(await streamFromUrl(x.streams[i],
+   try{groups.push(await streamsFromUrl(x.streams[i],
      '线路'+(i+1)+'·'+hostOf(x.streams[i])+(x.geo?'·地区受限需代理':'')));}
    catch(e){fails.push('线路'+(i+1)+' '+String((e&&e.message)||e).slice(0,50));}}
+  groups.sort(function(a,b){return (b.verified?1:0)-(a.verified?1:0);});
+  const out=[];groups.forEach(function(g){g.streams.forEach(function(st){
+   if(out.length<6)out.push(st);});});
   if(out.length)return {streams:out};
   throw host.error('E_NETWORK',NAME+' 该频道线路暂不可达（'+fails.join('、')+'），换个频道试试');}
 };
