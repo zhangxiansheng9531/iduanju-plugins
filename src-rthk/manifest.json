@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.rthk",
   "name": "香港免費電視直播",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "香港免費電視直播（港台電視31-35，RTHK官方公开HLS免登录）：31台全球可看，32-35台限香港IP（标注需香港IP/代理）。v1.0.1内联清单直连/中继分片排前，直连兜底。详情线路名带 v1.0.1 才是新版；播放内核保持自动。",
+  "description": "香港免費電視直播（港台電視31-35，RTHK官方公开HLS免登录）：31-35全部限香港IP，标注需香港IP/代理（akamaized非香港出口403，手机实测-1011）。v1.0.2诊断四线：真实窗口内联直连/中继分片、直连子清单、直连master。详情线路名带 v1.0.2 才是新版；播放内核保持自动。",
   "type": "video",
   "adult": false,
   "language": [
@@ -50,7 +50,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-b9d3vl5lLvhaUIyPYzjSLTZcyGjn1bPh/D4ucUEzlt4="
+      "main.js": "sha256-w1CS72Tevnt2bCIxgAD+srNNd9auFmmvD0XoFXlLj+I="
     }
   }
 }

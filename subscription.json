@@ -1141,8 +1141,8 @@
       "manifest": "src-rthk/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
-      "description": "香港免費電視直播（港台電視31-35，RTHK官方公开HLS免登录）：31台全球可看，32-35台限香港IP（标注需香港IP/代理）。v1.0.1内联清单直连/中继分片排前，直连兜底。详情线路名带 v1.0.1 才是新版；播放内核保持自动。"
+      "version": "1.0.2",
+      "description": "香港免費電視直播（港台電視31-35，RTHK官方公开HLS免登录）：31-35全部限香港IP，标注需香港IP/代理（akamaized非香港出口403，手机实测-1011）。v1.0.2诊断四线：真实窗口内联直连/中继分片、直连子清单、直连master。详情线路名带 v1.0.2 才是新版；播放内核保持自动。"
     },
     {
       "id": "com.idj.famelack",
@@ -1150,8 +1150,8 @@
       "manifest": "src-famelack/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.1",
-      "description": "Famelack 全球直播（官方公开数据集 famelack-data，频道表实时拉取天天更新）：中国/香港/台湾/日本/韩国+新闻/体育/电影/儿童/纪录/娱乐，搜索、多线路HLS，已过滤仅YouTube嵌入频道，地区受限频道标注需代理。v1.0.1播放先验清单，能播排前（内联清单480p→子清单→原清单），未验排后。详情线路名带 v1.0.1 才是新版；播放内核保持自动。"
+      "version": "1.0.2",
+      "description": "Famelack 全球直播（官方公开数据集 famelack-data，频道表实时拉取天天更新）：中国/香港/台湾/日本/韩国+新闻/体育/电影/儿童/纪录/娱乐，搜索、多线路HLS，已过滤仅YouTube嵌入频道，地区受限频道标注需代理。v1.0.2播放先验清单，能播排前（内联清单480p→子清单→原清单），未验排后。详情线路名带 v1.0.2 才是新版；播放内核保持自动。 RTHK频道标注需香港IP/代理。"
     },
     {
       "id": "com.idj.leshizy",

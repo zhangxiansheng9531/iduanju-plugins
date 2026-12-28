@@ -1,10 +1,10 @@
-// Famelack 全球直播 v1.0.1（i短剧 idj1 版，天天更新）
+// Famelack 全球直播 v1.0.2（i短剧 idj1 版，天天更新）
 // 数据源：Famelack 官方公开数据集 famelack/famelack-data（raw.githubusercontent.com），频道表每次打开实时拉取（缓存≤10分钟），不硬编码全量频道。
-// v1.0.1：播放时插件先经 URLSession 拉清单（跟随系统代理），能播的线路排前：内联清单（480p档、分片绝对地址）→480p子清单直连→原master；拉不到的线路标「未验」排后。
+// v1.0.2：播放时插件先经 URLSession 拉清单（跟随系统代理），能播的线路排前：内联清单（480p档、分片绝对地址）→480p子清单直连→原master；拉不到的线路标「未验」排后。
 // 已过滤仅 YouTube 嵌入频道；上游标地区受限（isGeoBlocked）的频道排后面并标注「地区受限·需代理」。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.1 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
 const NAME='Famelack 全球直播';
-const VER='v1.0.1';
+const VER='v1.0.2';
 const BASE='https://raw.githubusercontent.com/famelack/famelack-data/main/tv/';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
@@ -19,7 +19,7 @@ const MAIN_RE=/CCTV|CGTN|凤凰|鳳凰|港台|RTHK|翡翠|明珠|ViuTV|HOY|央�
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}
 function cacheKey(s){let h=5381;const str=String(s);
  for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
- return 'famelack_c1_'+h.toString(36)+'_'+str.length;}
+ return 'famelack_c2_'+h.toString(36)+'_'+str.length;}
 async function cached(k,loader){let hit=null;
  try{const c=host.storage.get(cacheKey(k));if(c){const o=typeof c==='string'?JSON.parse(c):c;
   if(o&&o.data!==undefined)hit=o;}}catch(e){}
@@ -51,7 +51,7 @@ async function loadFile(file){return cached('file:'+file,async function(){
  if(!Array.isArray(arr))arr=[];
  return arr.filter(usable).map(function(x){return {
   nanoid:String(x.nanoid||''),name:clean(x.name),country:String(x.country||''),
-  geo:!!x.isGeoBlocked,streams:streamsOf(x)};})
+  geo:!!x.isGeoBlocked||/rthk|港台/i.test(x.name||'')||streamsOf(x).some(function(u){return /rthk[^/]*\.akamaized\.net/i.test(u);}),streams:streamsOf(x)};})
   .filter(function(x){return x.nanoid&&x.name;});});}
 function sortChannels(list){return list.slice().sort(function(a,b){
  const am=MAIN_RE.test(a.name)?0:1,bm=MAIN_RE.test(b.name)?0:1;

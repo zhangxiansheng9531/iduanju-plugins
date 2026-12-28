@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.famelack",
   "name": "Famelack 全球直播",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "Muse"
   },
-  "description": "Famelack 全球直播（官方公开数据集 famelack-data，频道表实时拉取天天更新）：中国/香港/台湾/日本/韩国+新闻/体育/电影/儿童/纪录/娱乐，搜索、多线路HLS，已过滤仅YouTube嵌入频道，地区受限频道标注需代理。v1.0.1播放先验清单，能播排前（内联清单480p→子清单→原清单），未验排后。详情线路名带 v1.0.1 才是新版；播放内核保持自动。",
+  "description": "Famelack 全球直播（官方公开数据集 famelack-data，频道表实时拉取天天更新）：中国/香港/台湾/日本/韩国+新闻/体育/电影/儿童/纪录/娱乐，搜索、多线路HLS，已过滤仅YouTube嵌入频道，地区受限频道标注需代理。v1.0.2播放先验清单，能播排前（内联清单480p→子清单→原清单），未验排后。详情线路名带 v1.0.2 才是新版；播放内核保持自动。 RTHK频道标注需香港IP/代理。",
   "type": "video",
   "adult": false,
   "language": [
@@ -1210,7 +1210,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-biZMpUZtLoWMVD02fN2g4Np3ulIEwz6XNHgl0CdRze4="
+      "main.js": "sha256-N/MYTgBm16yEaUqoXo+SUC1FCqD4BYtYy4mvLF4KDhg="
     }
   }
 }
