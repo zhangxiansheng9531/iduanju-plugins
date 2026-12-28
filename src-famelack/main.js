@@ -1,10 +1,10 @@
-// Famelack 全球直播 v1.0.2（i短剧 idj1 版，天天更新）
+// Famelack 全球直播 v1.0.3（i短剧 idj1 版，天天更新）
 // 数据源：Famelack 官方公开数据集 famelack/famelack-data（raw.githubusercontent.com），频道表每次打开实时拉取（缓存≤10分钟），不硬编码全量频道。
-// v1.0.2：播放时插件先经 URLSession 拉清单（跟随系统代理），能播的线路排前：内联清单（480p档、分片绝对地址）→480p子清单直连→原master；拉不到的线路标「未验」排后。
+// v1.0.3：播放时插件先经 URLSession 拉清单（跟随系统代理），能播的线路排前：内联清单（480p档、分片绝对地址）→480p子清单直连→原master；拉不到的线路标「未验」排后。
 // 已过滤仅 YouTube 嵌入频道；上游标地区受限（isGeoBlocked）的频道排后面并标注「地区受限·需代理」。
-// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.2 才是新版。
+// 只播公开内容，不破解付费/VIP/DRM/登录。播放内核保持「自动」。详情线路名带 v1.0.3 才是新版。
 const NAME='Famelack 全球直播';
-const VER='v1.0.2';
+const VER='v1.0.3';
 const BASE='https://raw.githubusercontent.com/famelack/famelack-data/main/tv/';
 const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL=10*60*1000;
@@ -14,12 +14,12 @@ const CATS=[
  {id:'categories/news',name:'新闻'},{id:'categories/sports',name:'体育'},
  {id:'categories/movies',name:'电影'},{id:'categories/kids',name:'儿童'},
  {id:'categories/documentary',name:'纪录'},{id:'categories/entertainment',name:'娱乐'}];
-const SEARCH_FILES=['countries/cn','countries/hk','countries/tw','countries/kr','categories/news','categories/sports','categories/movies'];
+const SEARCH_FILES=['countries/cn','countries/hk','countries/tw','countries/kr','countries/jp','categories/news','categories/sports','categories/movies'];
 const MAIN_RE=/CCTV|CGTN|凤凰|鳳凰|港台|RTHK|翡翠|明珠|ViuTV|HOY|央视|卫视|衛視|BBC|CNN|NHK|KBS|MBC|SBS/i;
 function clean(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();}
 function cacheKey(s){let h=5381;const str=String(s);
  for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
- return 'famelack_c2_'+h.toString(36)+'_'+str.length;}
+ return 'famelack_c3_'+h.toString(36)+'_'+str.length;}
 async function cached(k,loader){let hit=null;
  try{const c=host.storage.get(cacheKey(k));if(c){const o=typeof c==='string'?JSON.parse(c):c;
   if(o&&o.data!==undefined)hit=o;}}catch(e){}
@@ -89,45 +89,44 @@ function parseVariants(body,url){
    if(uri)out.push({h:m?Number(m[2]):0,bw:bw?Number(bw[1]):0,url:absolutize(uri,url)});}}
  return out;}
 function pickVariant(vs){
- let best=null,bestScore=-1e9;
- vs.forEach(function(v){if(!v.h&&v.bw<300000)return; // 跳过纯音频档
-  const score=v.h?(v.h<=480?v.h:480-(v.h-480)/10):400;
-  if(score>bestScore){bestScore=score;best=v;}});
- return best||vs[0]||null;}
-// 子清单转内联清单：分片拼绝对地址；序号规律时从30个分片前合成延长约390个分片，
-// 播放追上直播时未来分片已生成（源站窗口常只有几十秒，快照会很快播完）。
+ const cand=vs.filter(function(v){return v.h||v.bw>=300000;});
+ const list=cand.length?cand:vs;
+ const under=list.filter(function(v){return v.h&&v.h<=480;})
+  .sort(function(a,b){return b.h-a.h;});
+ if(under.length)return under[0];
+ const over=list.filter(function(v){return v.h;}).sort(function(a,b){return a.h-b.h;});
+ if(over.length)return over[0];
+ return list[0]||null;}
+// 子清单转内联清单：只用源站真实窗口分片（不合成旧/未来分片），分片拼绝对地址。
+// 香港台 v1.0.2 真实窗口内联已手机证明可播；合成延长含过期/未生成分片会让 AVPlayer 整线 -1011。
+// 窗口过大只取最后 30 个真实分片；播完重新进入续播。
 function inlineFromPlaylist(body,url){
  const raw=body.replace(/\r/g,'').split('\n');
  const seqM=body.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/);
  const durM=body.match(/#EXT-X-TARGETDURATION:([\d.]+)/);
  const dur=durM?Math.max(1,Math.round(Number(durM[1]))):6;
- const segs=[];let header=[];
+ const out=['#EXTM3U','#EXT-X-VERSION:3','#EXT-X-TARGETDURATION:'+dur,
+  '#EXT-X-PLAYLIST-TYPE:VOD','#EXT-X-MEDIA-SEQUENCE:'+(seqM?seqM[1]:'0')];
+ const segLines=[];let segs=0,inf='';
  for(let i=0;i<raw.length;i++){const t=raw[i].trim();if(!t)continue;
-  if(t.charAt(0)==='#'){if(!segs.length&&t.indexOf('#EXTINF')!==0)
-   header.push(raw[i].replace(/URI="([^"]+)"/g,function(_,u){return 'URI="'+absolutize(u,url)+'"';}));}
-  else segs.push(absolutize(t,url));}
- if(!segs.length)throw new Error('清单无分片');
- if(seqM){
-  const seq=Number(seqM[1]);const last=segs[segs.length-1];
-  const target=String(seq+segs.length-1);
-  const idx=last.lastIndexOf(target);
-  if(idx>0){
-   const pre=last.slice(0,idx),post=last.slice(idx+target.length);
-   const start=seq-30,count=390;
-   const out=header.filter(function(l){return l.indexOf('#EXT-X-MEDIA-SEQUENCE')!==0&&
-     l.indexOf('#EXT-X-PLAYLIST-TYPE')!==0&&l.indexOf('#EXT-X-ENDLIST')!==0;});
-   if(out[0]&&out[0].indexOf('#EXTM3U')!==0)out.unshift('#EXTM3U');
-   out.push('#EXT-X-PLAYLIST-TYPE:VOD','#EXT-X-MEDIA-SEQUENCE:'+start);
-   for(let i=0;i<count;i++){out.push('#EXTINF:'+dur+',',pre+(start+i)+post);}
-   out.push('#EXT-X-ENDLIST');
-   return out.join('\n')+'\n';}}
- let segs2=0;const out2=raw.map(function(line){
-  const t=line.trim();if(!t)return line;
-  if(t.charAt(0)==='#')return line.replace(/URI="([^"]+)"/g,function(_,u){
-   return 'URI="'+absolutize(u,url)+'"';});
-  segs2++;return absolutize(t,url);});
- if(!segs2)throw new Error('清单无分片');
- return out2.join('\n');}
+  if(t.indexOf('#EXTINF')===0)inf=t;
+  else if(t.indexOf('#EXT-X-KEY')===0||t.indexOf('#EXT-X-MAP')===0)
+   segLines.push(t.replace(/URI="([^"]+)"/g,function(_,u){return 'URI="'+absolutize(u,url)+'"';}));
+  else if(t.charAt(0)==='#')continue;
+  else{segLines.push(inf||('#EXTINF:'+dur+','));inf='';segLines.push(absolutize(t,url));segs++;}}
+ if(!segs)throw new Error('清单无分片');
+ let keep=segLines;
+ if(segs>30){const drop=segs-30;let idx=0,seen=0;
+  while(idx<segLines.length&&seen<drop){
+   if(segLines[idx].indexOf('#EXTINF')===0)seen++;
+   idx++;}
+  while(idx<segLines.length&&segLines[idx].indexOf('#EXTINF')!==0&&
+   segLines[idx].indexOf('#EXT-X-KEY')!==0&&segLines[idx].indexOf('#EXT-X-MAP')!==0)idx++;
+  keep=segLines.slice(idx);
+  out[4]='#EXT-X-MEDIA-SEQUENCE:'+((seqM?Number(seqM[1]):0)+drop);}
+ keep.forEach(function(l){out.push(l);});
+ out.push('#EXT-X-ENDLIST');
+ return out.join('\n')+'\n';}
 async function streamsFromUrl(url,label){
  url=String(url||'').trim();
  const headers={'User-Agent':UA,'Accept':'*/*'};
@@ -215,7 +214,7 @@ export default {
     if(x.name.toLowerCase().indexOf(low)<0||seen[x.nanoid])return;
     seen[x.nanoid]=1;out.push(toItem(SEARCH_FILES[i],x));});}
   const items=out.slice((page-1)*36,page*36);
-  if(!items.length&&page===1)throw host.error('E_PARSE',NAME+' 没搜到「'+kw+'」（搜索范围：中国/香港/台湾/韩国/新闻/体育/电影），换个关键词试试');
+  if(!items.length&&page===1)throw host.error('E_PARSE',NAME+' 没搜到「'+kw+'」（搜索范围：中国/香港/台湾/韩国/日本/新闻/体育/电影），换个关键词试试');
   return {items:items,page:page,hasMore:page*36<out.length,nextOffset:page+1};},
  async detail(arg){const found=await findChannel(String((arg&&arg.id)||''));
   const x=found.ch;
