@@ -925,8 +925,8 @@
       "manifest": "src-amj70/manifest.json",
       "type": "video",
       "adult": false,
-      "version": "1.0.2",
-      "description": "爱美剧（amj70.com 公开站）：今日更新/电影/连续剧/综艺纪录/动漫/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。福利频道需数字验证，未收录。播放内核保持自动；详情线路名带 v1.0.2 才是新版。"
+      "version": "1.0.3",
+      "description": "爱美剧（amj70.com 公开站）：今日更新/电影/连续剧/综艺纪录/动漫/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。福利频道需数字验证，未收录。播放内核保持自动；详情线路名带 v1.0.3 才是新版。（v1.0.3 起新域名 amj52.com 优先、amj70.com 兜底；需接受新域名权限）"
     },
     {
       "id": "com.idj.anime1cc",
@@ -979,8 +979,8 @@
       "manifest": "src-huangtaodaniel/manifest.json",
       "type": "video",
       "adult": true,
-      "version": "1.0.3",
-      "description": "黄桃短剧·Daniel精品版（多镜像公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放，镜像故障转移。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.3 才是新版。"
+      "version": "1.0.4",
+      "description": "黄桃短剧·Daniel精品版（多镜像公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放，镜像故障转移。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.4 才是新版。（v1.0.4 加新镜像 e60bb9.jjpahadw.cc；需接受新域名权限）"
     },
     {
       "id": "com.idj.youporngay",
@@ -1242,6 +1242,195 @@
       "adult": true,
       "version": "1.0.0",
       "description": "CosXive（cosxive.net 公开站，成人源）：Trend 趋势/Ranking 24小时·3天·7天/New 最新/Cosplayer 作者，纯图片投稿已过滤只留视频卡，搜索填作者名/用户名，MP4 直链播放，列表实时拉取天天更新。只播公开内容，不绕登录/付费。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.anacams",
+      "name": "AnaCams 直播",
+      "manifest": "src-anacams/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AnaCams 直播（anacams.com 公开列表 + Chaturbate 公开嵌入页现取 HLS）：全部直播/新主播/情侣/跨性别/亚洲/金发/大胸/熟女等标签频道、按名搜索（首页样本内）、单集直播。列表实时拉取（缓存约1分钟）天天更新，站方单页轮换样本无分页；私密/隐藏/付费房无公开流如实报错。需代理网络。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.fkbae",
+      "name": "fkbae",
+      "manifest": "src-fkbae/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "fkbae（fkbae.to 公开站）：最新+按帖数前24个频道、关键词搜索、单集 HLS（播放时现抓 token），列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.yasetube",
+      "name": "亚色影库",
+      "manifest": "src-yasetube/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "亚色影库（www.yasetube.com 公开站）：最新/偷拍自拍/女厕偷拍/品牌传媒/MILF人妻无码/FC2 PPV/Mesubuta系列、关键词搜索、单集 MP4 直链，列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.fourinone",
+      "name": "国外四合一并发版",
+      "manifest": "src-fourinone/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "国外四合一并发版（Pornhub/YouPorn/XVideos/XNXX 四站汇总，成人源，可能需代理）：四站热门/最新/亚洲/熟女/女同/自拍分类并发汇总（单站失败不拖垮全列表）、四站搜索、HLS/MP4 多画质，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.fourinone2",
+      "name": "国外四合一手动版",
+      "manifest": "src-fourinone2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "国外四合一手动版（Pornhub/YouPorn/XVideos/XNXX，成人源，可能需代理）：分类里手动切换源站（每站热门/最新/亚洲等）、四站搜索、HLS/MP4 多画质，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.beeg2",
+      "name": "Beeg",
+      "manifest": "src-beeg2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Beeg（store.externulls.com 公开接口，成人源，可能需代理）：最新推荐/热门榜/精选榜+23 标签分类、按标签/创作者/厂商名或数字视频ID搜索、HLS 自适应（含1080p），列表实时拉取天天更新。免登录，只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.xvideos2",
+      "name": "XVideos",
+      "manifest": "src-xvideos2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XVideos（www.xvideos.com 公开站，成人源，可能需代理）：最新/热门榜单/分类/标签、搜索、HLS·MP4，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.youavhub",
+      "name": "Youavhub",
+      "manifest": "src-youavhub/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Youavhub（youavhub.com MacCMS 通用接口版，成人源）：22 个频道分类、搜索、单集/多集 HLS，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.youavhub2",
+      "name": "youavhub.com",
+      "manifest": "src-youavhub2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "youavhub.com（SSR 网页版，成人源）：总榜/周榜/月榜+22 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.hsckpw",
+      "name": "黄色仓库 hsck.pw",
+      "manifest": "src-hsckpw/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄色仓库 hsck.pw（成人源）：入口 hsck.pw/hsck.us/hsck.net/hsck.tv 跳转落地页、hscangku.com/456260.xyz/567955.xyz 跳转镜像，插件直连现行镜像 333.acvck.cc/222.027hsck.cc/222.2rck.cc 的 MacCMS 公开接口，8 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。镜像轮换时可能失效。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.cg51v3",
+      "name": "51吃瓜网",
+      "manifest": "src-cg51v3/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "51吃瓜网（51cg1.com 公开站，成人源）：今日吃瓜/必看大瓜/热门大瓜等 27 个频道、搜索、多段 HLS，列表实时拉取天天更新。图文/公告/活动帖已过滤。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.languo2",
+      "name": "蓝果短剧",
+      "manifest": "src-languo2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "蓝果短剧（languodrama.com 公开站）：推荐/男同短剧/蓝果原创/男同GV/排行榜、搜索、选集直连 HLS，列表实时拉取天天更新。只播公开内容，需登录/付费不破解。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.rb91",
+      "name": "91热爆",
+      "manifest": "src-rb91/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "91热爆（91rb.com 公开站）：精选/最新/排行与探花/华语AV/国产自拍/短剧等分类、搜索、单集 HLS，列表实时拉取天天更新。游客每日每 IP 限播 3 部，超出需登录/VIP，如实报错不绕。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.hub51",
+      "name": "51短剧",
+      "manifest": "src-hub51/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "51短剧（51hub.com 跳 51djweb.com 公开站）：最新推荐/AI短剧/51原创/AI漫剧/AI换脸/AI魔改/热播榜（吃瓜为图文帖未转）、搜索、多集 HLS，列表实时拉取天天更新。站方标注试看集数，超出可能需登录，如实报错不绕。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.txdrama",
+      "name": "糖心短剧",
+      "manifest": "src-txdrama/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "糖心短剧（txdrama.com 公开站）：推荐/糖心短剧/AI短剧/全部发现、搜索、多集 HLS，列表实时拉取天天更新。只转公开浏览/播放，登录同步收藏/追剧不做。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.neosek",
+      "name": "NeoSekai",
+      "manifest": "src-neosek/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "NeoSekai（neosek.ai 公开站，含 R18）：动画列表、选集 HLS，列表实时拉取天天更新。搜索为动画最新列表本地过滤。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.ncat",
+      "name": "网飞猫",
+      "manifest": "src-ncat/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "网飞猫（www.ncat30.com/ncat31.com 公开站）：首页更新/电影/连续剧/动漫/综艺/短剧、多线路选集 HLS，列表实时拉取天天更新。搜索为首页/五频道最新列表本地过滤；4K线无公开明文地址排最后。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.tayu1",
+      "name": "她欲",
+      "manifest": "src-tayu1/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "她欲（tayu1.com 公开站）：首页推荐/热门/最新/本月热门/原创精选/她欲视频、搜索、HLS 播放，列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.ptt2",
+      "name": "PTT2",
+      "manifest": "src-ptt2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "PTT2（ptt2.my 公开站）：首页推荐/电视剧/电影/动漫/综艺/短剧/体育、多线路选集 HLS，列表实时拉取天天更新；站点搜索维护时降级为各分区首页标题检索。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.yulequan",
+      "name": "娱乐圈外传",
+      "manifest": "src-yulequan/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "娱乐圈外传（KVS 公开站）：最新/热播/全部电影及明星/演员/熟女/主播/无码/合集、搜索、HLS 播放，列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.xhy11",
+      "name": "小黄鸭",
+      "manifest": "src-xhy11/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "小黄鸭（www.xhy11.cc MacCMS 公开站）：首页推荐+23 个分类、搜索、多线路选集 HLS，列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
     }
   ]
 }

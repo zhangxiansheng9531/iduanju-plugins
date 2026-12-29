@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.amj70",
   "name": "爱美剧",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Muse"
   },
-  "description": "爱美剧（amj70.com 公开站）：今日更新/电影/连续剧/综艺纪录/动漫/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。福利频道需数字验证，未收录。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "description": "爱美剧（amj70.com 公开站）：今日更新/电影/连续剧/综艺纪录/动漫/短剧、搜索、多线路选集 HLS，列表实时拉取天天更新。福利频道需数字验证，未收录。播放内核保持自动；详情线路名带 v1.0.3 才是新版。（v1.0.3 起新域名 amj52.com 优先、amj70.com 兜底；需接受新域名权限）",
   "type": "video",
   "adult": false,
   "language": [
@@ -235,7 +235,9 @@
       "*.ryiplay29.com",
       "*.ryiplay30.com",
       "bfikuncdn.com",
-      "*.bfikuncdn.com"
+      "*.bfikuncdn.com",
+      "amj52.com",
+      "*.amj52.com"
     ],
     "media": [
       "*.amj70.com",
@@ -448,7 +450,9 @@
       "*.ryiplay29.com",
       "*.ryiplay30.com",
       "bfikuncdn.com",
-      "*.bfikuncdn.com"
+      "*.bfikuncdn.com",
+      "amj52.com",
+      "*.amj52.com"
     ],
     "cloudflare": false,
     "storage": true,
@@ -456,7 +460,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-szxp1h3j7wfT6jnuRez9Ipb0jXBhN4NfkoM00yDXDmE="
+      "main.js": "sha256-bvmHvVOaRb16tGAjiePUYWSL13WTEsMwpyWTpTDJMaM="
     }
   }
 }
