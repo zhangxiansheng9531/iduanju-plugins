@@ -1728,6 +1728,150 @@
       "adult": true,
       "version": "1.0.0",
       "description": "91视频（91porn.com 公开站，成人源）：上月热门/精选/热门/本月热门/收藏/HD/原创/10分钟+/20分钟+、搜索，列表实时拉取天天更新。站方规定 30 天内新视频仅登录会员可看（不绕登录，列表已标注，播放如实报错），30 天前视频游客 MP4 直连可播；分类列表标题站方截断，详情页为全名。需代理网络。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.chigua",
+      "name": "吃瓜全家桶",
+      "manifest": "src-chigua/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "吃瓜全家桶（成人源，多站聚合）：吃瓜网/91吃瓜/吃瓜718/抖音吃瓜/爱黑料/51吃瓜六站最新，跨站搜索、多段 HLS，列表实时拉取天天更新。1024吃瓜需浏览器 PoW 验证未收录；51吃瓜已有单站插件，本插件为多站聚合路线。图文/公告/广告帖已过滤。只播公开内容，不绕登录/验证。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.dychigua",
+      "name": "抖音吃瓜",
+      "manifest": "src-dychigua/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "抖音吃瓜（dychigua.com 公开站，成人源）：今日推荐/热搜吃瓜/每日大赛等12个分类、搜索、详情分段 HLS，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.api155",
+      "name": "155",
+      "manifest": "src-api155/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "155（155api.com MacCMS 公开采集接口，成人源）：今日更新及全部分类，列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容，需登录/付费不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.slapibf",
+      "name": "AV-森林资源",
+      "manifest": "src-slapibf/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-森林资源（slapibf.com 公开 MacCMS 采集接口，成人向）：今日更新及全部42个分类，列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.juhe",
+      "name": "专属全网聚合",
+      "manifest": "src-juhe/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "专属全网聚合（成人向）：公开 MacCMS 采集站聚合版——155/91麻豆/奥斯卡/滴滴/豆豆/黑黑/火速 7站今日聚合+分站分类，同名去重、详情跨站同名补线、关键词跨站搜索，列表实时拉取天天更新。原源26站中其余站址未公开、大奶子站播放带非标准端口宿主不可达，均未接入。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.koreanpornmovie",
+      "name": "韩国AV",
+      "manifest": "src-koreanpornmovie/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "韩国AV（koreanpornmovie.com 公开站，成人源）：最新/最长/随机、标签与演员全部分类，列表实时拉取天天更新，详情 MP4 直链播放。站内搜索有人机验证，插件不绕验证，搜索改走标签/演员直查加最新页限扫。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.u5book",
+      "name": "尤物百科",
+      "manifest": "src-u5book/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "尤物百科（u5book.com 公开站，成人源）：最新推荐/尤物热门/今日更新/推特/onlyfans/糖心vlog/麻豆女神/尤物短剧/尤物混剪/尤物吃瓜/UP主作者/尤物标签，列表实时拉取天天更新，搜索、选集与站内 HLS 播放。付费/登录内容不绕过。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.ikun",
+      "name": "ikun资源",
+      "manifest": "src-ikun/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "ikun资源（ikunzyapi.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jinying",
+      "name": "金鹰资源",
+      "manifest": "src-jinying/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "金鹰资源（jinyingzy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.zy360zz",
+      "name": "360资源网",
+      "manifest": "src-zy360zz/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "360资源网（360zyzz.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。与既有360影资（www.360zy.com）为不同域名/库。"
+    },
+    {
+      "id": "com.idj.hongniuzy",
+      "name": "红牛资源",
+      "manifest": "src-hongniuzy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "红牛资源（www.hongniuzy2.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jisuzy",
+      "name": "极速资源网",
+      "manifest": "src-jisuzy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "极速资源网（www.jisuzy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.dyttzy",
+      "name": "电影天堂资源",
+      "manifest": "src-dyttzy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "电影天堂资源（dyttzyw.tv 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.bdzy",
+      "name": "百度云资源网",
+      "manifest": "src-bdzy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "百度云资源网（bdzy1.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.shandianzy",
+      "name": "闪电资源网",
+      "manifest": "src-shandianzy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "闪电资源网（shandianzy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录；电影/电视剧/综艺/动漫父分类接口为空不列），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.dy66",
+      "name": "66影视",
+      "manifest": "src-dy66/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "66影视（66dyy.net）：最新、电影/电视剧/动漫剧集/短剧/综艺及二级分类，列表实时拉取天天更新，搜索，详情多线路选集 HLS 播放；只提供网盘下载的条目会明确提示无在线播放。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
     }
   ]
 }
