@@ -1872,6 +1872,114 @@
       "adult": false,
       "version": "1.0.0",
       "description": "66影视（66dyy.net）：最新、电影/电视剧/动漫剧集/短剧/综艺及二级分类，列表实时拉取天天更新，搜索，详情多线路选集 HLS 播放；只提供网盘下载的条目会明确提示无在线播放。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xingmu",
+      "name": "星幕短片馆 · 深空漫游",
+      "manifest": "src-xingmu/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "星幕短片馆 · 深空漫游（ESO 欧洲南方天文台公开视频档案 www.eso.org）：最新发布及星系/星云/恒星/黑洞与类星体/系外行星/太阳系等 24 个分类，列表实时拉取天天更新，支持英文关键词与影片编号检索，默认 1080p、有 4K 的另设 4K 线路，标题为 ESO 英文原题，原片及封面来自 ESO 公开档案逐片署名。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jxx",
+      "name": "JXX 视频源",
+      "manifest": "src-jxx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "JXX（jxx.cc 发布页线路，成人源）：网爆黑料/国产传媒/偷拍自拍/绿帽偷情/日韩无码/中文字幕/日韩杂类/欧美无码/黑白专区/少女动漫/其他综艺、关键词搜索、单集 HLS 播放。站点页面只在非标准端口 :8888，列表/详情/搜索经 https 中继实时拉取天天更新（缓存≤10分钟），线路失效自动从发布页发现新线路；播放为 res.wtycms.com https HLS，播放时现取签名地址。只播公开内容，不绕登录/人机验证。详情线路名带 v1.0.0 才是新版；播放内核保持自动。"
+    },
+    {
+      "id": "com.idj.iqiyizyapi",
+      "name": "爱奇艺资源",
+      "manifest": "src-iqiyizyapi/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "爱奇艺资源（iqiyizyapi.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xinlangapi",
+      "name": "新浪资源网",
+      "manifest": "src-xinlangapi/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "新浪资源网（api.xinlangapi.me 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.ukuapi88",
+      "name": "U酷资源网",
+      "manifest": "src-ukuapi88/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "U酷资源网（api.ukuapi88.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.okzyw",
+      "name": "OK资源站",
+      "manifest": "src-okzyw/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "OK资源站（api.okzyw.net 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tyyszy",
+      "name": "天涯影视资源",
+      "manifest": "src-tyyszy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "天涯影视资源（ty.tyyszy5.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.kuaichezy",
+      "name": "快车资源网",
+      "manifest": "src-kuaichezy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "快车资源网（kuaichezy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.zuidazy",
+      "name": "最大资源网",
+      "manifest": "src-zuidazy/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "最大资源网（www.zuidazy.co 公开采集接口）：今日更新及电影/电视剧/综艺/动漫/短剧等分类（成人向分类不收录，空父分类不列），列表实时拉取天天更新，单 zuidam3u8 线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.lajiao",
+      "name": "AV-辣椒资源",
+      "manifest": "src-lajiao/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-辣椒资源（apilj.com 公开采集接口，成人向）：今日更新及全部分类（空分类不列），列表实时拉取天天更新，lajiao 线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.aosikazy",
+      "name": "AV-奥斯卡资源",
+      "manifest": "src-aosikazy/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-奥斯卡资源（aosikazy.com MacCMS 公开采集接口，成人源）：最新及全部 24 个分类，列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jkunzy",
+      "name": "AV-JKUN资源",
+      "manifest": "src-jkunzy/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-JKUN资源（jkunzyapi.com MacCMS 公开采集接口，成人源）：最新及全部 17 个视频分类（小说/笑话等 8 个空分类不列），列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
     }
   ]
 }
