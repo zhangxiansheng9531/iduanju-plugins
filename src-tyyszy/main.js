@@ -1,14 +1,14 @@
-// 天涯影视资源 v1.0.0（i短剧 idj1 版，天天更新）
-// 天涯影视资源（ty.tyyszy5.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。
+// 天涯影视资源 v1.0.1（i短剧 idj1 版，天天更新）
+// 天涯影视资源（ty.tyyszy5.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
 // 列表/详情实时拉取公开采集接口（缓存最多 10 分钟，失败回退上次成功结果）；播放时现取地址并验清单。
-// 只播公开内容，不绕登录/人机验证/年龄门/实名，不破解付费/VIP/DRM/签名/清单解密。成人向分类不收录。播放内核保持「自动」；详情线路名带 v1.0.0 才是新版。
+// 只播公开内容，不绕登录/人机验证/年龄门/实名，不破解付费/VIP/DRM/签名/清单解密。成人向分类不收录。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
 const NAME = '天涯影视资源';
 const SLUG = 'tyyszy';
 const SITE = 'https://ty.tyyszy5.com';
 const API_BASES = ["https://ty.tyyszy5.com"];
 const API_PATH = '/api.php/provide/vod/';
 const SEARCH_PAGES = 4;
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -30,11 +30,12 @@ async function cached(k,loader){const hit=cacheRead(k);
  try{const d=await loader();cacheWrite(k,d);return d;}
  catch(e){if(hit)return hit.data;throw e;}}
 async function httpText(url,opts){opts=opts||{};
- const req={url:url,method:opts.method||'GET',timeout:opts.timeout||20000,
+ const req={url:url,method:opts.method||'GET',timeout:opts.timeout||10000,
   headers:opts.headers||{'User-Agent':UA,'Accept':'*/*','Referer':SITE+'/'}};
+ if(opts.direct)req.direct=true;
  if(opts.body!==undefined)req.body=opts.body;
  if(opts.cookies)req.cookies=opts.cookies;
- const r=await __reqFallback(req);
+ const r=await host.http.request(req);
  const b=(r&&(r.body!==undefined?r.body:(r.text!==undefined?r.text:r.data)))||'';
  return{status:Number(r&&r.status)||0,body:typeof b==='string'?b:JSON.stringify(b)};}
 async function getHtml(url,referer){const r=await httpText(url,referer?{headers:{'User-Agent':UA,'Accept':'text/html,*/*','Referer':referer}}:undefined);
@@ -50,7 +51,10 @@ function absolutize(uri,base){uri=String(uri||'').trim().replace(/\\\//g,'/');
  (dir+uri).split('/').forEach(function(s){if(s==='..')out.pop();else if(s!=='.')out.push(s);});
  return m[1]+out.join('/');}
 function streamHeaders(ref){return{'User-Agent':UA,'Referer':ref||(SITE+'/'),'Accept':'*/*'};}
-async function inlinePlaylist(url,ref){const r=await httpText(url,{timeout:20000,headers:streamHeaders(ref)});
+async function inlinePlaylist(url,ref){let r=null;
+ try{r=await httpText(url,{timeout:10000,direct:true,headers:streamHeaders(ref)});}
+ catch(e){r=await httpText(url,{timeout:10000,headers:streamHeaders(ref)});}
+ if(r.status<200||r.status>=300){try{const r2=await httpText(url,{timeout:10000,headers:streamHeaders(ref)});if(r2.status>=200&&r2.status<300)r=r2;}catch(e){}}
  if(r.status<200||r.status>=300||r.body.indexOf('#EXTM3U')!==0)throw new Error('清单拉取失败 HTTP '+r.status);
  let segs=0;const out=r.body.replace(/\r/g,'').split('\n').map(function(line){
   const t=line.trim();if(!t)return line;
@@ -72,7 +76,7 @@ async function streamFromUrl(url,label,ref){url=String(url||'').trim().replace(/
  throw new Error('播放地址格式异常');}
 async function verifiedStream(url,label,ref,strict){const st=await streamFromUrl(url,label,ref);
  if(st.url&&/\.m3u8(\?|#|$)/i.test(st.url)){
-  const chk=await httpText(st.url,{timeout:12000,headers:streamHeaders(ref)});
+  const chk=await httpText(st.url,{timeout:8000,headers:streamHeaders(ref)});
   if(chk.status===403){if(strict)throw new Error('清单403防热链');return st;} // CDN 防热链 403 时仍交播放器试（带头请求可能过）；strict 多线场景先换线
   if(chk.status<200||chk.status>=400||chk.body.indexOf('#EXTM3U')!==0)
    throw new Error('清单不可达 HTTP '+chk.status);
@@ -119,24 +123,32 @@ function detailOut(title,cover,desc,tags,lines,author){const first=lines[0]?line
 
 const SKIP_CAT = /里番|成人|福利|伦理|三级|两性|写真|擦边/;
 const EXCLUDE_CATS = ["电影", "电视剧", "综艺", "动漫", "海外动漫", "短剧"];
-async function api(params) {
-  let lastStatus = 0;
-  for (let bi = 0; bi < API_BASES.length; bi++) {
-    const base = API_BASES[bi];
-    let r = null;
-    try {
-      r = await httpText(base + API_PATH + '?' + qs(params), {
-        timeout: 20000,
-        headers: { 'User-Agent': UA, 'Accept': 'application/json', 'Referer': base + '/' }
-      });
-    } catch (e) { if (bi === API_BASES.length - 1) throw e; continue; }
-    if (r.status === 429) throw host.error('E_NETWORK', NAME + ' 站点限流（HTTP 429），稍后再试');
-    let j = null;
-    try { j = JSON.parse(r.body); } catch (e) {}
-    if (r.status >= 200 && r.status < 300 && j && typeof j === 'object' && Array.isArray(j.list)) return j;
-    lastStatus = r.status;
+function hostOf(u){const m=String(u||'').match(/^https?:\/\/([^\/:]+)/i);return m?m[1]:String(u||'');}
+// 国内采集接口走手机网络：直连（direct:true 绕代理 fake-ip）优先，失败再走代理，最后中继；
+// 单请求超时 8 秒，全部失败时错误里带每条路线结果，不再空白骨架屏干等。
+async function apiOnce(url,base,direct){
+  const r=await httpText(url,{timeout:8000,direct:direct,
+    headers:{'User-Agent':UA,'Accept':'application/json','Referer':base+'/'}});
+  let j=null;try{j=JSON.parse(r.body);}catch(e){}
+  if(r.status>=200&&r.status<300&&j&&typeof j==='object'&&Array.isArray(j.list))return j;
+  throw new Error(r.status===429?'HTTP 429限流':
+    (r.status>=200&&r.status<300?'返回非JSON列表':'HTTP '+r.status));
+}
+async function api(params,opts){
+  const path=API_PATH+'?'+qs(params);
+  const routes=[];
+  API_BASES.forEach(function(b){routes.push({label:'直连'+hostOf(b),url:b+path,base:b,direct:true});});
+  if(!(opts&&opts.directOnly)){
+    API_BASES.forEach(function(b){routes.push({label:'代理'+hostOf(b),url:b+path,base:b,direct:false});});
+    routes.push({label:'中继corsproxy.link',url:'https://corsproxy.link/?url='+encodeURIComponent(API_BASES[0]+path),base:API_BASES[0],direct:false});
+    routes.push({label:'中继api.corsproxy.link',url:'https://api.corsproxy.link/?url='+encodeURIComponent(API_BASES[0]+path),base:API_BASES[0],direct:false});
   }
-  throw host.error('E_NETWORK', NAME + ' 接口失败（HTTP ' + lastStatus + '），稍后再试');
+  const errs=[];
+  for(let i=0;i<routes.length;i++){
+    try{return await apiOnce(routes[i].url,routes[i].base,routes[i].direct);}
+    catch(e){errs.push(routes[i].label+': '+String((e&&e.message)||e).slice(0,50));}
+  }
+  throw host.error('E_NETWORK',NAME+' 接口失败（'+errs.join('；')+'），检查网络后重试');
 }
 function normalizePlayUrl(url) {
   url = String(url || '').trim();
@@ -162,13 +174,25 @@ async function classMap() {
     return m;
   });
 }
-async function categories() {
-  const m = await classMap();
-  const out = [{ id: 'latest', name: '今日更新' }];
-  Object.keys(m).forEach(function (name) {
-    if (out.length < 60) out.push({ id: 'cat:' + name, name: name });
+function categoriesFromMap(m){
+  const out=[{id:'latest',name:'今日更新'}];
+  Object.keys(m||{}).forEach(function(name){
+    if(out.length<60)out.push({id:'cat:'+name,name:name});
   });
   return out;
+}
+// 有缓存（哪怕过期）直接用，不让分类接口慢/失败堵住列表；过期时后台刷新缓存
+function classMapFast(){
+  const hit=cacheRead('classmap');
+  if(hit){
+    if(Date.now()-hit.t>=TTL)classMap().catch(function(){});
+    return Promise.resolve(hit.data);
+  }
+  return classMap();
+}
+async function categories(){
+  try{return categoriesFromMap(await classMapFast());}
+  catch(e){return [{id:'latest',name:'今日更新'}];}
 }
 function toItem(v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
@@ -191,7 +215,9 @@ async function listPage(params, page) {
       // detail 列表偶发截断时回退简表（无封面但能进详情）
       if (params.ac === 'detail' && !params.ids) {
         const p2 = {}; Object.keys(params).forEach(function (k) { p2[k] = params[k]; });
-        p2.ac = 'list'; return api(p2);
+        p2.ac = 'list';
+        try { return await api(p2, { directOnly: true }); }
+        catch (e2) { throw e; } // 回退也失败时抛原始错误（带每条路线结果）
       }
       throw e;
     }
@@ -245,18 +271,24 @@ async function fetchDetail(vodId) {
 }
 export default {
   async home() {
-    const cats = await categories();
-    const r = await listPage({ ac: 'detail' }, 1);
-    return { categories: cats, items: r.items.slice(0, 36), hasMore: false };
+    // 列表与分类并行；分类失败/无缓存只降级为「今日更新」，不堵列表
+    const listP=listPage({ac:'detail'},1);
+    const catsP=categories();
+    const r=await listP;
+    const cats=await catsP;
+    return {categories:cats,items:r.items.slice(0,36),hasMore:false};
   },
   async category(arg) {
-    const page = pageArg(arg);
-    const cid = catArg(arg, await categories(), 'latest');
-    if (cid === 'latest') return listPage({ ac: 'detail' }, page);
-    const catName = cid.replace(/^cat:/, '');
-    const m = await classMap();
-    if (!m[catName]) throw host.error('E_PARSE', NAME + ' 分类「' + catName + '」不存在，返回首页刷新');
-    return listPage({ ac: 'detail', t: m[catName] }, page);
+    const page=pageArg(arg);
+    let cid=String((arg&&arg.id)||'latest');
+    const f=(arg&&Array.isArray(arg.filters))?arg.filters.map(String):[];
+    if(cid==='__filter'||f.length)cid=catArg(arg,await categories(),'latest');
+    if(cid==='latest')return listPage({ac:'detail'},page);
+    const catName=cid.replace(/^cat:/,'');
+    let m={};
+    try{m=await classMapFast();}catch(e){}
+    if(!m[catName])throw host.error('E_PARSE',NAME+' 分类「'+catName+'」不存在或分类接口失败（返回首页刷新后重试）');
+    return listPage({ac:'detail',t:m[catName]},page);
   },
   async search(arg) {
     const page = pageArg(arg);
@@ -270,11 +302,13 @@ export default {
     } catch (e) {
       if (e && e.code === 'E_PARSE') throw e;
       // 部分采集接口不支持搜索（返回纯文本），退化为最新列表本地过滤
-      const pool = [];
-      for (let p = 1; p <= SEARCH_PAGES; p++) {
-        try { pool.push.apply(pool, (await listPage({ ac: 'detail' }, p)).items); }
-        catch (e2) { break; }
-      }
+      const pages=[];
+      for(let p=1;p<=SEARCH_PAGES;p++)pages.push(p);
+      const settled=await Promise.all(pages.map(function(p){
+        return listPage({ac:'detail'},p).catch(function(){return {items:[]};});
+      }));
+      const pool=[];
+      settled.forEach(function(r){pool.push.apply(pool,r.items);});
       const items = pool.filter(function (it) {
         return it.title.indexOf(kw) >= 0 || (it.desc || '').indexOf(kw) >= 0;
       });
@@ -328,33 +362,4 @@ export default {
     throw host.error('E_NETWORK', NAME + ' 这一集解析失败（' + fails.join('、') + '），换条线路或稍后再试');
   }
 };
-// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
-// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
-async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
- var __st0=Number(__r0&&__r0.status)||0;
- if(!(__st0===403||__st0===429||__st0>=500))return __r0;
- var __e0=new Error('HTTP '+__st0);
-}catch(e0){var __e0=e0;}
-{
- var url=String((req&&req.url)||'');
- var method=String((req&&req.method)||'GET').toUpperCase();
- if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
- var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
- var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
- var tries=[];
- if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
- tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
- tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
- for(var i=0;i<tries.length;i++){try{
-  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
-  r2.url=tries[i][1];delete r2.cookies;
-  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
-  var resp=await host.http.request(r2);
-  var st=Number(resp&&resp.status)||0;
-  if(st>=200&&st<400)return resp;
-  errs.push(tries[i][0]+': HTTP '+st);
- }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
- if(__r0)return __r0;
- var msg='网络错误（'+errs.join('；')+'）';
- throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
-}}
+// 网络路线（直连→代理→中继，每条结果写进错误）在 api() 内，见上方注释。

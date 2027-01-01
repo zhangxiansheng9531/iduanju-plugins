@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.ukuapi88",
  "name": "U酷资源网",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "U酷资源网（api.ukuapi88.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "U酷资源网（api.ukuapi88.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。v1.0.1 列表直连优先、分类失败不堵今日更新。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -1157,7 +1157,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-QeUC0te2RmB8inG/Tl+YXwnXlSUOQbDJhVKu5aRAhD0="
+   "main.js": "sha256-06D/K2IEgDmX4FNfUSKslbuc0Tr4Z91bKTbKHw7dVug="
   }
  }
 }

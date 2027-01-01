@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.xinlangapi",
  "name": "新浪资源网",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "新浪资源网（api.xinlangapi.me 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "新浪资源网（api.xinlangapi.me 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。v1.0.1 列表直连优先、分类失败不堵今日更新。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -1163,7 +1163,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-WV5nwEDxISSKdeQ7Fxucx2kAIvSnREpkpaR1TzwvI9g="
+   "main.js": "sha256-4RJUwE2x1Xh8pjIuHuem/Rjy5POiLKuPvWKqutBOs7A="
   }
  }
 }

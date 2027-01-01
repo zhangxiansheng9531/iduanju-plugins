@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.jkunzy",
   "name": "AV-JKUN资源",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-JKUN资源（jkunzyapi.com MacCMS 公开采集接口，成人源）：最新及全部 17 个视频分类（小说/笑话等 8 个空分类不列），列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "AV-JKUN资源（jkunzyapi.com MacCMS 公开采集接口，成人源）：最新及全部 17 个视频分类（小说/笑话等 8 个空分类不列），列表直连优先实时拉取天天更新（分类内置不堵列表），搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -1158,7 +1158,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-2D1ejPh1cTHcEe4MvhAvte+u0D0v5CXL86aN6bq1Ez8="
+      "main.js": "sha256-4BGi5lSA9xzDcbHi94bfo817xU5XzT+TtSV7lv3peBo="
     }
   }
 }

@@ -1,9 +1,9 @@
-// AV-奥斯卡资源 v1.0.0（i短剧 idj1 版，天天更新）
-// AV-奥斯卡资源（aosikazy.com MacCMS 公开采集接口，成人源）：最新及全部 24 个分类，列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。
+// AV-奥斯卡资源 v1.0.1（i短剧 idj1 版，天天更新）
+// AV-奥斯卡资源（aosikazy.com MacCMS 公开采集接口，成人源）：最新及全部 24 个分类，列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。
 // 列表/详情实时拉取公开采集接口（缓存最多 10 分钟，失败回退上次成功结果）；播放时现取地址。
-// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.0 才是新版。
+// 只播公开内容，不绕登录/人机验证/年龄门，不破解付费/VIP/DRM/签名。播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
 const NAME = 'AV-奥斯卡资源';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SITE = 'https://aosikazy.com';
 const TTL = 10 * 60 * 1000;
@@ -69,7 +69,7 @@ async function req(url, opts) {
   const r = await __reqFallback({
     url: url,
     method: opts.method || 'GET',
-    timeout: opts.timeout || 20000,
+    timeout: opts.timeout || 10000,
     headers: Object.assign({ 'User-Agent': UA, 'Accept': '*/*', 'Referer': SITE + '/' }, opts.headers || {}),
     body: opts.body,
     cookies: opts.cookies
@@ -87,11 +87,9 @@ async function getText(url) {
   return r.body;
 }
 async function getJson(url) {
-  for (let i = 0; i < 2; i++) {
-    const t = await getText(url);
-    try { return JSON.parse(t); } catch (e) { if (i === 1) break; }
-  }
-  throw host.error('E_PARSE', NAME + ' 接口返回异常，稍后再试');
+  const t = await getText(url);
+  try { return JSON.parse(t); } catch (e) {}
+  throw host.error('E_PARSE', NAME + ' 接口返回异常（非 JSON，疑似拦截页），稍后再试');
 }
 function streamHeaders(extra) {
   return Object.assign({ 'User-Agent': UA, 'Referer': SITE + '/', 'Accept': '*/*' }, extra || {});
@@ -176,23 +174,35 @@ function detailOut(title, cover, desc, tags, lines) {
 }
 // MacCMS 公开采集接口 /api.php/provide/vod/（ac=detail 带封面与播放地址）
 const API = SITE + '/api.php/provide/vod/';
-let classCache = null;
-async function classes() {
-  if (classCache) return classCache;
-  const j = await cached('classes', async function () {
-    const r = await getJson(API + '?ac=list&pg=1');
-    const all = (Array.isArray(r.class) ? r.class : [])
-      .filter(function (c) { return c && c.type_id && c.type_name; });
-    const hasChild = {};
-    all.forEach(function (c) { if (Number(c.type_pid)) hasChild[String(c.type_pid)] = 1; });
-    // 父分类在采集接口里常为空，只暴露叶子分类
-    const EXCLUDE = [];
-    return all.filter(function (c) { return !hasChild[String(c.type_id)] && !/采集|教程|公告|说明/.test(c.type_name) && EXCLUDE.indexOf(clean(c.type_name)) < 0; })
-      .map(function (c) { return { id: String(c.type_id), name: clean(c.type_name) }; });
-  });
-  classCache = j;
-  return j;
-}
+// 分类内置（2026-01-01 实测接口叶子分类）：home/category 不再等分类接口，列表先出；
+// 分类接口慢/挂不再拖成骨架屏。内容列表仍实时拉取天天更新。
+const CATS = [
+  { id: '20', name: '国产视频' },
+  { id: '21', name: '中文字幕' },
+  { id: '22', name: '国产传媒' },
+  { id: '23', name: '日本有码' },
+  { id: '24', name: '日本无码' },
+  { id: '25', name: '欧美无码' },
+  { id: '26', name: '强奸乱伦' },
+  { id: '27', name: '制服诱惑' },
+  { id: '28', name: '国产主播' },
+  { id: '29', name: '激情动漫' },
+  { id: '30', name: '明星换脸' },
+  { id: '31', name: '抖阴视频' },
+  { id: '32', name: '女优明星' },
+  { id: '35', name: '网曝黑料' },
+  { id: '37', name: '伦理三级' },
+  { id: '38', name: 'AV解说' },
+  { id: '39', name: 'SM调教' },
+  { id: '40', name: '萝莉少女' },
+  { id: '41', name: '极品媚黑' },
+  { id: '42', name: '女同性恋' },
+  { id: '43', name: '网红头条' },
+  { id: '45', name: '人妖系列' },
+  { id: '46', name: '韩国主播' },
+  { id: '47', name: 'VR视角' }
+];
+function classes() { return CATS; }
 function epCount(v) {
   const urls = String(v.vod_play_url || '').split('$$$')[0] || '';
   const n = urls.split('#').filter(function (x) { return x.indexOf('$') > 0 || /^https?:/.test(x.trim()); }).length;
@@ -200,6 +210,8 @@ function epCount(v) {
 }
 function toItem(v) {
   if (!v || !v.vod_id || !v.vod_name) return null;
+  // 无可直连播放线路的条目（公告/空线路）不进列表，免得点进去才报错
+  if (v.vod_play_url !== undefined && !parseLines(v).length) return null;
   const pic = clean(v.vod_pic || '');
   const cover = (pic && !badPort(pic)) ? abs(pic) : '';
   const n = epCount(v);
@@ -271,40 +283,41 @@ function parseLines(v) {
   });
   return lines;
 }
-// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
-// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
-async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
- var __st0=Number(__r0&&__r0.status)||0;
- if(!(__st0===403||__st0===429||__st0>=500))return __r0;
- var __e0=new Error('HTTP '+__st0);
-}catch(e0){var __e0=e0;}
-{
+// 网络路线（2026-01-01 手机列表空白修复）：国内采集接口先直连（direct:true 绕代理 fake-ip）
+// → 代理 → corsproxy 中继；单请求直连/代理 ≤8 秒、中继 ≤10 秒，全部失败时错误里标明每条路线结果。
+// 媒体清单/分片请求保持原单路线（代理），不改播放构造。转发会丢弃 cookies。
+async function __reqFallback(req){
  var url=String((req&&req.url)||'');
  var method=String((req&&req.method)||'GET').toUpperCase();
- if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
- var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
- var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
- var tries=[];
- if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
- tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
- tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
- for(var i=0;i<tries.length;i++){try{
+ var media=/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url);
+ if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||media)
+  return host.http.request(req);
+ var hm=url.match(/^https:\/\/([^\/]+)/i);
+ var hostName=hm?hm[1]:'';
+ var routes=[
+  ['直连'+hostName,null,true,8000],
+  ['代理'+hostName,null,false,8000],
+  ['中继1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url),false,10000],
+  ['中继2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url),false,10000]];
+ var errs=[];
+ for(var i=0;i<routes.length;i++){
   var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
-  r2.url=tries[i][1];delete r2.cookies;
-  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
-  var resp=await host.http.request(r2);
-  var st=Number(resp&&resp.status)||0;
-  if(st>=200&&st<400)return resp;
-  errs.push(tries[i][0]+': HTTP '+st);
- }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
- if(__r0)return __r0;
+  if(routes[i][1]){r2.url=routes[i][1];delete r2.cookies;}
+  if(routes[i][2])r2.direct=true;else delete r2.direct;
+  r2.timeout=routes[i][3];
+  try{
+   var resp=await host.http.request(r2);
+   var st=Number(resp&&resp.status)||0;
+   if(!(st===403||st===429||st>=500))return resp;
+   errs.push(routes[i][0]+': HTTP '+st);
+  }catch(e){errs.push(routes[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
  var msg='网络错误（'+errs.join('；')+'）';
  throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
-}}
+}
 export default {
   async home() {
-    const cats = await classes();
     const r = await listPage({}, 1);
+    const cats = classes();
     return {
       categories: [{ id: 'latest', name: '最新' }].concat(cats.slice(0, 30)),
       items: r.items, hasMore: r.hasMore
@@ -312,7 +325,7 @@ export default {
   },
   async category(arg) {
     const page = pageArg(arg);
-    const cats = await classes();
+    const cats = classes();
     const cid = catArg(arg, [{ id: 'latest' }].concat(cats), 'latest');
     if (cid === 'latest' || !/^\d+$/.test(cid)) return listPage({}, page);
     return listPage({ t: cid }, page);
@@ -336,6 +349,7 @@ export default {
       const items = pool.filter(function (it) {
         return it.title.indexOf(kw) >= 0 || (it.desc || '').indexOf(kw) >= 0;
       });
+      if (!items.length && !pool.length && e && e.code === 'E_NETWORK') throw e;
       if (!items.length)
         throw host.error('E_PARSE', NAME + ' 没搜到「' + kw + '」，换个关键词或分类浏览试试');
       return { items: items, page: 1, hasMore: false };

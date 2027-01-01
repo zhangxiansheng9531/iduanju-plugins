@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.lajiao",
   "name": "AV-辣椒资源",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-辣椒资源（apilj.com 公开采集接口，成人向）：今日更新及全部分类（空分类不列），列表实时拉取天天更新，lajiao 线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "AV-辣椒资源（apilj.com 公开采集接口，成人向）：今日更新及全部分类（空分类不列），列表直连优先实时拉取天天更新（分类内置不堵列表），lajiao 线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -1166,7 +1166,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-ziS4Cs3kOoaA8PmByipRit+BldXDfAflWP7P8P44GXM="
+      "main.js": "sha256-b3QUvXXVzwCxcxWEWNY4R+HirMOkSb6+6MRLc7Xh/3c="
     }
   }
 }

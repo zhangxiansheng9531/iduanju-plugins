@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "com.idj.aosikazy",
   "name": "AV-奥斯卡资源",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Muse"
   },
-  "description": "AV-奥斯卡资源（aosikazy.com MacCMS 公开采集接口，成人源）：最新及全部 24 个分类，列表实时拉取天天更新，搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "description": "AV-奥斯卡资源（aosikazy.com MacCMS 公开采集接口，成人源）：最新及全部 24 个分类，列表直连优先实时拉取天天更新（分类内置不堵列表），搜索、详情选集 HLS 播放。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
   "type": "video",
   "adult": true,
   "language": [
@@ -1158,7 +1158,7 @@
   },
   "integrity": {
     "files": {
-      "main.js": "sha256-+rAcSbh2PxrJswSdmz6Zom7v1ce31DO4+O78Nn68hac="
+      "main.js": "sha256-sL0WuhVlX9Qom/vQvkZzLeJdBHl7YqouruiRjz+TUVQ="
     }
   }
 }

@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.tyyszy",
  "name": "天涯影视资源",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "天涯影视资源（ty.tyyszy5.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "天涯影视资源（ty.tyyszy5.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新（国内接口直连优先、失败走代理/中继，分类失败不堵列表），多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -155,6 +155,7 @@
    "*.kuaichezym3u8.com",
    "*.ky32e.com",
    "*.lxdns.com",
+   "*.ly166.com",
    "*.lz-cdn1.com",
    "*.lz-cdn10.com",
    "*.lz-cdn11.com",
@@ -574,6 +575,7 @@
    "jisuimage.com",
    "jisuzy.com",
    "jisuzyv.com",
+   "ly166.com",
    "lz-cdn.com",
    "lzcdn.com",
    "lzv.com",
@@ -601,6 +603,11 @@
    "tyyswimg9.com",
    "tyyszy5.com",
    "tyyszywvod.com",
+   "tyyszywvod1.com",
+   "tyyszywvod2.com",
+   "tyyszywvod3.com",
+   "tyyszywvod4.com",
+   "tyyszywvod5.com",
    "ukubf.com",
    "vdn.apps.cntv.cn",
    "www.7itv.com",
@@ -1201,7 +1208,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-UqiaOEr4kiendLjbks+2xsA6qmDzQfY1/MRj0y0uqmk="
+   "main.js": "sha256-HCQ21vofpODCejaTJZ8o3G/xwzfmkHHGXQQlAGS/884="
   }
  }
 }

@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.iqiyizyapi",
  "name": "爱奇艺资源",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "爱奇艺资源（iqiyizyapi.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "爱奇艺资源（iqiyizyapi.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。v1.0.1 列表直连优先、分类失败不堵今日更新。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -1175,7 +1175,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-ay0K7zxWUmVkZam03cexOiDb957rdFhAAmPTFKpi1rE="
+   "main.js": "sha256-oznMQ2QxRpoRgGuNxGlOyGSR/vhjNJqeOV4YWtW9/mo="
   }
  }
 }

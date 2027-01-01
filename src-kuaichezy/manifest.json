@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.kuaichezy",
  "name": "快车资源网",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "快车资源网（kuaichezy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "快车资源网（kuaichezy.com 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新（国内接口直连优先、失败走代理/中继，分类失败不堵列表），多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -158,6 +158,7 @@
    "*.kuaichezym3u8.com",
    "*.ky32e.com",
    "*.lxdns.com",
+   "*.ly166.com",
    "*.lz-cdn1.com",
    "*.lz-cdn10.com",
    "*.lz-cdn11.com",
@@ -569,6 +570,7 @@
    "kuaichezy.top",
    "kuaichezyimg.com",
    "kuaichezym3u8.com",
+   "ly166.com",
    "lz-cdn.com",
    "lzcdn.com",
    "lzv.com",
@@ -1167,7 +1169,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-MkYU5C/hH0Jya5aoK7zla4B3yreT7Bk9qq+iEe1g47o="
+   "main.js": "sha256-9MxVcuKTFTVpbPA3dp2dAP7+1FTtbSYg98AAIqSu874="
   }
  }
 }

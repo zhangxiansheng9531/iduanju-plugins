@@ -1,12 +1,12 @@
-// 星幕短片馆 · 深空漫游 v1.0.0（i短剧 idj1 版，天天更新）
+// 星幕短片馆 · 深空漫游 v1.0.1（i短剧 idj1 版，天天更新）
 // ESO 欧洲南方天文台公开视频档案（www.eso.org/public/videos，影片与封面来自 cdn.eso.org 公开档案，逐片署名见详情）：
 // 最新发布及星系/星云/恒星/黑洞/系外行星等全部分类，列表实时拉取天天更新，支持英文关键词与天体/影片编号检索，
 // 默认 1080p 线路，有 4K 的另设 4K 线路。标题为 ESO 英文原题。只播公开内容。
-// 播放内核保持「自动」；详情线路名带 v1.0.0 才是新版。
+// 播放内核保持「自动」；详情线路名带 v1.0.1 才是新版。
 const NAME = '星幕短片馆';
 const SLUG = 'xingmu';
 const SITE = 'https://www.eso.org';
-const VER = 'v1.0.0';
+const VER = 'v1.0.1';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const TTL = 10 * 60 * 1000;
 function clean(s){return String(s===undefined||s===null?'':s).replace(/<[^>]+>/g,' ')
@@ -28,14 +28,16 @@ async function cached(k,loader){const hit=cacheRead(k);
  try{const d=await loader();cacheWrite(k,d);return d;}
  catch(e){if(hit)return hit.data;throw e;}}
 async function httpText(url,opts){opts=opts||{};
- const req={url:url,method:opts.method||'GET',timeout:opts.timeout||20000,
+ const req={url:url,method:opts.method||'GET',timeout:opts.timeout||8000,
   headers:opts.headers||{'User-Agent':UA,'Accept':'*/*','Referer':SITE+'/'}};
  if(opts.body!==undefined)req.body=opts.body;
  if(opts.cookies)req.cookies=opts.cookies;
+ if(opts.validate)req.__validate=opts.validate;
  const r=await __reqFallback(req);
  const b=(r&&(r.body!==undefined?r.body:(r.text!==undefined?r.text:r.data)))||'';
  return{status:Number(r&&r.status)||0,body:typeof b==='string'?b:JSON.stringify(b)};}
-async function getHtml(url,referer){const r=await httpText(url,referer?{headers:{'User-Agent':UA,'Accept':'text/html,*/*','Referer':referer}}:undefined);
+async function getHtml(url,referer){const r=await httpText(url,{headers:{'User-Agent':UA,'Accept':'text/html,*/*','Referer':referer||(SITE+'/')},
+ validate:function(b){return b.length>500&&/eso\.org|ESO/.test(b);}});
  if(r.status===429)throw host.error('E_NETWORK',NAME+' 站点限流（HTTP 429），稍后再试');
  if(r.status<200||r.status>=300)throw host.error('E_NETWORK',NAME+' 请求失败（HTTP '+r.status+'），稍后再试');
  return r.body;}
@@ -48,7 +50,7 @@ function absolutize(uri,base){uri=String(uri||'').trim().replace(/\\\//g,'/');
  (dir+uri).split('/').forEach(function(s){if(s==='..')out.pop();else if(s!=='.')out.push(s);});
  return m[1]+out.join('/');}
 function streamHeaders(ref){return{'User-Agent':UA,'Referer':ref||(SITE+'/'),'Accept':'*/*'};}
-async function inlinePlaylist(url,ref){const r=await httpText(url,{timeout:20000,headers:streamHeaders(ref)});
+async function inlinePlaylist(url,ref){const r=await httpText(url,{timeout:8000,headers:streamHeaders(ref)});
  if(r.status<200||r.status>=300||r.body.indexOf('#EXTM3U')!==0)throw new Error('清单拉取失败 HTTP '+r.status);
  let segs=0;const out=r.body.replace(/\r/g,'').split('\n').map(function(line){
   const t=line.trim();if(!t)return line;
@@ -63,14 +65,16 @@ async function streamFromUrl(url,label,ref){url=String(url||'').trim().replace(/
   const format=/\.m3u8(\?|#|$)/i.test(url)?'hls':(/\.flv(\?|#|$)/i.test(url)?'video/x-flv':'mp4');
   return{name:name,url:url,format:format,headers:headers};}
  if(/^http:\/\//i.test(url)&&/\.m3u8(\?|#|$)/i.test(url)){
-  const manifest=await inlinePlaylist(url,ref);
-  return{name:name,url:SITE+'/',format:'hls',hlsManifest:manifest,headers:headers};}
+  try{const manifest=await inlinePlaylist(url,ref);
+   return{name:name,url:SITE+'/',format:'hls',hlsManifest:manifest,headers:headers};}
+  catch(e){return{name:label+'·https试播 '+VER,url:'https://'+url.slice(7),
+   format:'hls',headers:headers};}}
  if(/^http:\/\//i.test(url))return{name:name,url:SITE+'/',format:'hls',
   hlsManifest:'#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:3600\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:3600.0,\n'+url+'\n',headers:headers};
  throw new Error('播放地址格式异常');}
 async function verifiedStream(url,label,ref,strict){const st=await streamFromUrl(url,label,ref);
  if(st.url&&/\.m3u8(\?|#|$)/i.test(st.url)){
-  const chk=await httpText(st.url,{timeout:12000,headers:streamHeaders(ref)});
+  const chk=await httpText(st.url,{timeout:8000,headers:streamHeaders(ref)});
   if(chk.status===403){if(strict)throw new Error('清单403防热链');return st;} // CDN 防热链 403 时仍交播放器试（带头请求可能过）；strict 多线场景先换线
   if(chk.status<200||chk.status>=400||chk.body.indexOf('#EXTM3U')!==0)
    throw new Error('清单不可达 HTTP '+chk.status);
@@ -192,9 +196,13 @@ async function fetchDetail(id) {
       title = tm ? clean(tm[1].replace(/\s*\|\s*ESO\s*$/, '')) : id;
     }
     const downloads = [];
-    const re = /archive_dl_text"><a href="(https:\/\/cdn[0-9]*\.eso\.org\/[^"]+\.(?:mp4|m4v))">([^<]+)<\/a>/g;
+    const re = /archive_dl_text"><a href="([^"]+\.(?:mp4|m4v))"[^>]*>([^<]+)<\/a>/g;
     let m;
-    while ((m = re.exec(html)) !== null) downloads.push({ url: m[1], label: clean(m[2]) });
+    while ((m = re.exec(html)) !== null) {
+      const u = absolutize(m[1], SITE + '/');
+      if (!downloads.some(function (d) { return d.url === u; }))
+        downloads.push({ url: u, label: clean(m[2]) });
+    }
     const lines = [];
     LINE_DEFS.forEach(function (def) {
       const hit = downloads.filter(function (d) { return d.url.indexOf(def.key) >= 0; })[0];
@@ -258,7 +266,9 @@ export default {
         episodes: [{ id: epId([id, li]), name: '正片' }]
       };
     });
-    return detailOut(d.title, d.cover, desc, ['ESO', '天文短片'], lines, 'ESO');
+    let cover = d.cover ? absolutize(clean(d.cover), SITE + '/') : '';
+    if (cover.indexOf('http://') === 0) cover = 'https://' + cover.slice(7);
+    return detailOut(d.title, cover, desc, ['ESO', '天文短片'], lines, 'ESO');
   },
   async play(arg) {
     const parts = parseEpId(String((arg && (arg.episodeId || arg.id)) || ''));
@@ -279,33 +289,50 @@ export default {
     throw host.error('E_NETWORK', NAME + ' 播放解析失败（' + fails.join('、') + '），稍后再试');
   }
 };
-// 网络兜底（2026-12-27）：直连抛错（如 TLS 失败）时依次试 www 镜像、corsproxy.link 转发、api.corsproxy.link 转发；
-// 只对无 body 的 GET 生效，全部失败时错误里标明每条路线。转发会丢弃 cookies。
-async function __reqFallback(req){var __r0=null;try{__r0=await host.http.request(req);
- var __st0=Number(__r0&&__r0.status)||0;
- if(!(__st0===403||__st0===429||__st0>=500))return __r0;
- var __e0=new Error('HTTP '+__st0);
-}catch(e0){var __e0=e0;}
-{
+// 网络路线（v1.0.1）：国外源代理优先、直连兜底，再 corsproxy 转发。
+// 每条路线单请求超时封顶 8 秒，全部失败抛带每条路线结果的明确错误，不留空白骨架。
+// 转发只对无 body 的 https GET 生效且丢弃 cookies；媒体清单只试直连/代理不转发。
+const ROUTE_ORDER = 'proxy-first';
+async function __reqFallback(req){
  var url=String((req&&req.url)||'');
  var method=String((req&&req.method)||'GET').toUpperCase();
- if(method!=='GET'||(req&&req.body!==undefined)||!/^https:\/\//i.test(url)||/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url)){if(__r0)return __r0;throw __e0;}
+ var isMedia=/\.(m3u8|mp4|flv|ts|m4s|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(url);
  var hm=url.match(/^https:\/\/([^\/]+)(\/[\s\S]*)?$/i);
- var errs=['直连'+(hm?hm[1]:'')+': '+String((__e0&&__e0.message)||__e0).slice(0,60)];
- var tries=[];
- if(hm&&hm[1].split('.').length===2)tries.push(['www镜像','https://www.'+hm[1]+(hm[2]||'/')]);
- tries.push(['转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url)]);
- tries.push(['转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url)]);
- for(var i=0;i<tries.length;i++){try{
-  var r2={};Object.keys(req).forEach(function(k){r2[k]=req[k];});
-  r2.url=tries[i][1];delete r2.cookies;
-  if(!r2.timeout||r2.timeout>12000)r2.timeout=12000;
-  var resp=await host.http.request(r2);
-  var st=Number(resp&&resp.status)||0;
-  if(st>=200&&st<400)return resp;
-  errs.push(tries[i][0]+': HTTP '+st);
- }catch(e){errs.push(tries[i][0]+': '+String((e&&e.message)||e).slice(0,60));}}
- if(__r0)return __r0;
- var msg='网络错误（'+errs.join('；')+'）';
+ var cap=isMedia?7000:8000;
+ var routes=[];
+ function add(label,u,direct,timeout,relay){routes.push({label:label,url:u,direct:direct,timeout:timeout,relay:!!relay});}
+ if(ROUTE_ORDER==='direct-first'){add('直连',url,true,cap);add('代理',url,false,cap);}
+ else{add('代理',url,false,cap);add('直连',url,true,cap);}
+ if(hm&&method==='GET'&&!(req&&req.body!==undefined)&&!isMedia){
+  if(hm[1].split('.').length===2)
+   add('www镜像','https://www.'+hm[1]+(hm[2]||'/'),ROUTE_ORDER==='direct-first',6000);
+  add('转发1·corsproxy.link','https://corsproxy.link/?url='+encodeURIComponent(url),false,8000,true);
+  add('转发2·api.corsproxy.link','https://api.corsproxy.link/?url='+encodeURIComponent(url),false,8000,true);
+ }
+ var errs=[];
+ for(var i=0;i<routes.length;i++){
+  var rt=routes[i];var r2={};
+  Object.keys(req).forEach(function(k){if(k!=='__validate')r2[k]=req[k];});
+  r2.url=rt.url;
+  if(rt.direct)r2.direct=true;else delete r2.direct;
+  if(rt.relay)delete r2.cookies;
+  if(!r2.timeout||r2.timeout>rt.timeout)r2.timeout=rt.timeout;
+  try{
+   var resp=await host.http.request(r2);
+   var st=Number(resp&&resp.status)||0;
+   if(st===429)return resp; // 限流立即停，不换路线加重限流
+   if(st>=200&&st<400){
+    if(req.__validate){
+     var b=(resp&&(resp.body!==undefined?resp.body:(resp.text!==undefined?resp.text:resp.data)))||'';
+     var ok=false;try{ok=!!req.__validate(typeof b==='string'?b:JSON.stringify(b),st);}catch(e){}
+     if(!ok){errs.push(rt.label+': 返回内容不对（HTTP '+st+'）');continue;}
+    }
+    return resp;
+   }
+   if(st===403||st>=500){errs.push(rt.label+': HTTP '+st);continue;}
+   return resp; // 404 等明确状态交调用方处理
+  }catch(e){errs.push(rt.label+': '+String((e&&e.message)||e).slice(0,60));}
+ }
+ var msg=NAME+' 网络错误（'+errs.join('；')+'），稍后再试';
  throw (host.error?host.error('E_NETWORK',msg):new Error(msg));
-}}
+}

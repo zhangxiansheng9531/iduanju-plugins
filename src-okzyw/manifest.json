@@ -2,11 +2,11 @@
  "schema": 1,
  "id": "com.idj.okzyw",
  "name": "OK资源站",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": {
   "name": "Muse"
  },
- "description": "OK资源站（api.okzyw.net 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新，多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+ "description": "OK资源站（api.okzyw.net 公开采集接口）：今日更新及全部分类（成人向分类不收录），列表实时拉取天天更新（国内接口直连优先、失败走代理/中继，分类失败不堵列表），多线路选集 HLS，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
  "type": "video",
  "adult": false,
  "language": [
@@ -155,6 +155,7 @@
    "*.kuaichezym3u8.com",
    "*.ky32e.com",
    "*.lxdns.com",
+   "*.ly166.com",
    "*.lz-cdn1.com",
    "*.lz-cdn10.com",
    "*.lz-cdn11.com",
@@ -565,6 +566,7 @@
    "jisuimage.com",
    "jisuzy.com",
    "jisuzyv.com",
+   "ly166.com",
    "lz-cdn.com",
    "lzcdn.com",
    "lzv.com",
@@ -1165,7 +1167,7 @@
  },
  "integrity": {
   "files": {
-   "main.js": "sha256-+TreS6VBEx0wQk4gIeNJ1ln0ncCo8S5XsZUHyjWMeY8="
+   "main.js": "sha256-NZHGJ1qO7AOG/n8QsbYbQMWJ501aj6vH2SKlFz9s8cU="
   }
  }
 }
