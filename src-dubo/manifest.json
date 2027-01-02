@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "com.idj.dubo",
+  "name": "独播",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "独播（www.dbku.tv 公开页）：连续剧/电影/陆剧/日韩剧/台泰剧/短剧/综艺/动漫，列表实时拉取天天更新，搜索、详情选集、HLS 播放。只播公开内容，不需登录。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "type": "video",
+  "adult": false,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "dbku.tv",
+      "www.dbku.tv",
+      "*.dbku.tv",
+      "dbokutv.com",
+      "vid.dbokutv.com",
+      "*.dbokutv.com",
+      "image.tmdb.org",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "dbku.tv",
+      "www.dbku.tv",
+      "*.dbku.tv",
+      "dbokutv.com",
+      "vid.dbokutv.com",
+      "*.dbokutv.com",
+      "image.tmdb.org"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-lhRdoIalczAkxOm4AYvY8NCQywsMUuEDNfJpxTN6L5M="
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "adult": true,
+  "author": {
+    "name": "Muse"
+  },
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "description": "橙子短剧（czfxa.com 公开站，成人源）：最新更新及 AI短剧/AI漫剧/AI魔改全部分类，列表实时拉取天天更新，站内搜索、多集选集 HLS。游客令牌自动维护，不登录账号。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "entry": "main.js",
+  "id": "com.idj.cztv",
+  "integrity": {
+    "files": {
+      "main.js": "sha256-tePjSAfXLkxEsi6G3/8/39dLp4PsnVjQexwluSj2Yb4="
+    }
+  },
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "name": "橙子短剧",
+  "permissions": {
+    "http": [
+      "*.cztvapp.com",
+      "*.b-cdn.net",
+      "*.sovidexc.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "*.cztvapp.com",
+      "*.b-cdn.net",
+      "*.sovidexc.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ]
+  },
+  "schema": 1,
+  "type": "video",
+  "version": "1.0.0"
+}
